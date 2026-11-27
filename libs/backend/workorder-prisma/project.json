@@ -4,7 +4,6 @@
   "sourceRoot": "libs/backend/workorder-prisma/src",
   "projectType": "library",
   "tags": ["type:lib", "scope:backend", "area:workorder-prisma"],
-
   "targets": {
     "build": {
       "executor": "@nx/js:tsc",
@@ -13,7 +12,16 @@
         "outputPath": "dist/libs/backend/workorder-prisma",
         "main": "libs/backend/workorder-prisma/src/index.ts",
         "tsConfig": "libs/backend/workorder-prisma/tsconfig.lib.json",
-        "assets": ["libs/backend/workorder-prisma/*.md"]
+        "assets": [
+          "libs/backend/workorder-prisma/*.md",
+          {
+            "input": "libs/backend/workorder-prisma/generated/workorder-client",
+            "glob": "**/*",
+            "output": "generated/workorder-client",
+            "ignore": ["**/node_modules/**"]
+          }
+        ],
+        "includeIgnoredAssetFiles": true
       }
     },
     "test": {

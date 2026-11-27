@@ -1,4 +1,4 @@
-import { PrismaClient } from 'company-location-prisma-client';
+import { PrismaClient } from '../../generated/company-location-client';
 import { PrismaPg } from '@prisma/adapter-pg';
 
 export const PRISMA_COMPANY_LOCATION = Symbol('PRISMA_COMPANY_LOCATION');
@@ -30,8 +30,8 @@ function createPrismaClient() {
 
           console.log(
             `[Company Location Prisma] ${String(model)}.${String(
-              operation
-            )} ${duration}ms`
+              operation,
+            )} ${duration}ms`,
           );
 
           return result;

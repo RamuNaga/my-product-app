@@ -1,4 +1,4 @@
-import { PrismaClient } from 'workorder-prisma-client';
+import { PrismaClient } from '../../generated/workorder-client';
 import { PrismaPg } from '@prisma/adapter-pg';
 
 export const PRISMA_WORKORDER = Symbol('PRISMA_WORKORDER');
@@ -30,8 +30,8 @@ function createPrismaClient() {
 
           console.log(
             `[Workorder Prisma] ${String(model)}.${String(
-              operation
-            )} ${duration}ms`
+              operation,
+            )} ${duration}ms`,
           );
 
           return result;

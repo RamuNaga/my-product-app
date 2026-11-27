@@ -1,4 +1,4 @@
-import { PrismaClient } from 'company-prisma-client';
+import { PrismaClient } from '../../generated/company-client';
 import { PrismaPg } from '@prisma/adapter-pg';
 
 export const PRISMA_COMPANY = Symbol('PRISMA_COMPANY');
@@ -30,8 +30,8 @@ function createPrismaClient() {
 
           console.log(
             `[Company Prisma] ${String(model)}.${String(
-              operation
-            )} ${duration}ms`
+              operation,
+            )} ${duration}ms`,
           );
 
           return result;

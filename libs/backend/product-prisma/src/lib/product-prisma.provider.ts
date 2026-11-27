@@ -1,4 +1,4 @@
-import { PrismaClient } from 'product-prisma-client';
+import { PrismaClient } from '../../generated/product-client';
 import { PrismaPg } from '@prisma/adapter-pg';
 
 export const PRISMA_PRODUCT = Symbol('PRISMA_PRODUCT');
@@ -29,7 +29,7 @@ function createPrismaClient() {
           const duration = Date.now() - start;
 
           console.log(
-            `[Prisma] ${String(model)}.${String(operation)} ${duration}ms`
+            `[Prisma] ${String(model)}.${String(operation)} ${duration}ms`,
           );
 
           return result;

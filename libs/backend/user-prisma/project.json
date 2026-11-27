@@ -4,7 +4,6 @@
   "sourceRoot": "libs/backend/user-prisma/src",
   "projectType": "library",
   "tags": ["type:lib", "scope:backend", "area:user-prisma"],
-
   "targets": {
     "build": {
       "executor": "@nx/js:tsc",
@@ -13,7 +12,16 @@
         "outputPath": "dist/libs/backend/user-prisma",
         "main": "libs/backend/user-prisma/src/index.ts",
         "tsConfig": "libs/backend/user-prisma/tsconfig.lib.json",
-        "assets": ["libs/backend/user-prisma/*.md"]
+        "assets": [
+          "libs/backend/user-prisma/*.md",
+          {
+            "input": "libs/backend/user-prisma/generated/user-client",
+            "glob": "**/*",
+            "output": "generated/user-client",
+            "ignore": ["**/node_modules/**"]
+          }
+        ],
+        "includeIgnoredAssetFiles": true
       }
     },
     "test": {

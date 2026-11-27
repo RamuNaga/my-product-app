@@ -13,7 +13,16 @@
         "tsConfig": "libs/backend/company-prisma/tsconfig.lib.json",
         "packageJson": "libs/backend/company-prisma/package.json",
         "main": "libs/backend/company-prisma/src/index.ts",
-        "assets": ["libs/backend/company-prisma/*.md"]
+        "includeIgnoredAssetFiles": true,
+        "assets": [
+          "libs/backend/company-prisma/*.md",
+          {
+            "input": "libs/backend/company-prisma/generated/company-client",
+            "glob": "**/*",
+            "output": "generated/company-client",
+            "ignore": ["**/node_modules/**"]
+          }
+        ]
       }
     },
     "test": {

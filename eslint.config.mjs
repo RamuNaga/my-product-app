@@ -6,12 +6,7 @@ export default [
   ...nx.configs['flat/javascript'],
 
   {
-    ignores: [
-      '**/dist',
-      'coverage/**',
-      'node_modules/**',
-      'libs/backend/user-prisma/generated/**',
-    ],
+    ignores: ['**/dist', 'coverage/**', 'node_modules/**', '**/generated/**'],
   },
 
   // Project-specific overrides (relax rules for UI and shared state)

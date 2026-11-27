@@ -13,7 +13,16 @@
         "tsConfig": "libs/backend/company-location-prisma/tsconfig.lib.json",
         "packageJson": "libs/backend/company-location-prisma/package.json",
         "main": "libs/backend/company-location-prisma/src/index.ts",
-        "assets": ["libs/backend/company-location-prisma/*.md"]
+        "assets": [
+          "libs/backend/company-location-prisma/*.md",
+          {
+            "input": "libs/backend/company-location-prisma/generated/company-location-client",
+            "glob": "**/*",
+            "output": "generated/company-location-client",
+            "ignore": ["**/node_modules/**"]
+          }
+        ],
+        "includeIgnoredAssetFiles": true
       }
     },
     "test": {

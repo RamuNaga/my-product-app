@@ -10,6 +10,7 @@ module.exports = [
         'error',
         {
           allow: [
+            '^.*/eslint(\\.base)?\\.config\\.[cm]?js$',
             '^@my-product-app/backend-shared',
             '^@my-product-app/product',
             '^@my-product-app/backend-proto',

@@ -1,8 +1,7 @@
 import { Module } from '@nestjs/common';
 
-//import { WorkOrderService } from './service/workorder.service';
 import { SharedModule } from '@my-product-app/backend-shared';
-import { WorkOrderPrismaModule } from '@my-product-app/backend-prisma/workorder-prisma';
+import { WorkOrderPrismaModule } from '@my-product-app/workorder-prisma';
 
 @Module({
   imports: [SharedModule, WorkOrderPrismaModule],

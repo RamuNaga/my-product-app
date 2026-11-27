@@ -11,8 +11,7 @@ module.exports = [
       'dist/**',
       'coverage/**',
       'node_modules/**',
-      'libs/backend/user-prisma/generated/user-client/**',
-      'libs/backend/user-prisma/generated/user-client/**/*',
+      '**/generated/**',
     ],
   },
 

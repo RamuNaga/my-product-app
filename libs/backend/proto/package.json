@@ -6,6 +6,11 @@
   "main": "./src/index.js",
   "types": "./src/index.d.ts",
   "dependencies": {
+    "@bufbuild/protobuf": "2.12.1",
+    "@grpc/grpc-js": "1.14.4",
+    "@nestjs/common": "^11.1.0",
+    "@nestjs/microservices": "^11.1.0",
+    "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   }
 }

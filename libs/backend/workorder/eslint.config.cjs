@@ -10,6 +10,7 @@ module.exports = [
         {
           allow: [
             '^@my-product-app/backend-shared',
+            '^@my-product-app/workorder-prisma',
             '^@my-product-app/backend-prisma/workorder-prisma',
             '^@my-product-app/backend-shared-types',
             '^@my-product-app/backend-graphql-types',

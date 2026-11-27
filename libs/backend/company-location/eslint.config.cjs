@@ -10,6 +10,7 @@ module.exports = [
         {
           allow: [
             '^@my-product-app/backend-shared',
+            '^@my-product-app/backend-company-location-prisma',
             '^@my-product-app/backend-prisma/company-location-prisma',
             '^@my-product-app/backend-graphql-types',
             '^@my-product-app/backend-proto/generated',

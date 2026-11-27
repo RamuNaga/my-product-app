@@ -36,6 +36,9 @@
       "@my-product-app/backend-company-location-prisma": [
         "./libs/backend/company-location-prisma/src/index.ts"
       ],
+      "@my-product-app/company-location-prisma": [
+        "./libs/backend/company-location-prisma/src/index.ts"
+      ],
       "@my-product-app/backend-company-prisma": [
         "./libs/backend/company-prisma/src/index.ts"
       ],
@@ -51,6 +54,9 @@
       "@my-product-app/backend-prisma/product-prisma": [
         "./libs/backend/product-prisma/src/index.ts"
       ],
+      "@my-product-app/product-prisma": [
+        "./libs/backend/product-prisma/src/index.ts"
+      ],
 
       "@my-product-app/user-prisma": [
         "./libs/backend/user-prisma/src/index.ts"
@@ -58,6 +64,10 @@
       "@my-product-app/backend-prisma/workorder-prisma": [
         "./libs/backend/workorder-prisma/src/index.ts"
       ],
+      "@my-product-app/workorder-prisma": [
+        "./libs/backend/workorder-prisma/src/index.ts"
+      ],
+
       "@my-product-app/backend-proto": ["./libs/backend/proto/src/index.ts"],
       "@my-product-app/backend-proto/generated": [
         "./libs/backend/proto/src/lib/generated/index.ts"

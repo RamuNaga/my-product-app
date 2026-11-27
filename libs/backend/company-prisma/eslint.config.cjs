@@ -42,8 +42,16 @@ module.exports = [
       '@nx/dependency-checks': [
         'error',
         {
-          ignoredDependencies: ['@prisma/client'],
-          ignoredFiles: ['{projectRoot}/eslint.config.{js,cjs,mjs}'],
+          ignoredDependencies: [
+            '@prisma/client',
+            '@prisma/client-runtime-utils',
+            'company-prisma-client',
+            'pg',
+          ],
+          ignoredFiles: [
+            '{projectRoot}/eslint.config.{js,cjs,mjs}',
+            '{projectRoot}/prisma/prisma.config.ts',
+          ],
         },
       ],
     },

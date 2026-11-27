@@ -10,7 +10,7 @@ import {
   ProductPrismaService,
   Prisma,
   Product,
-} from '@my-product-app/backend-prisma/product-prisma';
+} from '@my-product-app/product-prisma';
 
 @Injectable()
 export class ProductService {
@@ -31,9 +31,7 @@ export class ProductService {
 
       console.error('Create product failed:', error);
 
-      throw new InternalServerErrorException(
-        'Could not create product'
-      );
+      throw new InternalServerErrorException('Could not create product');
     }
   }
 
@@ -43,13 +41,10 @@ export class ProductService {
     });
   }
 
-  async getAllProducts(): Promise<
-    Array<Product & { image: string }>
-  > {
-    const products =
-      await this.prisma.client.product.findMany({
-        orderBy: { createdAt: 'desc' },
-      });
+  async getAllProducts(): Promise<Array<Product & { image: string }>> {
+    const products = await this.prisma.client.product.findMany({
+      orderBy: { createdAt: 'desc' },
+    });
 
     return products.map((product) => ({
       ...product,
@@ -63,10 +58,7 @@ export class ProductService {
     });
   }
 
-  update(
-    id: number,
-    data: Partial<CreateProductInput>
-  ): Promise<Product> {
+  update(id: number, data: Partial<CreateProductInput>): Promise<Product> {
     return this.prisma.client.product.update({
       where: { id },
       data,

@@ -1,0 +1,7 @@
+@'
+libs/backend/user-prisma/generated/**
+libs/backend/product-prisma/generated/**
+libs/backend/company-prisma/generated/**
+libs/backend/company-location-prisma/generated/**
+libs/backend/workorder-prisma/generated/**
+'@ | Set-Content .nxignore

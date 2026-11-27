@@ -1,6 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { CreateLocationInput } from '@my-product-app/backend-graphql-types';
-import { CompanyLocationPrismaService } from '@my-product-app/backend-prisma/company-location-prisma';
+import { CompanyLocationPrismaService } from '@my-product-app/backend-company-location-prisma';
 
 @Injectable()
 export class CompanyLocationService {

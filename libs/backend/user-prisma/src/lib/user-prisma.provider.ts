@@ -1,4 +1,4 @@
-import { PrismaClient } from 'user-prisma-client';
+import { PrismaClient } from '../../generated/user-client';
 import { PrismaPg } from '@prisma/adapter-pg';
 
 export const PRISMA_USER = Symbol('PRISMA_USER');

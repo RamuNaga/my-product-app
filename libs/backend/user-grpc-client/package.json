@@ -6,6 +6,11 @@
   "main": "./src/index.js",
   "types": "./src/index.d.ts",
   "dependencies": {
+    "@my-product-app/backend-proto": "0.0.1",
+    "@my-product-app/backend-shared": "0.0.1",
+    "@nestjs/common": "^11.1.0",
+    "@nestjs/microservices": "^11.1.0",
+    "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   }
 }

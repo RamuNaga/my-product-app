@@ -1,12 +1,12 @@
 import { Inject, Injectable, OnModuleDestroy } from '@nestjs/common';
-import { PrismaClient } from 'user-prisma-client';
+import { PrismaClient } from '../../generated/user-client';
 import { PRISMA_USER } from './user-prisma.provider';
 
 @Injectable()
 export class UserPrismaService implements OnModuleDestroy {
   constructor(
     @Inject(PRISMA_USER)
-    private readonly prisma: PrismaClient
+    private readonly prisma: PrismaClient,
   ) {}
 
   get client() {

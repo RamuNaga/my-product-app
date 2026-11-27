@@ -3,7 +3,7 @@
   "$schema": "../../../node_modules/nx/schemas/project-schema.json",
   "sourceRoot": "libs/backend/shared/src",
   "projectType": "library",
-  "tags": ["type:lib", "scope:shared", "area:shared"],
+  "tags": ["type:lib", "type:shared", "scope:shared", "area:shared"],
   "implicitDependencies": ["proto"],
 
   "targets": {
