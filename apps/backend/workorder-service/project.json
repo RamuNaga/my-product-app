@@ -6,27 +6,11 @@
   "tags": ["type:service", "scope:backend", "area:workorder"],
   "targets": {
     "build": {
-      "executor": "@nx/webpack:webpack",
-      "outputs": ["{workspaceRoot}/dist/apps/backend/workorder-service"],
-      "options": {
-        "webpackConfig": "apps/backend/workorder-service/webpack.config.js",
-        "outputPath": "dist/apps/backend/workorder-service",
-        "watch": false
-      },
       "configurations": {
-        "development": {
-          "webpackConfig": "apps/backend/workorder-service/webpack.config.js",
-          "outputPath": "dist/apps/backend/workorder-service"
-        },
-        "production": {
-          "webpackConfig": "apps/backend/workorder-service/webpack.config.js",
-          "outputPath": "dist/apps/backend/workorder-service"
-        }
+        "development": {},
+        "production": {}
       }
     },
-
-  
-
     "serve": {
       "executor": "@nx/js:node",
       "defaultConfiguration": "development",
@@ -44,16 +28,6 @@
         }
       }
     },
-
-    "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
-      "options": {
-        "jestConfig": "apps/backend/workorder-service/jest.config.ts",
-        "passWithNoTests": true
-      }
-    },
-
     "prune-lockfile": {
       "dependsOn": ["build"],
       "cache": true,
@@ -66,7 +40,6 @@
         "buildTarget": "build"
       }
     },
-
     "copy-workspace-modules": {
       "dependsOn": ["build"],
       "cache": true,
@@ -78,10 +51,17 @@
         "buildTarget": "build"
       }
     },
-
     "prune": {
       "dependsOn": ["prune-lockfile", "copy-workspace-modules"],
       "executor": "nx:noop"
+    },
+    "test": {
+      "options": {
+        "env": {
+          "...": true,
+          "NODE_OPTIONS": "--experimental-vm-modules"
+        }
+      }
     }
   }
 }

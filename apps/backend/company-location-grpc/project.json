@@ -5,18 +5,7 @@
   "projectType": "application",
   "tags": ["type:grpc", "domain:company-location", "scope:backend"],
   "targets": {
-    "build": {
-      "executor": "@nx/webpack:webpack",
-      "outputs": ["{workspaceRoot}/dist/apps/backend/company-location-grpc"],
-      "options": {
-        "webpackConfig": "apps/backend/company-location-grpc/webpack.config.js",
-        "outputPath": "dist/apps/backend/company-location-grpc",
-        "watch": false
-      }
-    },
-  
-
-     "serve": {
+    "serve": {
       "executor": "@nx/js:node",
       "defaultConfiguration": "development",
       "options": {
@@ -33,16 +22,6 @@
         }
       }
     },
-
-    "test": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/{projectRoot}"],
-      "options": {
-        "jestConfig": "apps/backend/company-location-grpc/jest.config.ts",
-        "passWithNoTests": true
-      }
-    },
-
     "prune-lockfile": {
       "dependsOn": ["build"],
       "cache": true,
@@ -55,7 +34,6 @@
         "buildTarget": "build"
       }
     },
-
     "copy-workspace-modules": {
       "dependsOn": ["build"],
       "cache": true,
@@ -67,10 +45,17 @@
         "buildTarget": "build"
       }
     },
-
     "prune": {
       "dependsOn": ["prune-lockfile", "copy-workspace-modules"],
       "executor": "nx:noop"
+    },
+    "test": {
+      "options": {
+        "env": {
+          "...": true,
+          "NODE_OPTIONS": "--experimental-vm-modules"
+        }
+      }
     }
   }
 }

@@ -1,3 +1,34 @@
+// These options were migrated by @nx/webpack:convert-to-inferred from
+// the project.json file and merged with the options in this file
+const configValues = {
+  build: {
+    default: {
+      target: 'node',
+      compiler: 'tsc',
+      main: './src/main.ts',
+      tsConfig: './tsconfig.app.json',
+      assets: ['./src/assets'],
+      optimization: false,
+      outputHashing: 'none',
+      generatePackageJson: true,
+      sourceMaps: false,
+      /**
+       * Keep npm/package dependencies outside main.js.
+       */
+      externalDependencies: 'all',
+      outputPath: '../../../dist/apps/backend/user-grpc',
+      watch: false,
+    },
+  },
+};
+
+// Determine the correct configValue to use based on the configuration
+const configuration = process.env.NX_TASK_TARGET_CONFIGURATION || 'default';
+
+const buildOptions = {
+  ...configValues.build.default,
+  ...configValues.build[configuration],
+};
 const { NxAppWebpackPlugin } = require('@nx/webpack/app-plugin');
 const CopyWebpackPlugin = require('copy-webpack-plugin');
 const { join } = require('path');
@@ -6,7 +37,7 @@ const workspaceRoot = join(__dirname, '../../../');
 
 const userPrismaClient = join(
   workspaceRoot,
-  'libs/backend/user-prisma/generated/user-client'
+  'libs/backend/user-prisma/generated/user-client',
 );
 
 module.exports = {
@@ -42,10 +73,7 @@ module.exports = {
   ],
 
   output: {
-    path: join(
-      workspaceRoot,
-      'dist/apps/backend/user-grpc'
-    ),
+    path: join(workspaceRoot, 'dist/apps/backend/user-grpc'),
     filename: 'main.js',
   },
 
@@ -54,27 +82,7 @@ module.exports = {
   },
 
   plugins: [
-    new NxAppWebpackPlugin({
-      target: 'node',
-      compiler: 'tsc',
-
-      main: './src/main.ts',
-      tsConfig: './tsconfig.app.json',
-
-      assets: ['./src/assets'],
-
-      optimization: false,
-      outputHashing: 'none',
-
-      generatePackageJson: true,
-
-      sourceMaps: false,
-
-      /**
-       * Keep npm/package dependencies outside main.js.
-       */
-      externalDependencies: 'all',
-    }),
+    new NxAppWebpackPlugin(buildOptions),
 
     new CopyWebpackPlugin({
       patterns: [
@@ -82,10 +90,7 @@ module.exports = {
          * gRPC proto
          */
         {
-          from: join(
-            workspaceRoot,
-            'libs/backend/proto/src/lib/user.proto'
-          ),
+          from: join(workspaceRoot, 'libs/backend/proto/src/lib/user.proto'),
           to: 'user.proto',
         },
 
