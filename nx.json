@@ -31,30 +31,6 @@
       "dependsOn": ["^build"],
       "inputs": ["production", "^production"]
     },
-    "@nx/eslint:lint": {
-      "cache": true,
-      "inputs": [
-        "default",
-        "^default",
-        "{workspaceRoot}/.eslintrc.json",
-        "{workspaceRoot}/.eslintignore",
-        "{workspaceRoot}/eslint.config.mjs",
-        "{workspaceRoot}/tools/eslint-rules/**/*"
-      ]
-    },
-    "@nx/jest:jest": {
-      "cache": true,
-      "inputs": ["default", "^production", "{workspaceRoot}/jest.preset.js"],
-      "options": {
-        "passWithNoTests": true
-      },
-      "configurations": {
-        "ci": {
-          "ci": true,
-          "codeCoverage": true
-        }
-      }
-    },
     "e2e-ci--**/*": {
       "dependsOn": ["^build"]
     },
@@ -62,7 +38,39 @@
       "cache": true,
       "dependsOn": ["^build"],
       "inputs": ["production", "^production"]
-    }
+    },
+    "e2e": [
+      {
+        "filter": {
+          "plugin": "@nx/jest/plugin"
+        },
+        "configurations": {
+          "ci": {
+            "ci": true,
+            "coverage": true
+          }
+        },
+        "options": {
+          "passWithNoTests": true
+        }
+      }
+    ],
+    "test": [
+      {
+        "filter": {
+          "plugin": "@nx/jest/plugin"
+        },
+        "configurations": {
+          "ci": {
+            "ci": true,
+            "coverage": true
+          }
+        },
+        "options": {
+          "passWithNoTests": true
+        }
+      }
+    ]
   },
   "plugins": [
     {
@@ -89,6 +97,78 @@
         "buildDepsTargetName": "build-deps",
         "watchDepsTargetName": "watch-deps"
       }
+    },
+    {
+      "plugin": "@nx/eslint/plugin",
+      "options": {
+        "cwd": "workspaceRoot",
+        "targetName": "lint"
+      },
+      "include": [
+        "libs/backend/product-prisma/**/*",
+        "libs/backend/user-prisma/**/*",
+        "libs/backend/workorder-prisma/**/*",
+        "libs/frontend/core/**/*",
+        "libs/frontend/data-access/**/*",
+        "libs/frontend/graphql-types/**/*",
+        "libs/frontend/shared/**/*",
+        "libs/frontend/ui/**/*"
+      ]
+    },
+    {
+      "plugin": "@nx/jest/plugin",
+      "options": {
+        "targetName": "test"
+      },
+      "include": [
+        "apps/backend/api-gateway/**/*",
+        "apps/backend/bff/**/*",
+        "apps/backend/company-grpc/**/*",
+        "apps/backend/company-location-grpc/**/*",
+        "apps/backend/product-service/**/*",
+        "apps/backend/user-grpc/**/*",
+        "apps/backend/workorder-service/**/*",
+        "libs/backend/company/**/*",
+        "libs/backend/company-grpc-client/**/*",
+        "libs/backend/company-location/**/*",
+        "libs/backend/company-location-grpc-client/**/*",
+        "libs/backend/company-location-prisma/**/*",
+        "libs/backend/company-prisma/**/*",
+        "libs/backend/graphql-types/**/*",
+        "libs/backend/logger/**/*",
+        "libs/backend/product/**/*",
+        "libs/backend/product-prisma/**/*",
+        "libs/backend/proto/**/*",
+        "libs/backend/registration/**/*",
+        "libs/backend/shared/**/*",
+        "libs/backend/shared-mappers/**/*",
+        "libs/backend/shared-types/**/*",
+        "libs/backend/user/**/*",
+        "libs/backend/user-grpc-client/**/*",
+        "libs/backend/user-prisma/**/*",
+        "libs/backend/workorder/**/*",
+        "libs/backend/workorder-prisma/**/*",
+        "libs/frontend/core/**/*",
+        "libs/frontend/data-access/**/*",
+        "libs/frontend/graphql-types/**/*",
+        "libs/frontend/shared/**/*",
+        "libs/frontend/ui/**/*"
+      ]
+    },
+    {
+      "plugin": "@nx/jest/plugin",
+      "options": {
+        "targetName": "e2e"
+      },
+      "include": [
+        "apps/backend/api-gateway-e2e/**/*",
+        "apps/backend/bff-e2e/**/*",
+        "apps/backend/company-grpc-e2e/**/*",
+        "apps/backend/company-location-grpc-e2e/**/*",
+        "apps/backend/product-service-e2e/**/*",
+        "apps/backend/user-grpc-e2e/**/*",
+        "apps/backend/workorder-service-e2e/**/*"
+      ]
     }
   ],
   "generators": {
@@ -247,5 +327,8 @@
       }
     ]
   },
-  "analytics": false
+  "analytics": false,
+  "affected": {
+    "legacy": true
+  }
 }

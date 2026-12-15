@@ -5,12 +5,10 @@
   "implicitDependencies": ["company-location-grpc"],
   "targets": {
     "e2e": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/{e2eProjectRoot}"],
-      "options": {
-        "jestConfig": "apps/backend/company-location-grpc-e2e/jest.config.ts",
-        "passWithNoTests": true
-      },
+      "outputs": [
+        "{workspaceRoot}/coverage/{e2eProjectRoot}",
+        "{workspaceRoot}/coverage/company-location-grpc-e2e"
+      ],
       "dependsOn": [
         "company-location-grpc:build",
         "company-location-grpc:serve"
