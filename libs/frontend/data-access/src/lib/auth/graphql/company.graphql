@@ -1,0 +1,8 @@
+mutation createCompany($createCompanyInput: CreateCompanyInput!) {
+  createCompany(createCompanyInput: $createCompanyInput) {
+    id
+    name
+    type
+    contact
+  }
+}

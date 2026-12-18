@@ -2,7 +2,11 @@
   "$schema": "./node_modules/nx/schemas/nx-schema.json",
   "defaultBase": "master",
   "namedInputs": {
-    "default": ["{projectRoot}/**/*", "sharedGlobals"],
+    "default": [
+      "{projectRoot}/**/*",
+      "!{projectRoot}/generated/**",
+      "sharedGlobals"
+    ],
     "production": [
       "default",
       "!{projectRoot}/.eslintrc.json",
@@ -15,7 +19,8 @@
       "!{projectRoot}/cypress/**/*",
       "!{projectRoot}/**/*.cy.[jt]s?(x)",
       "!{projectRoot}/cypress.config.[jt]s",
-      "!{projectRoot}/eslint.config.js"
+      "!{projectRoot}/eslint.config.js",
+      "!{projectRoot}/generated/**"
     ],
     "sharedGlobals": ["{workspaceRoot}/.github/workflows/ci.yml"]
   },
@@ -26,27 +31,47 @@
       "dependsOn": ["^build"],
       "inputs": ["production", "^production"]
     },
-    "@nx/eslint:lint": {
-      "cache": true,
-      "inputs": [
-        "default",
-        "{workspaceRoot}/.eslintrc.json",
-        "{workspaceRoot}/.eslintignore",
-        "{workspaceRoot}/eslint.config.mjs"
-      ]
-    },
-    "@nx/jest:jest": {
-      "cache": true,
-      "inputs": ["default", "^production", "{workspaceRoot}/jest.preset.js"],
-      "options": { "passWithNoTests": true },
-      "configurations": { "ci": { "ci": true, "codeCoverage": true } }
+    "e2e-ci--**/*": {
+      "dependsOn": ["^build"]
     },
     "e2e-ci--**/*": { "dependsOn": ["^build"] },
     "@nx/js:tsc": {
       "cache": true,
       "dependsOn": ["^build"],
       "inputs": ["production", "^production"]
-    }
+    },
+    "e2e": [
+      {
+        "filter": {
+          "plugin": "@nx/jest/plugin"
+        },
+        "configurations": {
+          "ci": {
+            "ci": true,
+            "coverage": true
+          }
+        },
+        "options": {
+          "passWithNoTests": true
+        }
+      }
+    ],
+    "test": [
+      {
+        "filter": {
+          "plugin": "@nx/jest/plugin"
+        },
+        "configurations": {
+          "ci": {
+            "ci": true,
+            "coverage": true
+          }
+        },
+        "options": {
+          "passWithNoTests": true
+        }
+      }
+    ]
   },
   "plugins": [
     {
@@ -68,6 +93,78 @@
         "buildDepsTargetName": "build-deps",
         "watchDepsTargetName": "watch-deps"
       }
+    },
+    {
+      "plugin": "@nx/eslint/plugin",
+      "options": {
+        "cwd": "workspaceRoot",
+        "targetName": "lint"
+      },
+      "include": [
+        "libs/backend/product-prisma/**/*",
+        "libs/backend/user-prisma/**/*",
+        "libs/backend/workorder-prisma/**/*",
+        "libs/frontend/core/**/*",
+        "libs/frontend/data-access/**/*",
+        "libs/frontend/graphql-types/**/*",
+        "libs/frontend/shared/**/*",
+        "libs/frontend/ui/**/*"
+      ]
+    },
+    {
+      "plugin": "@nx/jest/plugin",
+      "options": {
+        "targetName": "test"
+      },
+      "include": [
+        "apps/backend/api-gateway/**/*",
+        "apps/backend/bff/**/*",
+        "apps/backend/company-grpc/**/*",
+        "apps/backend/company-location-grpc/**/*",
+        "apps/backend/product-service/**/*",
+        "apps/backend/user-grpc/**/*",
+        "apps/backend/workorder-service/**/*",
+        "libs/backend/company/**/*",
+        "libs/backend/company-grpc-client/**/*",
+        "libs/backend/company-location/**/*",
+        "libs/backend/company-location-grpc-client/**/*",
+        "libs/backend/company-location-prisma/**/*",
+        "libs/backend/company-prisma/**/*",
+        "libs/backend/graphql-types/**/*",
+        "libs/backend/logger/**/*",
+        "libs/backend/product/**/*",
+        "libs/backend/product-prisma/**/*",
+        "libs/backend/proto/**/*",
+        "libs/backend/registration/**/*",
+        "libs/backend/shared/**/*",
+        "libs/backend/shared-mappers/**/*",
+        "libs/backend/shared-types/**/*",
+        "libs/backend/user/**/*",
+        "libs/backend/user-grpc-client/**/*",
+        "libs/backend/user-prisma/**/*",
+        "libs/backend/workorder/**/*",
+        "libs/backend/workorder-prisma/**/*",
+        "libs/frontend/core/**/*",
+        "libs/frontend/data-access/**/*",
+        "libs/frontend/graphql-types/**/*",
+        "libs/frontend/shared/**/*",
+        "libs/frontend/ui/**/*"
+      ]
+    },
+    {
+      "plugin": "@nx/jest/plugin",
+      "options": {
+        "targetName": "e2e"
+      },
+      "include": [
+        "apps/backend/api-gateway-e2e/**/*",
+        "apps/backend/bff-e2e/**/*",
+        "apps/backend/company-grpc-e2e/**/*",
+        "apps/backend/company-location-grpc-e2e/**/*",
+        "apps/backend/product-service-e2e/**/*",
+        "apps/backend/user-grpc-e2e/**/*",
+        "apps/backend/workorder-service-e2e/**/*"
+      ]
     }
   ],
   "generators": {
@@ -76,6 +173,158 @@
       "linter": "eslint",
       "style": "scss",
       "unitTestRunner": "jest"
+    },
+    "@nx/angular:library": {
+      "linter": "eslint",
+      "unitTestRunner": "jest"
+    },
+    "@nx/angular:component": {
+      "style": "scss"
     }
+  },
+  "projects": {
+    "logger": {
+      "tags": ["type:lib", "scope:backend", "area:logger"]
+    },
+    "prisma": {
+      "tags": ["type:lib", "scope:backend", "area:prisma"]
+    },
+    "user-prisma": {
+      "tags": ["type:lib", "scope:backend", "area:user-prisma"]
+    },
+    "company-prisma": {
+      "tags": ["type:lib", "scope:backend", "area:company-prisma"]
+    },
+    "company-location-prisma": {
+      "tags": ["type:lib", "scope:backend", "area:company-location-prisma"]
+    },
+    "backend-shared": {
+      "tags": ["type:lib", "scope:backend", "area:shared"],
+      "implicitDependencies": ["user-prisma", "workorder-prisma"]
+    },
+    "company": {
+      "tags": ["type:feature", "scope:backend", "area:company"],
+      "implicitDependencies": ["user-prisma", "backend-shared"]
+    },
+    "company-location": {
+      "tags": ["type:feature", "scope:backend", "area:company-location"],
+      "implicitDependencies": ["user-prisma", "backend-shared", "company"]
+    },
+    "registration": {
+      "tags": ["type:feature", "scope:backend", "area:registration"],
+      "implicitDependencies": ["user-prisma", "backend-shared", "company"]
+    },
+    "product": {
+      "tags": ["type:feature", "scope:backend", "area:product"],
+      "implicitDependencies": ["product-prisma", "backend-shared"]
+    },
+    "user": {
+      "tags": ["type:feature", "scope:backend", "area:user"],
+      "implicitDependencies": ["user-prisma", "backend-shared"]
+    },
+    "workorder": {
+      "tags": ["type:feature", "scope:backend", "area:workorder"],
+      "implicitDependencies": ["workorder-prisma", "backend-shared"]
+    },
+    "api-gateway": {
+      "tags": ["type:gateway", "scope:backend", "area:gateway"],
+      "implicitDependencies": ["backend-shared", "product", "user", "workorder"]
+    },
+    "backend-product-service": {
+      "tags": ["type:service", "scope:backend", "area:product"],
+      "implicitDependencies": ["backend-shared", "product"]
+    },
+    "workorder-service": {
+      "tags": ["type:service", "scope:backend", "area:workorder"],
+      "implicitDependencies": ["backend-shared", "workorder"]
+    },
+    "company-grpc": {
+      "tags": ["type:grpc", "domain:company", "scope:backend"]
+    },
+    "user-grpc": {
+      "tags": ["type:grpc", "domain:user", "scope:backend"]
+    },
+    "company-location-grpc": {
+      "tags": ["type:grpc", "domain:company-location", "scope:backend"]
+    },
+    "frontend": {
+      "tags": ["type:app", "scope:frontend"]
+    },
+    "frontend-core": {
+      "tags": [
+        "type:core",
+        "type:generated",
+        "type:buildable",
+        "scope:frontend"
+      ]
+    },
+    "frontend-graphql-types": {
+      "tags": [
+        "type:graphql-types",
+        "type:generated",
+        "type:buildable",
+        "scope:frontend"
+      ]
+    },
+    "frontend-shared": {
+      "tags": ["type:shared", "scope:frontend"],
+      "implicitDependencies": ["frontend-graphql-types"]
+    },
+    "frontend-data-access": {
+      "tags": ["type:lib", "scope:frontend"],
+      "implicitDependencies": [
+        "frontend-shared",
+        "frontend-core",
+        "frontend-graphql-types"
+      ]
+    },
+    "ui": {
+      "tags": ["type:ui", "scope:frontend", "platform:angular"],
+      "implicitDependencies": ["frontend-data-access", "frontend-shared"]
+    }
+  },
+  "enforce-module-boundaries": {
+    "allowedDependencies": [
+      {
+        "sourceTag": "scope:backend",
+        "onlyDependOnLibsWithTags": ["scope:backend"]
+      },
+      {
+        "sourceTag": "scope:frontend",
+        "onlyDependOnLibsWithTags": ["scope:frontend"]
+      },
+      {
+        "sourceTag": "type:app",
+        "onlyDependOnLibsWithTags": ["type:shared", "type:feature"]
+      },
+      {
+        "sourceTag": "type:service",
+        "onlyDependOnLibsWithTags": ["type:feature", "type:lib"]
+      },
+      {
+        "sourceTag": "type:feature",
+        "onlyDependOnLibsWithTags": ["type:lib"]
+      },
+      {
+        "sourceTag": "type:gateway",
+        "onlyDependOnLibsWithTags": ["type:lib", "type:feature"]
+      },
+      {
+        "sourceTag": "area:logger",
+        "onlyDependOnLibsWithTags": []
+      },
+      {
+        "sourceTag": "type:graphql-types",
+        "onlyDependOnLibsWithTags": [
+          "type:graphql-types",
+          "type:shared",
+          "type:buildable"
+        ]
+      }
+    ]
+  },
+  "analytics": false,
+  "affected": {
+    "legacy": true
   }
 }

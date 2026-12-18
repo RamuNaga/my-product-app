@@ -1,0 +1,15 @@
+{
+  "name": "user-grpc-e2e",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "implicitDependencies": ["user-grpc"],
+  "targets": {
+    "e2e": {
+      "outputs": [
+        "{workspaceRoot}/coverage/{e2eProjectRoot}",
+        "{workspaceRoot}/coverage/user-grpc-e2e"
+      ],
+      "dependsOn": ["user-grpc:build", "user-grpc:serve"]
+    }
+  }
+}

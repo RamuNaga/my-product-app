@@ -1,0 +1,12 @@
+query findAllProducts {
+  products {
+    id
+    productCode
+    name
+    description
+    image
+    productWeight
+    price
+    createdAt
+  }
+}

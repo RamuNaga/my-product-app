@@ -1,22 +1,21 @@
-/**
- * This is not a production server yet!
- * This is only a minimal backend to get started.
- */
+import { ProductServiceModule } from './app/product-service.module';
+import { bootstrapMicroservice } from '@my-product-app/backend-shared';
+import { protoPaths, protoPackages } from '@my-product-app/backend-proto';
 
-import { Logger } from '@nestjs/common';
-import { NestFactory } from '@nestjs/core';
-
-import { AppModule } from './app/app.module';
-
-async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
-  const globalPrefix = 'api';
-  app.setGlobalPrefix(globalPrefix);
-  const port = process.env.PORT || 3000;
-  await app.listen(port);
-  Logger.log(
-    `🚀 Application is running on: http://localhost:${port}/${globalPrefix}`
-  );
+async function startProductService() {
+  console.log('Starting Product Service (gRPC)');
+  console.log('Using proto file:', protoPaths.product);
+  console.log('Using proto package:', protoPackages.product);
+  await bootstrapMicroservice(ProductServiceModule, {
+    hostEnv: 'MICROSERVICE_HOST',
+    portEnv: 'PRODUCT_SERVICE_PORT',
+    fallbackPort: 4001,
+    serviceName: 'Product Service',
+    grpc: {
+      package: protoPackages.product,
+      protoPath: protoPaths.product,
+    },
+  });
 }
 
-bootstrap();
+startProductService();

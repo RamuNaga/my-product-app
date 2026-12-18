@@ -1,0 +1,61 @@
+{
+  "name": "company-grpc",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/backend/company-grpc/src",
+  "projectType": "application",
+  "tags": ["type:grpc", "domain:company", "scope:backend"],
+  "targets": {
+    "serve": {
+      "executor": "@nx/js:node",
+      "defaultConfiguration": "development",
+      "options": {
+        "buildTarget": "company-grpc:build",
+        "runBuildTargetDependencies": true,
+        "inspect": false
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "company-grpc:build:development"
+        },
+        "production": {
+          "buildTarget": "company-grpc:build:production"
+        }
+      }
+    },
+    "prune-lockfile": {
+      "dependsOn": ["build"],
+      "cache": true,
+      "executor": "@nx/js/prune-lockfile",
+      "outputs": [
+        "{workspaceRoot}/dist/apps/backend/company-grpc/package.json",
+        "{workspaceRoot}/dist/apps/backend/company-grpc/pnpm-lock.yaml"
+      ],
+      "options": {
+        "buildTarget": "build"
+      }
+    },
+    "copy-workspace-modules": {
+      "dependsOn": ["build"],
+      "cache": true,
+      "outputs": [
+        "{workspaceRoot}/dist/apps/backend/company-grpc/workspace_modules"
+      ],
+      "executor": "@nx/js/copy-workspace-modules",
+      "options": {
+        "buildTarget": "build"
+      }
+    },
+    "prune": {
+      "dependsOn": ["prune-lockfile", "copy-workspace-modules"],
+      "executor": "nx:noop"
+    },
+    "test": {
+      "options": {
+        "env": {
+          "...": true,
+          "NODE_OPTIONS": "--experimental-vm-modules"
+        }
+      }
+    }
+  }
+}

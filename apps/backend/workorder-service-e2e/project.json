@@ -1,0 +1,15 @@
+{
+  "name": "workorder-service-e2e",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "implicitDependencies": ["workorder-service"],
+  "targets": {
+    "e2e": {
+      "outputs": [
+        "{workspaceRoot}/coverage/{e2eProjectRoot}",
+        "{workspaceRoot}/coverage/workorder-service-e2e"
+      ],
+      "dependsOn": ["workorder-service:build"]
+    }
+  }
+}

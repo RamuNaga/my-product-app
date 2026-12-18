@@ -1,0 +1,27 @@
+<mat-form-field appearance="outline" class="w-full">
+  <mat-label>{{ label }}</mat-label>
+  <input
+    matInput
+    [type]="type"
+    [placeholder]="placeholder"
+    [value]="value"
+    [required]="required"
+    [disabled]="isDisabled"
+    [readonly]="readonly"
+    (input)="onInput($event)"
+    (blur)="onBlur()"
+  />
+
+  @if (control; as formControl) {
+    @if (formControl.invalid && formControl.touched) {?
+      <mat-error>
+        @if (formControl.errors?.['required']) {
+          This field is required
+        }
+        @if (formControl.errors?.['email']) {
+          Please enter a valid email
+        }
+      </mat-error>
+    }
+  }
+</mat-form-field>

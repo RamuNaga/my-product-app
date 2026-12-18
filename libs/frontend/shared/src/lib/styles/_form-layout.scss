@@ -1,0 +1,93 @@
+// _form-layout.scss
+
+.form-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+  min-height: 100vh;
+  background-color: var(--mat-sys-secondary-container);
+  color: var(--mat-sys-on-secondary-container);
+  overflow: hidden;
+}
+
+.form-card {
+  width: 100%;
+  max-width: 660px;
+  background-color: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+  padding: 2rem;
+  border-radius: 24px;
+  box-shadow: var(--mat-sys-level3);
+  height: auto; // Remove fixed height
+  max-height: none; // Ensure it's not constrained
+  overflow: visible; // Ensure child content doesn’t overflow
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+.form-field {
+  width: 100%;
+  padding-top: 10px;
+}
+
+.form-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+
+  .form-field {
+    flex: 1;
+    min-width: 180px; // ensures fields don't shrink too small
+  }
+}
+
+.form-full-width {
+  width: 100%;
+}
+
+/* Kill internal tab scroll and fix padding */
+::ng-deep .mat-mdc-tab-body-content {
+  overflow: visible !important;
+  max-height: none !important;
+  padding-right: 0 !important;
+  scroll-behavior: smooth;
+}
+
+/* Add padding-bottom below the tab header to avoid content crowding */
+::ng-deep .mat-tab-group .mat-tab-header {
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+@media (max-width: 600px) {
+  .form-card {
+    padding: 1.5rem;
+    border-radius: 16px;
+  }
+}
+
+mat-card-header {
+  justify-content: center;
+  background-color: #22c55e !important;
+  color: white;
+  align-items: center;
+  text-align: center;
+  border-radius: 11px;
+}
+mat-card-title {
+  font-weight: normal;
+}
+.mat-mdc-card-header {
+  padding: 0.5rem;
+}

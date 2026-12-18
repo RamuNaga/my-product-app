@@ -1,0 +1,14 @@
+{
+  "name": "@my-product-app/user",
+  "version": "0.0.1",
+  "private": true,
+  "type": "commonjs",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "dependencies": {
+    "@my-product-app/user-prisma": "workspace:*",
+    "@my-product-app/backend-shared": "workspace:*",
+    "@nestjs/common": "^12.0.1",
+    "tslib": "^2.3.0"
+  }
+}

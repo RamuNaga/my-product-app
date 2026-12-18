@@ -1,0 +1,28 @@
+{
+  "name": "backend-shared",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/backend/shared/src",
+  "projectType": "library",
+  "tags": ["type:lib", "type:shared", "scope:shared", "area:shared"],
+  "implicitDependencies": ["proto"],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/backend/shared",
+        "main": "libs/backend/shared/src/index.ts",
+        "tsConfig": "libs/backend/shared/tsconfig.lib.json",
+        "assets": ["libs/backend/shared/*.md"]
+      }
+    },
+    "test": {
+      "options": {
+        "env": {
+          "...": true,
+          "NODE_OPTIONS": "--experimental-vm-modules"
+        }
+      }
+    }
+  }
+}

@@ -1,1 +1,156 @@
-/* You can add global styles to this file, and also import other style files */
+// ----------------------------
+// 1. Import Angular Material Core
+// ----------------------------
+@use '@angular/material' as mat;
+@include mat.core();
+
+// ----------------------------
+// 3. Define Angular Material Theme
+// ----------------------------
+$my-density: (
+  scale: 0,
+);
+
+$my-theme: mat.define-theme(
+  (
+    color: (
+      theme-type: light,
+      primary: mat.$azure-palette,
+      use-system-variables: true,
+    ),
+    typography: (
+      plain-family: 'Roboto',
+      brand-family: 'Open Sans',
+      bold-weight: 900,
+      medium-weight: 500,
+      regular-weight: 300,
+      use-system-variables: true,
+    ),
+    density: $my-density,
+  )
+);
+
+// ----------------------------
+// 4. Apply Material Theme Tokens
+// ----------------------------
+:root {
+  @include mat.all-component-themes($my-theme);
+  @include mat.system-level-colors($my-theme);
+  @include mat.system-level-typography($my-theme);
+}
+
+// ----------------------------
+// 5. Apply Tailwind AFTER Material + AG Grid
+// ----------------------------
+@tailwind components;
+@tailwind utilities;
+
+// ----------------------------
+// 6. Global Box-Sizing & Reset
+// ----------------------------
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  max-width: 100vw;
+  overflow-x: hidden;
+  height: 100%;
+  font-family: Roboto, sans-serif;
+  color-scheme: light;
+  background-color: var(--mat-sys-secondary);
+}
+
+app-root {
+  display: block;
+  height: 100%;
+}
+
+// ----------------------------
+// 8. Angular Material Overrides
+// ----------------------------
+.active-link {
+  @apply bg-green-500 text-white;
+}
+
+.mat-mdc-floating-label {
+  color: rgba(0, 0, 0, 0.87);
+  font-weight: 500;
+}
+
+.mat-mdc-tab-label-container {
+  padding-bottom: 15px;
+}
+
+.mat-mdc-tab-body.mat-mdc-tab-body-active {
+  overflow: hidden !important;
+  padding-bottom: 5px;
+}
+
+.mat-mdc-form-field-subscript-wrapper .mat-mdc-error {
+  font-size: 0.75rem;
+  color: #ec5b51;
+}
+
+.mat-toolbar.custom-bg {
+  background-color: #333f48 !important;
+  color: white;
+}
+
+.mat-icon-bg {
+  background-color: #333f48 !important;
+  border-radius: 50%;
+  color: white;
+}
+
+.mat-mdc-tab-body-content {
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+}
+
+::ng-deep .mat-mdc-form-field-outline,
+::ng-deep .mdc-notched-outline {
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.custom-theme-container {
+  @include mat.theme-overrides(
+    (
+      primary: #ebdcff,
+      on-primary: #230f46,
+      body-medium: 500 1.15rem/1.3rem Arial,
+      corner-large: 32px,
+      level3: 0 4px 6px 1px var(--mat-sys-surface-dim),
+    )
+  );
+}
+
+.snackbar-success {
+  background-color: #4caf50;
+  color: white;
+}
+
+.snackbar-error {
+  background-color: #f44336;
+  color: white;
+}
+
+// ----------------------------
+// 9. Responsive Tweaks
+// ----------------------------
+@media (max-width: 600px) {
+  .auth-card {
+    padding: 1.5rem;
+    border-radius: 16px;
+  }
+
+  .form-actions {
+    margin-top: 1rem;
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "name": "@my-product-app/company-location-grpc-client",
+  "version": "0.0.1",
+  "private": true,
+  "type": "commonjs",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "dependencies": {
+    "@my-product-app/backend-graphql-types": "0.0.1",
+    "@my-product-app/backend-proto": "0.0.1",
+    "@my-product-app/backend-shared": "0.0.1",
+    "@nestjs/common": "^12.0.1",
+    "@nestjs/microservices": "^12.0.1",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  }
+}

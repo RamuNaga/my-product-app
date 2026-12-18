@@ -1,0 +1,44 @@
+{
+  "name": "frontend-shared",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/frontend/shared/src",
+  "prefix": "lib",
+  "projectType": "library",
+  "tags": [
+    "type:shared",
+    "type:generated",
+    "type:buildable",
+    "platform:angular",
+    "scope:frontend"
+  ],
+  "implicitDependencies": [
+    "frontend-core",
+    "frontend-graphql-types",
+    "frontend-data-access"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/frontend/shared",
+        "main": "libs/frontend/shared/src/index.ts",
+        "tsConfig": "libs/frontend/shared/tsconfig.lib.json",
+        "assets": ["libs/frontend/shared/*.md"]
+      }
+    },
+    "lint": {
+      "inputs": [
+        "default",
+        "^default",
+        "{workspaceRoot}/.eslintrc.json",
+        "{workspaceRoot}/.eslintignore",
+        "{workspaceRoot}/eslint.config.mjs",
+        "{workspaceRoot}/tools/eslint-rules/**/*",
+        {
+          "externalDependencies": ["eslint"]
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "frontend-core",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/frontend/core/src",
+  "prefix": "lib",
+  "projectType": "library",
+  "tags": [
+    "type:core",
+    "type:generated",
+    "type:buildable",
+    "platform:angular",
+    "scope:frontend"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/frontend/core",
+        "main": "libs/frontend/core/src/index.ts",
+        "tsConfig": "libs/frontend/core/tsconfig.lib.json",
+        "assets": ["libs/frontend/core/*.md"]
+      }
+    },
+    "lint": {
+      "inputs": [
+        "default",
+        "^default",
+        "{workspaceRoot}/.eslintrc.json",
+        "{workspaceRoot}/.eslintignore",
+        "{workspaceRoot}/eslint.config.mjs",
+        "{workspaceRoot}/tools/eslint-rules/**/*",
+        {
+          "externalDependencies": ["eslint"]
+        }
+      ]
+    }
+  }
+}

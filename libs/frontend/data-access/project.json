@@ -1,0 +1,39 @@
+{
+  "name": "frontend-data-access",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/frontend/data-access/src",
+  "prefix": "lib",
+  "projectType": "library",
+  "tags": [
+    "type:buildable",
+    "type:feature",
+    "platform:angular",
+    "scope:frontend"
+  ],
+  "implicitDependencies": ["frontend-core", "frontend-graphql-types"],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/frontend/data-access",
+        "main": "libs/frontend/data-access/src/index.ts",
+        "tsConfig": "libs/frontend/data-access/tsconfig.lib.json",
+        "assets": ["libs/frontend/data-access/*.md"]
+      }
+    },
+    "lint": {
+      "inputs": [
+        "default",
+        "^default",
+        "{workspaceRoot}/.eslintrc.json",
+        "{workspaceRoot}/.eslintignore",
+        "{workspaceRoot}/eslint.config.mjs",
+        "{workspaceRoot}/tools/eslint-rules/**/*",
+        {
+          "externalDependencies": ["eslint"]
+        }
+      ]
+    }
+  }
+}

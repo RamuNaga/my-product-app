@@ -1,0 +1,27 @@
+<div
+  class="flex flex-col gap-4 w-full max-w-md mx-auto"
+  [formGroup]="companyGroup"
+>
+  <lib-input-field
+    formControlName="name"
+    label="Company Name"
+    placeholder="Enter company name"
+    [required]="true"
+    [readonly]="true"
+  ></lib-input-field>
+
+  <lib-select-field
+    formControlName="type"
+    label="Company Type"
+    [options]="companyTypes()"
+    [required]="true"
+  ></lib-select-field>
+
+  <lib-input-field
+    formControlName="contact"
+    label="Company Contact Number"
+    placeholder="Enter contact number"
+    [required]="true"
+    [readonly]="true"
+  ></lib-input-field>
+</div>

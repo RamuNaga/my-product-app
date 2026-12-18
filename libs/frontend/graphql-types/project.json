@@ -1,0 +1,38 @@
+{
+  "name": "frontend-graphql-types",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/frontend/graphql-types/src",
+  "prefix": "lib",
+  "projectType": "library",
+  "tags": [
+    "type:graphql-types",
+    "type:generated",
+    "type:buildable",
+    "scope:frontend"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/frontend/graphql-types",
+        "main": "libs/frontend/graphql-types/src/index.ts",
+        "tsConfig": "libs/frontend/graphql-types/tsconfig.lib.json",
+        "assets": ["libs/frontend/graphql-types/*.md"]
+      }
+    },
+    "lint": {
+      "inputs": [
+        "default",
+        "^default",
+        "{workspaceRoot}/.eslintrc.json",
+        "{workspaceRoot}/.eslintignore",
+        "{workspaceRoot}/eslint.config.mjs",
+        "{workspaceRoot}/tools/eslint-rules/**/*",
+        {
+          "externalDependencies": ["eslint"]
+        }
+      ]
+    }
+  }
+}

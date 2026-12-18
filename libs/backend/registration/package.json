@@ -1,0 +1,21 @@
+{
+  "name": "@my-product-app/backend-registration",
+  "version": "0.0.1",
+  "private": true,
+  "type": "commonjs",
+  "main": "./src/index.js",
+  "types": "./src/index.d.ts",
+  "dependencies": {
+    "tslib": "^2.3.0",
+    "@nestjs/common": "^12.0.1",
+    "@nestjs/microservices": "^12.0.1",
+    "rxjs": "^7.8.1",
+    "@my-product-app/user-grpc-client": "0.0.1",
+    "@my-product-app/company-grpc-client": "0.0.1",
+    "@my-product-app/company-location-grpc-client": "0.0.1",
+    "@my-product-app/backend-graphql-types": "0.0.1",
+    "@my-product-app/backend-proto": "0.0.1",
+    "@my-product-app/backend-shared": "0.0.1",
+    "@my-product-app/backend-shared-mappers": "0.0.1"
+  }
+}

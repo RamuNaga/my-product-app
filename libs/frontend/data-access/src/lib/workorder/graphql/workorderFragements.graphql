@@ -1,0 +1,58 @@
+# fragments/workorder.graphql
+
+# Base fragment for stage 1 creation
+fragment WorkorderBaseFields on WorkOrder {
+  id
+  clientLocation
+  vendorOrClient
+  quantity
+  deliveryDate
+  description
+}
+
+# Full fragment including all details for queries
+fragment WorkorderFields on WorkOrder {
+  ...WorkorderBaseFields
+  workOrderCode
+  status
+  priority
+  productId
+  createdById
+  approvedById
+  companyId
+  attachments
+  assignedTo
+  comments
+  createdAt
+  updatedAt
+}
+
+# Minimal display for tables/lists
+fragment WorkorderListFields on WorkOrder {
+  id
+  workOrderCode
+  clientLocation
+  vendorOrClient
+  quantity
+  deliveryDate
+  status
+  priority
+  productId
+  createdAt
+  description
+}
+
+# Full details for single workorder view
+fragment WorkorderDetailsFields on WorkOrder {
+  ...WorkorderListFields
+  description
+  productId
+  createdById
+  approvedById
+  companyId
+  attachments
+  assignedTo
+  comments
+  createdAt
+  updatedAt
+}

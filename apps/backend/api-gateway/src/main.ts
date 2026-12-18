@@ -1,27 +1,16 @@
-/**
- * This is not a production server yet!
- * This is only a minimal backend to get started.
- */
-import { MicroserviceOptions, Transport } from '@nestjs/microservices';
-import { Logger } from '@nestjs/common';
-import { NestFactory } from '@nestjs/core';
+import { ApiGatewayModule } from './app/api-gateway.module';
+import { bootstrapMicroservice } from '@my-product-app/backend-shared';
 
-import { AppModule } from './app/app.module';
+async function startApiGateway() {
+  console.log('Starting API Gateway...');
 
-async function bootstrap() {
-  const app = await NestFactory.create(AppModule);
-  app.connectMicroservice<MicroserviceOptions>({
-    transport: Transport.TCP,
-    options: {
-      host: process.env.MICROSERVICE_HOST,
-      port: Number(process.env.MICROSERVICE_PORT),
-    },
+  // Start API Gateway as HTTP + GraphQL server
+  await bootstrapMicroservice(ApiGatewayModule, {
+    hostEnv: 'MICROSERVICE_HOST',
+    portEnv: 'API_GATEWAY_PORT',
+    fallbackPort: 3000,
+    serviceName: 'API_GATEWAY',
   });
-  await app.startAllMicroservices(); // important!
-  await app.listen(process.env.MICROSERVICE_PORT || 3000);
-  console.log(
-    `🚀 Gateway is running on http://localhost:${process.env.PORT || 3000}`
-  );
 }
 
-bootstrap();
+startApiGateway();

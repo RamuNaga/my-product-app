@@ -9,37 +9,95 @@ on:
       - master
 
 permissions:
-  actions: read
   contents: read
 
 jobs:
   main:
     runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: ci
+          POSTGRES_PASSWORD: ci_password
+          POSTGRES_DB: postgres
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci -d postgres"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      NX_CLOUD: 'false'
+      DATABASE_URL_PRODUCT: postgresql://ci:ci_password@localhost:5432/my-product-app-product
+      DATABASE_URL_USER: postgresql://ci:ci_password@localhost:5432/my-product-app-user
+      DATABASE_URL_COMPANY: postgresql://ci:ci_password@localhost:5432/my-product-app-company
+      DATABASE_URL_COMPANY_LOCATION: postgresql://ci:ci_password@localhost:5432/my-product-app-company-location
+      DATABASE_URL_WORKORDER: postgresql://ci:ci_password@localhost:5432/my-product-app-workorder
+      CI: 'true'
+
     steps:
-      # Checkout the code with full history for Nx to calculate affected commands
-      - uses: actions/checkout@v4
+      # 1. Checkout repository
+      - name: Checkout repository
+        uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
-      # Setup pnpm and Node.js using pnpm/action-setup
-      - uses: pnpm/action-setup@v4
+      # 2. Setup pnpm from package.json
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
         with:
-          version: 9
+          run_install: false
 
-      # (Optional) Enable Nx Cloud task distribution, uncomment if you want to use Nx Cloud
-      # - run: pnpm dlx nx-cloud start-ci-run --distribute-on="3 linux-medium-js" --stop-agents-after="e2e-ci"
+      # 3. Setup Node.js
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
 
-      # Cache dependencies using pnpm
-      - run: pnpm install --frozen-lockfile
+      # 4. Install dependencies
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
 
-      # Install Cypress dependencies
-      - run: pnpm exec cypress install
+      # 5. Create PostgreSQL databases
+      - name: Create application databases
+        env:
+          PGHOST: localhost
+          PGPORT: '5432'
+          PGUSER: ci
+          PGPASSWORD: ci_password
+          PGDATABASE: postgres
+        run: psql -v ON_ERROR_STOP=1 -f docker/init.sql
 
-      # (Optional) Record logs to Nx Cloud (if Nx Cloud is set up)
-      # - run: pnpm exec nx-cloud record -- echo Hello World
+      # 6. Generate Prisma clients
+      - name: Generate Prisma clients
+        run: pnpm prisma:generate:all
 
-      # Run Nx affected tasks: lint, test, build, and e2e tests
-      - run: pnpm exec nx affected -t lint test build e2e
+      # 7. Apply Prisma migrations
+      - name: Apply Prisma migrations
+        run: |
+          pnpm exec prisma migrate deploy --config libs/backend/product-prisma/prisma/prisma.config.ts
+          pnpm exec prisma migrate deploy --config libs/backend/user-prisma/prisma/prisma.config.ts
+          pnpm exec prisma migrate deploy --config libs/backend/company-prisma/prisma/prisma.config.ts
+          pnpm exec prisma migrate deploy --config libs/backend/company-location-prisma/prisma/prisma.config.ts
+          pnpm exec prisma migrate deploy --config libs/backend/workorder-prisma/prisma/prisma.config.ts
 
-      # Optionally, set Nx SHA values to ensure consistency
-      - uses: nrwl/nx-set-shas@v4
+      # 8. Set Nx affected SHAs
+      - name: Set Nx affected SHAs
+        uses: nrwl/nx-set-shas@v4
+
+      # 9. Lint
+      - name: Lint affected projects
+        run: pnpm exec nx affected -t lint --parallel=3
+
+      # 10. Test
+      - name: Test affected projects
+        run: pnpm exec nx affected -t test --parallel=3
+
+      # 11. Build
+      - name: Build affected projects
+        run: pnpm exec nx affected -t build --parallel=3

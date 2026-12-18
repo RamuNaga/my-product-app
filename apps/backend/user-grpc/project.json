@@ -1,0 +1,34 @@
+{
+  "name": "user-grpc",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "apps/backend/user-grpc/src",
+  "projectType": "application",
+  "tags": ["type:grpc", "domain:user", "scope:backend"],
+  "targets": {
+    "serve": {
+      "executor": "@nx/js:node",
+      "defaultConfiguration": "development",
+      "options": {
+        "buildTarget": "user-grpc:build",
+        "runBuildTargetDependencies": true,
+        "inspect": false
+      },
+      "configurations": {
+        "development": {
+          "buildTarget": "user-grpc:build:development"
+        },
+        "production": {
+          "buildTarget": "user-grpc:build:production"
+        }
+      }
+    },
+    "test": {
+      "options": {
+        "env": {
+          "...": true,
+          "NODE_OPTIONS": "--experimental-vm-modules"
+        }
+      }
+    }
+  }
+}

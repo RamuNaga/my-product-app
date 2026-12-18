@@ -1,0 +1,28 @@
+{
+  "name": "registration",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/backend/registration/src",
+  "projectType": "library",
+  "tags": ["type:feature", "scope:backend", "area:registration"],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/backend/registration",
+        "tsConfig": "libs/backend/registration/tsconfig.lib.json",
+        "packageJson": "libs/backend/registration/package.json",
+        "main": "libs/backend/registration/src/index.ts",
+        "assets": ["libs/backend/registration/*.md"]
+      }
+    },
+    "test": {
+      "options": {
+        "env": {
+          "...": true,
+          "NODE_OPTIONS": "--experimental-vm-modules"
+        }
+      }
+    }
+  }
+}

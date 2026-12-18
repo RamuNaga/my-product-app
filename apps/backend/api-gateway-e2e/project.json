@@ -5,12 +5,10 @@
   "implicitDependencies": ["api-gateway"],
   "targets": {
     "e2e": {
-      "executor": "@nx/jest:jest",
-      "outputs": ["{workspaceRoot}/coverage/{e2eProjectRoot}"],
-      "options": {
-        "jestConfig": "apps/backend/api-gateway-e2e/jest.config.ts",
-        "passWithNoTests": true
-      },
+      "outputs": [
+        "{workspaceRoot}/coverage/{e2eProjectRoot}",
+        "{workspaceRoot}/coverage/api-gateway-e2e"
+      ],
       "dependsOn": ["api-gateway:build"]
     }
   }

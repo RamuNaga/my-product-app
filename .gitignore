@@ -5,8 +5,15 @@ dist
 tmp
 out-tsc
 
+
 # dependencies
 node_modules
+
+# uploads
+uploads
+
+# backups
+backups
 
 # IDEs and editors
 /.idea
@@ -42,3 +49,16 @@ Thumbs.db
 .nx/workspace-data
 
 .angular
+.pnpm-store
+
+.cursor\rules\nx-rules.mdc
+.github\instructions\nx.instructions.md
+
+.env
+.env.local
+.env.docker
+
+.nx/polygraph
+.claude/worktrees
+.claude/settings.local.json
+.nx/self-healing

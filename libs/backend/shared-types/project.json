@@ -1,0 +1,28 @@
+{
+  "name": "shared-types",
+  "$schema": "../../../node_modules/nx/schemas/project-schema.json",
+  "sourceRoot": "libs/backend/shared-types/src",
+  "projectType": "library",
+  "tags": [],
+  "targets": {
+    "build": {
+      "executor": "@nx/js:tsc",
+      "outputs": ["{options.outputPath}"],
+      "options": {
+        "outputPath": "dist/libs/backend/shared-types",
+        "tsConfig": "libs/backend/shared-types/tsconfig.lib.json",
+        "packageJson": "libs/backend/shared-types/package.json",
+        "main": "libs/backend/shared-types/src/index.ts",
+        "assets": ["libs/backend/shared-types/*.md"]
+      }
+    },
+    "test": {
+      "options": {
+        "env": {
+          "...": true,
+          "NODE_OPTIONS": "--experimental-vm-modules"
+        }
+      }
+    }
+  }
+}
