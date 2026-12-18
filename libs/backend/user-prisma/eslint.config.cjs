@@ -18,10 +18,7 @@ module.exports = [
       '@nx/enforce-module-boundaries': [
         'error',
         {
-          allow: [
-            '^@my-product-app/logger',
-            '^@my-product-app/user-client',
-          ],
+          allow: ['^@my-product-app/logger', '^@my-product-app/user-client'],
           enforceBuildableLibDependency: true,
           depConstraints: [
             {
@@ -42,8 +39,16 @@ module.exports = [
       '@nx/dependency-checks': [
         'error',
         {
-          ignoredDependencies: ['@prisma/client'],
-          ignoredFiles: ['{projectRoot}/eslint.config.{js,cjs,mjs}'],
+          ignoredDependencies: [
+            '@prisma/client',
+            '@prisma/client-runtime-utils',
+            'user-prisma-client',
+            'pg',
+          ],
+          ignoredFiles: [
+            '{projectRoot}/eslint.config.{js,cjs,mjs}',
+            '{projectRoot}/prisma/prisma.config.ts',
+          ],
         },
       ],
     },

@@ -26,16 +26,25 @@ module.exports = [
   },
   {
     files: ['**/*.json'],
+    languageOptions: {
+      parser: require('jsonc-eslint-parser'),
+    },
     rules: {
       '@nx/dependency-checks': [
         'error',
         {
-          ignoredFiles: ['{projectRoot}/eslint.config.{js,cjs,mjs}'],
+          ignoredDependencies: [
+            '@prisma/client',
+            '@prisma/client-runtime-utils',
+            'workorder-prisma-client',
+            'pg',
+          ],
+          ignoredFiles: [
+            '{projectRoot}/eslint.config.{js,cjs,mjs}',
+            '{projectRoot}/prisma/prisma.config.ts',
+          ],
         },
       ],
-    },
-    languageOptions: {
-      parser: require('jsonc-eslint-parser'),
     },
   },
 ];

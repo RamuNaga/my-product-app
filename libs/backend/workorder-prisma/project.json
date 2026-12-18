@@ -58,10 +58,7 @@
         }
       ],
       "options": {
-        "args": [
-          "libs/backend/workorder-prisma/**/*.ts",
-          "libs/backend/workorder-prisma/**/*.tsx"
-        ]
+        "args": ["libs/backend/workorder-prisma/**/*.ts"]
       }
     }
   }

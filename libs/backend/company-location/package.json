@@ -8,7 +8,7 @@
   "dependencies": {
     "@my-product-app/backend-company-location-prisma": "0.0.1",
     "@my-product-app/backend-graphql-types": "0.0.1",
-    "@nestjs/common": "^11.1.0",
+    "@nestjs/common": "^12.0.1",
     "tslib": "^2.3.0"
   }
 }

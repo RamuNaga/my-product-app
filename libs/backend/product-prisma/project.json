@@ -58,10 +58,7 @@
         }
       ],
       "options": {
-        "args": [
-          "libs/backend/product-prisma/**/*.ts",
-          "libs/backend/product-prisma/**/*.tsx"
-        ]
+        "args": ["libs/backend/product-prisma/**/*.ts"]
       }
     }
   }

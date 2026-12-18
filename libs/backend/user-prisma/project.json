@@ -53,10 +53,7 @@
         }
       ],
       "options": {
-        "args": [
-          "libs/backend/user-prisma/**/*.ts",
-          "libs/backend/user-prisma/**/*.tsx"
-        ]
+        "args": ["libs/backend/user-prisma/**/*.ts"]
       }
     }
   }
