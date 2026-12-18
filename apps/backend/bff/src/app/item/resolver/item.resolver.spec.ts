@@ -1,7 +1,8 @@
 import { status } from '@grpc/grpc-js';
 import { GraphQLError } from 'graphql';
 
-import { ItemGrpcClientService } from '@my-product-app/product';
+import type { ItemGrpcClientService } from '@my-product-app/product';
+
 import {
   ItemKind,
   ProcessType,
@@ -10,6 +11,7 @@ import {
   CreateItemInput,
   UpdateItemInput,
 } from '@my-product-app/backend-graphql-types';
+
 import {
   ProtoItemKind,
   ProtoProcessType,
@@ -18,6 +20,10 @@ import {
 } from '@my-product-app/backend-proto/generated';
 
 import type { ProtoItem } from '@my-product-app/backend-proto/generated';
+
+jest.mock('@my-product-app/product', () => ({
+  ItemGrpcClientService: jest.fn(),
+}));
 
 import { ItemResolver } from './item.resolver';
 
