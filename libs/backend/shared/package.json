@@ -20,7 +20,6 @@
     "rxjs": "~7.8.0",
     "@my-product-app/logger": "0.0.1",
     "@nestjs/platform-express": "^12.0.1",
-    "body-parser": "^2.2.0",
     "@grpc/grpc-js": "1.14.4",
     "@my-product-app/backend-shared-types": "0.0.1"
   }
