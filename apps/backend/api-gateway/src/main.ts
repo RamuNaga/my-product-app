@@ -10,6 +10,8 @@ async function startApiGateway() {
     portEnv: 'API_GATEWAY_PORT',
     fallbackPort: 3000,
     serviceName: 'API_GATEWAY',
+    microservicePortEnv: 'API_GATEWAY_MS_PORT',
+    fallbackMicroservicePort: 4000,
   });
 }
 

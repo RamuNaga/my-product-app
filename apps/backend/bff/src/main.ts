@@ -9,6 +9,8 @@ async function startBff() {
     hostEnv: 'MICROSERVICE_HOST',
     portEnv: 'BFF_PORT',
     fallbackPort: 3002,
+    microservicePortEnv: 'BFF_MS_PORT',
+    fallbackMicroservicePort: 4002,
     serviceName: 'Bff Service',
   });
 

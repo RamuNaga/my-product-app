@@ -1,55 +1,44 @@
-# Build output
+# Build outputs
 dist
+**/dist
 build
 tmp
 
-# Angular cache
+# Angular and Nx cache
 .angular
 **/.angular
-
-# Node modules
-node_modules
-**/node_modules
-
-# Logs
-*.log
-logs
-*.pid
-
-# Nx cache
 .nx
-.nx/cache
 **/.nx
 .pnpm-store
 
-# Test / coverage output
+# Dependencies
+node_modules
+**/node_modules
+
+# Logs and coverage
+*.log
+logs
+*.pid
 coverage
 **/coverage
 
-# Git
+# Git, editors and OS files
 .git
 .gitignore
-
-# Editors
 .vscode
 .idea
-
-# OS files
 .DS_Store
 Thumbs.db
 
-# Docker files not required inside build context
+# Secrets (never send environment files to the builder)
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+
+# Deployment files and local data
 docker-compose*.yml
+docker-compose*.yml.bak
 Dockerfile*
-
-# Local environment overrides
-.env.local
-.env.*.local
-
-# Keep actual Dockerfiles used by COPY/build context if needed
-# Do NOT ignore docker/*.Dockerfile because your build uses:
-# docker/backend.Dockerfile.dev
-
-# DO NOT IGNORE SOURCE CODE
-# apps
-# libs
+uploads

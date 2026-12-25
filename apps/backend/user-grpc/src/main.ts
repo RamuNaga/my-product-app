@@ -8,6 +8,8 @@ async function startUserService() {
     hostEnv: 'MICROSERVICE_HOST',
     portEnv: 'USER_SERVICE_PORT',
     fallbackPort: 3003,
+    fallbackMicroservicePort: 4003,
+    microservicePortEnv: 'USER_SERVICE_MS_PORT',
     serviceName: 'User Service',
     grpc: {
       package: protoPackages.user,

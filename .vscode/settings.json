@@ -1,18 +1,24 @@
 {
   "nxConsole.generateAiAgentRules": true,
-  "js/ts.tsdk.path": "node_modules\\typescript\\lib",
-  "debug.javascript.autoAttachFilter": "onlyWithFlag",
+
+  "js/ts.tsdk.path": "node_modules/typescript/lib",
+
+  "debug.javascript.autoAttachFilter": "disabled",
+
   "nxConsole.commonNxCommands": [
     "run",
     "run-many",
     "affected",
     "affected --graph",
     "list",
-    "build"
+    "build",
+    "lint"
   ],
-  "nxConsole.nxWorkspacePath": "",
-  "nxConsole.nxWorkspaceJsonPath": "packages/workspace/nx.json",
+
+  "nxConsole.nxWorkspacePath": ".",
+
   "nxConsole.enableLibraryImports": true,
+
   "nxConsole.generatorAllowlist": [
     "@nx/react:*",
     "@nx/next:application",
@@ -20,16 +26,27 @@
     "@nx/nest:*",
     "@nx/angular:*"
   ],
+
   "nxConsole.enableTaskExecutionDryRunOnChange": true,
+
   "nxConsole.moveGeneratorPatterns": {
     "apps/**": "@nx/workspace:move",
     "libs/**": "@custom/generators:move"
   },
+
   "nxConsole.nxCloudNotifications": "errors",
+
   "nxConsole.enableDebugLogging": true,
-  "nxConsole.disableFileWatching": true,
+
+  "nxConsole.disableFileWatching": false,
+
+  "nxConsole.showNodeVersionOnStartup": true,
+
   "editor.defaultFormatter": "esbenp.prettier-vscode",
+
   "notebook.defaultFormatter": "esbenp.prettier-vscode",
+
   "editor.formatOnSave": true,
+
   "eslint.run": "onSave"
 }

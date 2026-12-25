@@ -187,9 +187,6 @@
     }
   },
   "projects": {
-    "logger": {
-      "tags": ["type:lib", "scope:backend", "area:logger"]
-    },
     "prisma": {
       "tags": ["type:lib", "scope:backend", "area:prisma"]
     },

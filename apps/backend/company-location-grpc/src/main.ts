@@ -7,7 +7,9 @@ async function startCompanyLocationService() {
   await bootstrapMicroservice(CompanyLocationGrpcModule, {
     hostEnv: 'MICROSERVICE_HOST',
     portEnv: 'COMPANY_LOCATION_SERVICE_PORT',
-    fallbackPort: 4005,
+    fallbackPort: 3005,
+    microservicePortEnv: 'COMPANY_LOCATION_SERVICE_MS_PORT',
+    fallbackMicroservicePort: 4005,
     serviceName: 'Company Location Service',
     grpc: {
       package: protoPackages.companyLocation,

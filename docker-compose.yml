@@ -1,0 +1,199 @@
+name: myproductapp-production
+
+x-backend: &backend
+  working_dir: /workspace
+  env_file:
+    - .env
+  init: true
+  restart: unless-stopped
+  networks:
+    - production-network
+  depends_on:
+    db:
+      condition: service_healthy
+    migrate:
+      condition: service_completed_successfully
+
+x-backend-build: &backend-build
+  context: .
+  dockerfile: docker/backend.Dockerfile.prod
+  target: runtime
+
+services:
+  db:
+    image: postgres:17
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:?POSTGRES_USER is required}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD is required}
+      POSTGRES_DB: postgres
+    volumes:
+      - postgres-production-data:/var/lib/postgresql/data
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test:
+        [
+          'CMD-SHELL',
+          'pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d postgres',
+        ]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 10s
+    networks:
+      - production-network
+
+  pgadmin:
+    image: dpage/pgadmin4:7
+    profiles: ['admin']
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: ${PGADMIN_DEFAULT_EMAIL:?PGADMIN_DEFAULT_EMAIL is required}
+      PGADMIN_DEFAULT_PASSWORD: ${PGADMIN_DEFAULT_PASSWORD:?PGADMIN_DEFAULT_PASSWORD is required}
+    ports:
+      - '127.0.0.1:8081:80'
+    volumes:
+      - pgadmin-production-data:/var/lib/pgadmin
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - production-network
+
+  migrate:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile.prod
+      target: migrate
+    env_file:
+      - .env
+    environment:
+      CI: 'true'
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - production-network
+    restart: 'no'
+
+  api-gateway:
+    <<: *backend
+    build:
+      <<: *backend-build
+      args:
+        SERVICE: api-gateway
+        SERVICE_DIR: api-gateway
+    environment:
+      PORT: '${API_GATEWAY_PORT:-3000}'
+    volumes:
+      - product-production-uploads:/workspace/uploads
+
+  backend-product-service:
+    <<: *backend
+    build:
+      <<: *backend-build
+      args:
+        SERVICE: backend-product-service
+        SERVICE_DIR: product-service
+    environment:
+      PORT: '${PRODUCT_SERVICE_PORT:-3001}'
+
+  user-grpc:
+    <<: *backend
+    build:
+      <<: *backend-build
+      args:
+        SERVICE: user-grpc
+        SERVICE_DIR: user-grpc
+    environment:
+      PORT: '${USER_SERVICE_PORT:-3003}'
+
+  company-grpc:
+    <<: *backend
+    build:
+      <<: *backend-build
+      args:
+        SERVICE: company-grpc
+        SERVICE_DIR: company-grpc
+    environment:
+      PORT: '${COMPANY_SERVICE_PORT:-3004}'
+
+  company-location-grpc:
+    <<: *backend
+    build:
+      <<: *backend-build
+      args:
+        SERVICE: company-location-grpc
+        SERVICE_DIR: company-location-grpc
+    environment:
+      PORT: '${COMPANY_LOCATION_SERVICE_PORT:-3005}'
+
+  workorder-service:
+    <<: *backend
+    build:
+      <<: *backend-build
+      args:
+        SERVICE: workorder-service
+        SERVICE_DIR: workorder-service
+    environment:
+      PORT: '${WORKORDER_SERVICE_PORT:-3006}'
+
+  bff:
+    <<: *backend
+    build:
+      <<: *backend-build
+      args:
+        SERVICE: bff
+        SERVICE_DIR: bff
+    environment:
+      PORT: '${BFF_PORT:-3002}'
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+      backend-product-service:
+        condition: service_started
+      user-grpc:
+        condition: service_started
+      company-grpc:
+        condition: service_started
+      company-location-grpc:
+        condition: service_started
+      workorder-service:
+        condition: service_started
+    command:
+      - bash
+      - -c
+      - |
+        set -e
+        bash ./wait-for-it.sh backend-product-service:4001 --timeout=60 --strict
+        bash ./wait-for-it.sh user-grpc:4003 --timeout=60 --strict
+        bash ./wait-for-it.sh company-grpc:4004 --timeout=60 --strict
+        bash ./wait-for-it.sh company-location-grpc:4005 --timeout=60 --strict
+        bash ./wait-for-it.sh workorder-service:4006 --timeout=60 --strict
+        exec node dist/main.js
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:80:80'
+    depends_on:
+      api-gateway:
+        condition: service_started
+      bff:
+        condition: service_started
+    networks:
+      - production-network
+
+volumes:
+  postgres-production-data:
+  pgadmin-production-data:
+  product-production-uploads:
+
+networks:
+  production-network:
+    driver: bridge

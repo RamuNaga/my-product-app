@@ -7,7 +7,9 @@ async function startCompanyService() {
   await bootstrapMicroservice(CompanyGrpcModule, {
     hostEnv: 'MICROSERVICE_HOST',
     portEnv: 'COMPANY_SERVICE_PORT',
-    fallbackPort: 4004,
+    fallbackPort: 3004,
+    microservicePortEnv: 'COMPANY_SERVICE_MS_PORT',
+    fallbackMicroservicePort: 4004,
     serviceName: 'Company Service',
     grpc: {
       package: protoPackages.company,
