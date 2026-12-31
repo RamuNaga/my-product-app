@@ -73,6 +73,36 @@ export type Unit = $Result.DefaultSelection<Prisma.$UnitPayload>
  * 
  */
 export type NutritionalInfo = $Result.DefaultSelection<Prisma.$NutritionalInfoPayload>
+/**
+ * Model ItemSpecificationRevision
+ * 
+ */
+export type ItemSpecificationRevision = $Result.DefaultSelection<Prisma.$ItemSpecificationRevisionPayload>
+/**
+ * Model SupplierSiteApproval
+ * 
+ */
+export type SupplierSiteApproval = $Result.DefaultSelection<Prisma.$SupplierSiteApprovalPayload>
+/**
+ * Model ItemSupplyApproval
+ * 
+ */
+export type ItemSupplyApproval = $Result.DefaultSelection<Prisma.$ItemSupplyApprovalPayload>
+/**
+ * Model SupplyEvidenceVersion
+ * 
+ */
+export type SupplyEvidenceVersion = $Result.DefaultSelection<Prisma.$SupplyEvidenceVersionPayload>
+/**
+ * Model SupplierSiteEvidenceRequirement
+ * 
+ */
+export type SupplierSiteEvidenceRequirement = $Result.DefaultSelection<Prisma.$SupplierSiteEvidenceRequirementPayload>
+/**
+ * Model ItemSupplyEvidenceRequirement
+ * 
+ */
+export type ItemSupplyEvidenceRequirement = $Result.DefaultSelection<Prisma.$ItemSupplyEvidenceRequirementPayload>
 
 /**
  * Enums
@@ -139,6 +169,27 @@ export const RecipePurpose: {
 
 export type RecipePurpose = (typeof RecipePurpose)[keyof typeof RecipePurpose]
 
+
+export const SupplyApprovalStatus: {
+  DRAFT: 'DRAFT',
+  SUBMITTED: 'SUBMITTED',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  SUSPENDED: 'SUSPENDED',
+  EXPIRED: 'EXPIRED'
+};
+
+export type SupplyApprovalStatus = (typeof SupplyApprovalStatus)[keyof typeof SupplyApprovalStatus]
+
+
+export const SupplyEvidenceStatus: {
+  PENDING: 'PENDING',
+  VERIFIED: 'VERIFIED',
+  REJECTED: 'REJECTED'
+};
+
+export type SupplyEvidenceStatus = (typeof SupplyEvidenceStatus)[keyof typeof SupplyEvidenceStatus]
+
 }
 
 export type UnitOfMeasure = $Enums.UnitOfMeasure
@@ -164,6 +215,14 @@ export const RecipeStatus: typeof $Enums.RecipeStatus
 export type RecipePurpose = $Enums.RecipePurpose
 
 export const RecipePurpose: typeof $Enums.RecipePurpose
+
+export type SupplyApprovalStatus = $Enums.SupplyApprovalStatus
+
+export const SupplyApprovalStatus: typeof $Enums.SupplyApprovalStatus
+
+export type SupplyEvidenceStatus = $Enums.SupplyEvidenceStatus
+
+export const SupplyEvidenceStatus: typeof $Enums.SupplyEvidenceStatus
 
 /**
  * ##  Prisma Client ʲˢ
@@ -405,6 +464,66 @@ export class PrismaClient<
     * ```
     */
   get nutritionalInfo(): Prisma.NutritionalInfoDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.itemSpecificationRevision`: Exposes CRUD operations for the **ItemSpecificationRevision** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ItemSpecificationRevisions
+    * const itemSpecificationRevisions = await prisma.itemSpecificationRevision.findMany()
+    * ```
+    */
+  get itemSpecificationRevision(): Prisma.ItemSpecificationRevisionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.supplierSiteApproval`: Exposes CRUD operations for the **SupplierSiteApproval** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SupplierSiteApprovals
+    * const supplierSiteApprovals = await prisma.supplierSiteApproval.findMany()
+    * ```
+    */
+  get supplierSiteApproval(): Prisma.SupplierSiteApprovalDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.itemSupplyApproval`: Exposes CRUD operations for the **ItemSupplyApproval** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ItemSupplyApprovals
+    * const itemSupplyApprovals = await prisma.itemSupplyApproval.findMany()
+    * ```
+    */
+  get itemSupplyApproval(): Prisma.ItemSupplyApprovalDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.supplyEvidenceVersion`: Exposes CRUD operations for the **SupplyEvidenceVersion** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SupplyEvidenceVersions
+    * const supplyEvidenceVersions = await prisma.supplyEvidenceVersion.findMany()
+    * ```
+    */
+  get supplyEvidenceVersion(): Prisma.SupplyEvidenceVersionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.supplierSiteEvidenceRequirement`: Exposes CRUD operations for the **SupplierSiteEvidenceRequirement** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SupplierSiteEvidenceRequirements
+    * const supplierSiteEvidenceRequirements = await prisma.supplierSiteEvidenceRequirement.findMany()
+    * ```
+    */
+  get supplierSiteEvidenceRequirement(): Prisma.SupplierSiteEvidenceRequirementDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.itemSupplyEvidenceRequirement`: Exposes CRUD operations for the **ItemSupplyEvidenceRequirement** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ItemSupplyEvidenceRequirements
+    * const itemSupplyEvidenceRequirements = await prisma.itemSupplyEvidenceRequirement.findMany()
+    * ```
+    */
+  get itemSupplyEvidenceRequirement(): Prisma.ItemSupplyEvidenceRequirementDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -850,7 +969,13 @@ export namespace Prisma {
     Tray: 'Tray',
     Garnish: 'Garnish',
     Unit: 'Unit',
-    NutritionalInfo: 'NutritionalInfo'
+    NutritionalInfo: 'NutritionalInfo',
+    ItemSpecificationRevision: 'ItemSpecificationRevision',
+    SupplierSiteApproval: 'SupplierSiteApproval',
+    ItemSupplyApproval: 'ItemSupplyApproval',
+    SupplyEvidenceVersion: 'SupplyEvidenceVersion',
+    SupplierSiteEvidenceRequirement: 'SupplierSiteEvidenceRequirement',
+    ItemSupplyEvidenceRequirement: 'ItemSupplyEvidenceRequirement'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -866,7 +991,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "item" | "itemCodeSequence" | "product" | "recipe" | "recipeRevision" | "recipeLine" | "productRecipeAssignment" | "productPackagingLine" | "tray" | "garnish" | "unit" | "nutritionalInfo"
+      modelProps: "item" | "itemCodeSequence" | "product" | "recipe" | "recipeRevision" | "recipeLine" | "productRecipeAssignment" | "productPackagingLine" | "tray" | "garnish" | "unit" | "nutritionalInfo" | "itemSpecificationRevision" | "supplierSiteApproval" | "itemSupplyApproval" | "supplyEvidenceVersion" | "supplierSiteEvidenceRequirement" | "itemSupplyEvidenceRequirement"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1758,6 +1883,450 @@ export namespace Prisma {
           }
         }
       }
+      ItemSpecificationRevision: {
+        payload: Prisma.$ItemSpecificationRevisionPayload<ExtArgs>
+        fields: Prisma.ItemSpecificationRevisionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ItemSpecificationRevisionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ItemSpecificationRevisionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ItemSpecificationRevisionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ItemSpecificationRevisionPayload>
+          }
+          findFirst: {
+            args: Prisma.ItemSpecificationRevisionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ItemSpecificationRevisionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ItemSpecificationRevisionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ItemSpecificationRevisionPayload>
+          }
+          findMany: {
+            args: Prisma.ItemSpecificationRevisionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ItemSpecificationRevisionPayload>[]
+          }
+          create: {
+            args: Prisma.ItemSpecificationRevisionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ItemSpecificationRevisionPayload>
+          }
+          createMany: {
+            args: Prisma.ItemSpecificationRevisionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ItemSpecificationRevisionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ItemSpecificationRevisionPayload>[]
+          }
+          delete: {
+            args: Prisma.ItemSpecificationRevisionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ItemSpecificationRevisionPayload>
+          }
+          update: {
+            args: Prisma.ItemSpecificationRevisionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ItemSpecificationRevisionPayload>
+          }
+          deleteMany: {
+            args: Prisma.ItemSpecificationRevisionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ItemSpecificationRevisionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ItemSpecificationRevisionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ItemSpecificationRevisionPayload>[]
+          }
+          upsert: {
+            args: Prisma.ItemSpecificationRevisionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ItemSpecificationRevisionPayload>
+          }
+          aggregate: {
+            args: Prisma.ItemSpecificationRevisionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateItemSpecificationRevision>
+          }
+          groupBy: {
+            args: Prisma.ItemSpecificationRevisionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ItemSpecificationRevisionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ItemSpecificationRevisionCountArgs<ExtArgs>
+            result: $Utils.Optional<ItemSpecificationRevisionCountAggregateOutputType> | number
+          }
+        }
+      }
+      SupplierSiteApproval: {
+        payload: Prisma.$SupplierSiteApprovalPayload<ExtArgs>
+        fields: Prisma.SupplierSiteApprovalFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SupplierSiteApprovalFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierSiteApprovalPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SupplierSiteApprovalFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierSiteApprovalPayload>
+          }
+          findFirst: {
+            args: Prisma.SupplierSiteApprovalFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierSiteApprovalPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SupplierSiteApprovalFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierSiteApprovalPayload>
+          }
+          findMany: {
+            args: Prisma.SupplierSiteApprovalFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierSiteApprovalPayload>[]
+          }
+          create: {
+            args: Prisma.SupplierSiteApprovalCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierSiteApprovalPayload>
+          }
+          createMany: {
+            args: Prisma.SupplierSiteApprovalCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SupplierSiteApprovalCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierSiteApprovalPayload>[]
+          }
+          delete: {
+            args: Prisma.SupplierSiteApprovalDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierSiteApprovalPayload>
+          }
+          update: {
+            args: Prisma.SupplierSiteApprovalUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierSiteApprovalPayload>
+          }
+          deleteMany: {
+            args: Prisma.SupplierSiteApprovalDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SupplierSiteApprovalUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SupplierSiteApprovalUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierSiteApprovalPayload>[]
+          }
+          upsert: {
+            args: Prisma.SupplierSiteApprovalUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierSiteApprovalPayload>
+          }
+          aggregate: {
+            args: Prisma.SupplierSiteApprovalAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSupplierSiteApproval>
+          }
+          groupBy: {
+            args: Prisma.SupplierSiteApprovalGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SupplierSiteApprovalGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SupplierSiteApprovalCountArgs<ExtArgs>
+            result: $Utils.Optional<SupplierSiteApprovalCountAggregateOutputType> | number
+          }
+        }
+      }
+      ItemSupplyApproval: {
+        payload: Prisma.$ItemSupplyApprovalPayload<ExtArgs>
+        fields: Prisma.ItemSupplyApprovalFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ItemSupplyApprovalFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ItemSupplyApprovalPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ItemSupplyApprovalFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ItemSupplyApprovalPayload>
+          }
+          findFirst: {
+            args: Prisma.ItemSupplyApprovalFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ItemSupplyApprovalPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ItemSupplyApprovalFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ItemSupplyApprovalPayload>
+          }
+          findMany: {
+            args: Prisma.ItemSupplyApprovalFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ItemSupplyApprovalPayload>[]
+          }
+          create: {
+            args: Prisma.ItemSupplyApprovalCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ItemSupplyApprovalPayload>
+          }
+          createMany: {
+            args: Prisma.ItemSupplyApprovalCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ItemSupplyApprovalCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ItemSupplyApprovalPayload>[]
+          }
+          delete: {
+            args: Prisma.ItemSupplyApprovalDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ItemSupplyApprovalPayload>
+          }
+          update: {
+            args: Prisma.ItemSupplyApprovalUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ItemSupplyApprovalPayload>
+          }
+          deleteMany: {
+            args: Prisma.ItemSupplyApprovalDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ItemSupplyApprovalUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ItemSupplyApprovalUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ItemSupplyApprovalPayload>[]
+          }
+          upsert: {
+            args: Prisma.ItemSupplyApprovalUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ItemSupplyApprovalPayload>
+          }
+          aggregate: {
+            args: Prisma.ItemSupplyApprovalAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateItemSupplyApproval>
+          }
+          groupBy: {
+            args: Prisma.ItemSupplyApprovalGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ItemSupplyApprovalGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ItemSupplyApprovalCountArgs<ExtArgs>
+            result: $Utils.Optional<ItemSupplyApprovalCountAggregateOutputType> | number
+          }
+        }
+      }
+      SupplyEvidenceVersion: {
+        payload: Prisma.$SupplyEvidenceVersionPayload<ExtArgs>
+        fields: Prisma.SupplyEvidenceVersionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SupplyEvidenceVersionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplyEvidenceVersionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SupplyEvidenceVersionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplyEvidenceVersionPayload>
+          }
+          findFirst: {
+            args: Prisma.SupplyEvidenceVersionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplyEvidenceVersionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SupplyEvidenceVersionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplyEvidenceVersionPayload>
+          }
+          findMany: {
+            args: Prisma.SupplyEvidenceVersionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplyEvidenceVersionPayload>[]
+          }
+          create: {
+            args: Prisma.SupplyEvidenceVersionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplyEvidenceVersionPayload>
+          }
+          createMany: {
+            args: Prisma.SupplyEvidenceVersionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SupplyEvidenceVersionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplyEvidenceVersionPayload>[]
+          }
+          delete: {
+            args: Prisma.SupplyEvidenceVersionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplyEvidenceVersionPayload>
+          }
+          update: {
+            args: Prisma.SupplyEvidenceVersionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplyEvidenceVersionPayload>
+          }
+          deleteMany: {
+            args: Prisma.SupplyEvidenceVersionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SupplyEvidenceVersionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SupplyEvidenceVersionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplyEvidenceVersionPayload>[]
+          }
+          upsert: {
+            args: Prisma.SupplyEvidenceVersionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplyEvidenceVersionPayload>
+          }
+          aggregate: {
+            args: Prisma.SupplyEvidenceVersionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSupplyEvidenceVersion>
+          }
+          groupBy: {
+            args: Prisma.SupplyEvidenceVersionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SupplyEvidenceVersionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SupplyEvidenceVersionCountArgs<ExtArgs>
+            result: $Utils.Optional<SupplyEvidenceVersionCountAggregateOutputType> | number
+          }
+        }
+      }
+      SupplierSiteEvidenceRequirement: {
+        payload: Prisma.$SupplierSiteEvidenceRequirementPayload<ExtArgs>
+        fields: Prisma.SupplierSiteEvidenceRequirementFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SupplierSiteEvidenceRequirementFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierSiteEvidenceRequirementPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SupplierSiteEvidenceRequirementFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierSiteEvidenceRequirementPayload>
+          }
+          findFirst: {
+            args: Prisma.SupplierSiteEvidenceRequirementFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierSiteEvidenceRequirementPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SupplierSiteEvidenceRequirementFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierSiteEvidenceRequirementPayload>
+          }
+          findMany: {
+            args: Prisma.SupplierSiteEvidenceRequirementFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierSiteEvidenceRequirementPayload>[]
+          }
+          create: {
+            args: Prisma.SupplierSiteEvidenceRequirementCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierSiteEvidenceRequirementPayload>
+          }
+          createMany: {
+            args: Prisma.SupplierSiteEvidenceRequirementCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SupplierSiteEvidenceRequirementCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierSiteEvidenceRequirementPayload>[]
+          }
+          delete: {
+            args: Prisma.SupplierSiteEvidenceRequirementDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierSiteEvidenceRequirementPayload>
+          }
+          update: {
+            args: Prisma.SupplierSiteEvidenceRequirementUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierSiteEvidenceRequirementPayload>
+          }
+          deleteMany: {
+            args: Prisma.SupplierSiteEvidenceRequirementDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SupplierSiteEvidenceRequirementUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SupplierSiteEvidenceRequirementUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierSiteEvidenceRequirementPayload>[]
+          }
+          upsert: {
+            args: Prisma.SupplierSiteEvidenceRequirementUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierSiteEvidenceRequirementPayload>
+          }
+          aggregate: {
+            args: Prisma.SupplierSiteEvidenceRequirementAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSupplierSiteEvidenceRequirement>
+          }
+          groupBy: {
+            args: Prisma.SupplierSiteEvidenceRequirementGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SupplierSiteEvidenceRequirementGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SupplierSiteEvidenceRequirementCountArgs<ExtArgs>
+            result: $Utils.Optional<SupplierSiteEvidenceRequirementCountAggregateOutputType> | number
+          }
+        }
+      }
+      ItemSupplyEvidenceRequirement: {
+        payload: Prisma.$ItemSupplyEvidenceRequirementPayload<ExtArgs>
+        fields: Prisma.ItemSupplyEvidenceRequirementFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ItemSupplyEvidenceRequirementFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ItemSupplyEvidenceRequirementPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ItemSupplyEvidenceRequirementFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ItemSupplyEvidenceRequirementPayload>
+          }
+          findFirst: {
+            args: Prisma.ItemSupplyEvidenceRequirementFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ItemSupplyEvidenceRequirementPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ItemSupplyEvidenceRequirementFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ItemSupplyEvidenceRequirementPayload>
+          }
+          findMany: {
+            args: Prisma.ItemSupplyEvidenceRequirementFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ItemSupplyEvidenceRequirementPayload>[]
+          }
+          create: {
+            args: Prisma.ItemSupplyEvidenceRequirementCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ItemSupplyEvidenceRequirementPayload>
+          }
+          createMany: {
+            args: Prisma.ItemSupplyEvidenceRequirementCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ItemSupplyEvidenceRequirementCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ItemSupplyEvidenceRequirementPayload>[]
+          }
+          delete: {
+            args: Prisma.ItemSupplyEvidenceRequirementDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ItemSupplyEvidenceRequirementPayload>
+          }
+          update: {
+            args: Prisma.ItemSupplyEvidenceRequirementUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ItemSupplyEvidenceRequirementPayload>
+          }
+          deleteMany: {
+            args: Prisma.ItemSupplyEvidenceRequirementDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ItemSupplyEvidenceRequirementUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ItemSupplyEvidenceRequirementUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ItemSupplyEvidenceRequirementPayload>[]
+          }
+          upsert: {
+            args: Prisma.ItemSupplyEvidenceRequirementUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ItemSupplyEvidenceRequirementPayload>
+          }
+          aggregate: {
+            args: Prisma.ItemSupplyEvidenceRequirementAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateItemSupplyEvidenceRequirement>
+          }
+          groupBy: {
+            args: Prisma.ItemSupplyEvidenceRequirementGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ItemSupplyEvidenceRequirementGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ItemSupplyEvidenceRequirementCountArgs<ExtArgs>
+            result: $Utils.Optional<ItemSupplyEvidenceRequirementCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1878,6 +2447,12 @@ export namespace Prisma {
     garnish?: GarnishOmit
     unit?: UnitOmit
     nutritionalInfo?: NutritionalInfoOmit
+    itemSpecificationRevision?: ItemSpecificationRevisionOmit
+    supplierSiteApproval?: SupplierSiteApprovalOmit
+    itemSupplyApproval?: ItemSupplyApprovalOmit
+    supplyEvidenceVersion?: SupplyEvidenceVersionOmit
+    supplierSiteEvidenceRequirement?: SupplierSiteEvidenceRequirementOmit
+    itemSupplyEvidenceRequirement?: ItemSupplyEvidenceRequirementOmit
   }
 
   /* Types for Logging */
@@ -1958,12 +2533,14 @@ export namespace Prisma {
    */
 
   export type ItemCountOutputType = {
+    specificationRevisions: number
     componentLines: number
     outputRevisions: number
     packagingLines: number
   }
 
   export type ItemCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    specificationRevisions?: boolean | ItemCountOutputTypeCountSpecificationRevisionsArgs
     componentLines?: boolean | ItemCountOutputTypeCountComponentLinesArgs
     outputRevisions?: boolean | ItemCountOutputTypeCountOutputRevisionsArgs
     packagingLines?: boolean | ItemCountOutputTypeCountPackagingLinesArgs
@@ -1978,6 +2555,13 @@ export namespace Prisma {
      * Select specific fields to fetch from the ItemCountOutputType
      */
     select?: ItemCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ItemCountOutputType without action
+   */
+  export type ItemCountOutputTypeCountSpecificationRevisionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ItemSpecificationRevisionWhereInput
   }
 
   /**
@@ -2110,6 +2694,148 @@ export namespace Prisma {
    */
   export type RecipeRevisionCountOutputTypeCountProductAssignmentsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ProductRecipeAssignmentWhereInput
+  }
+
+
+  /**
+   * Count Type ItemSpecificationRevisionCountOutputType
+   */
+
+  export type ItemSpecificationRevisionCountOutputType = {
+    approvals: number
+  }
+
+  export type ItemSpecificationRevisionCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    approvals?: boolean | ItemSpecificationRevisionCountOutputTypeCountApprovalsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ItemSpecificationRevisionCountOutputType without action
+   */
+  export type ItemSpecificationRevisionCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSpecificationRevisionCountOutputType
+     */
+    select?: ItemSpecificationRevisionCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ItemSpecificationRevisionCountOutputType without action
+   */
+  export type ItemSpecificationRevisionCountOutputTypeCountApprovalsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ItemSupplyApprovalWhereInput
+  }
+
+
+  /**
+   * Count Type SupplierSiteApprovalCountOutputType
+   */
+
+  export type SupplierSiteApprovalCountOutputType = {
+    itemApprovals: number
+    evidenceRequirements: number
+  }
+
+  export type SupplierSiteApprovalCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    itemApprovals?: boolean | SupplierSiteApprovalCountOutputTypeCountItemApprovalsArgs
+    evidenceRequirements?: boolean | SupplierSiteApprovalCountOutputTypeCountEvidenceRequirementsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * SupplierSiteApprovalCountOutputType without action
+   */
+  export type SupplierSiteApprovalCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplierSiteApprovalCountOutputType
+     */
+    select?: SupplierSiteApprovalCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * SupplierSiteApprovalCountOutputType without action
+   */
+  export type SupplierSiteApprovalCountOutputTypeCountItemApprovalsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ItemSupplyApprovalWhereInput
+  }
+
+  /**
+   * SupplierSiteApprovalCountOutputType without action
+   */
+  export type SupplierSiteApprovalCountOutputTypeCountEvidenceRequirementsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SupplierSiteEvidenceRequirementWhereInput
+  }
+
+
+  /**
+   * Count Type ItemSupplyApprovalCountOutputType
+   */
+
+  export type ItemSupplyApprovalCountOutputType = {
+    evidenceRequirements: number
+  }
+
+  export type ItemSupplyApprovalCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    evidenceRequirements?: boolean | ItemSupplyApprovalCountOutputTypeCountEvidenceRequirementsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ItemSupplyApprovalCountOutputType without action
+   */
+  export type ItemSupplyApprovalCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSupplyApprovalCountOutputType
+     */
+    select?: ItemSupplyApprovalCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ItemSupplyApprovalCountOutputType without action
+   */
+  export type ItemSupplyApprovalCountOutputTypeCountEvidenceRequirementsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ItemSupplyEvidenceRequirementWhereInput
+  }
+
+
+  /**
+   * Count Type SupplyEvidenceVersionCountOutputType
+   */
+
+  export type SupplyEvidenceVersionCountOutputType = {
+    siteRequirements: number
+    itemRequirements: number
+  }
+
+  export type SupplyEvidenceVersionCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    siteRequirements?: boolean | SupplyEvidenceVersionCountOutputTypeCountSiteRequirementsArgs
+    itemRequirements?: boolean | SupplyEvidenceVersionCountOutputTypeCountItemRequirementsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * SupplyEvidenceVersionCountOutputType without action
+   */
+  export type SupplyEvidenceVersionCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplyEvidenceVersionCountOutputType
+     */
+    select?: SupplyEvidenceVersionCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * SupplyEvidenceVersionCountOutputType without action
+   */
+  export type SupplyEvidenceVersionCountOutputTypeCountSiteRequirementsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SupplierSiteEvidenceRequirementWhereInput
+  }
+
+  /**
+   * SupplyEvidenceVersionCountOutputType without action
+   */
+  export type SupplyEvidenceVersionCountOutputTypeCountItemRequirementsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ItemSupplyEvidenceRequirementWhereInput
   }
 
 
@@ -2415,6 +3141,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    specificationRevisions?: boolean | Item$specificationRevisionsArgs<ExtArgs>
     componentLines?: boolean | Item$componentLinesArgs<ExtArgs>
     outputRevisions?: boolean | Item$outputRevisionsArgs<ExtArgs>
     packagingLines?: boolean | Item$packagingLinesArgs<ExtArgs>
@@ -2483,6 +3210,7 @@ export namespace Prisma {
 
   export type ItemOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "code" | "name" | "description" | "kind" | "supplyType" | "processType" | "baseUnit" | "allergenDeclaration" | "origin" | "manufacturer" | "defaultSupplierId" | "packSizeDescription" | "netContentDescription" | "isActive" | "createdAt" | "updatedAt", ExtArgs["result"]["item"]>
   export type ItemInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    specificationRevisions?: boolean | Item$specificationRevisionsArgs<ExtArgs>
     componentLines?: boolean | Item$componentLinesArgs<ExtArgs>
     outputRevisions?: boolean | Item$outputRevisionsArgs<ExtArgs>
     packagingLines?: boolean | Item$packagingLinesArgs<ExtArgs>
@@ -2494,6 +3222,7 @@ export namespace Prisma {
   export type $ItemPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "Item"
     objects: {
+      specificationRevisions: Prisma.$ItemSpecificationRevisionPayload<ExtArgs>[]
       componentLines: Prisma.$RecipeLinePayload<ExtArgs>[]
       outputRevisions: Prisma.$RecipeRevisionPayload<ExtArgs>[]
       packagingLines: Prisma.$ProductPackagingLinePayload<ExtArgs>[]
@@ -2910,6 +3639,7 @@ export namespace Prisma {
    */
   export interface Prisma__ItemClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    specificationRevisions<T extends Item$specificationRevisionsArgs<ExtArgs> = {}>(args?: Subset<T, Item$specificationRevisionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ItemSpecificationRevisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     componentLines<T extends Item$componentLinesArgs<ExtArgs> = {}>(args?: Subset<T, Item$componentLinesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RecipeLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     outputRevisions<T extends Item$outputRevisionsArgs<ExtArgs> = {}>(args?: Subset<T, Item$outputRevisionsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$RecipeRevisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     packagingLines<T extends Item$packagingLinesArgs<ExtArgs> = {}>(args?: Subset<T, Item$packagingLinesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ProductPackagingLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -3349,6 +4079,30 @@ export namespace Prisma {
      * Limit how many Items to delete.
      */
     limit?: number
+  }
+
+  /**
+   * Item.specificationRevisions
+   */
+  export type Item$specificationRevisionsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSpecificationRevision
+     */
+    select?: ItemSpecificationRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSpecificationRevision
+     */
+    omit?: ItemSpecificationRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSpecificationRevisionInclude<ExtArgs> | null
+    where?: ItemSpecificationRevisionWhereInput
+    orderBy?: ItemSpecificationRevisionOrderByWithRelationInput | ItemSpecificationRevisionOrderByWithRelationInput[]
+    cursor?: ItemSpecificationRevisionWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ItemSpecificationRevisionScalarFieldEnum | ItemSpecificationRevisionScalarFieldEnum[]
   }
 
   /**
@@ -15940,6 +16694,7348 @@ export namespace Prisma {
 
 
   /**
+   * Model ItemSpecificationRevision
+   */
+
+  export type AggregateItemSpecificationRevision = {
+    _count: ItemSpecificationRevisionCountAggregateOutputType | null
+    _avg: ItemSpecificationRevisionAvgAggregateOutputType | null
+    _sum: ItemSpecificationRevisionSumAggregateOutputType | null
+    _min: ItemSpecificationRevisionMinAggregateOutputType | null
+    _max: ItemSpecificationRevisionMaxAggregateOutputType | null
+  }
+
+  export type ItemSpecificationRevisionAvgAggregateOutputType = {
+    id: number | null
+    companyId: number | null
+    itemId: number | null
+    revision: number | null
+  }
+
+  export type ItemSpecificationRevisionSumAggregateOutputType = {
+    id: number | null
+    companyId: number | null
+    itemId: number | null
+    revision: number | null
+  }
+
+  export type ItemSpecificationRevisionMinAggregateOutputType = {
+    id: number | null
+    companyId: number | null
+    itemId: number | null
+    revision: number | null
+    notes: string | null
+    createdAt: Date | null
+  }
+
+  export type ItemSpecificationRevisionMaxAggregateOutputType = {
+    id: number | null
+    companyId: number | null
+    itemId: number | null
+    revision: number | null
+    notes: string | null
+    createdAt: Date | null
+  }
+
+  export type ItemSpecificationRevisionCountAggregateOutputType = {
+    id: number
+    companyId: number
+    itemId: number
+    revision: number
+    notes: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type ItemSpecificationRevisionAvgAggregateInputType = {
+    id?: true
+    companyId?: true
+    itemId?: true
+    revision?: true
+  }
+
+  export type ItemSpecificationRevisionSumAggregateInputType = {
+    id?: true
+    companyId?: true
+    itemId?: true
+    revision?: true
+  }
+
+  export type ItemSpecificationRevisionMinAggregateInputType = {
+    id?: true
+    companyId?: true
+    itemId?: true
+    revision?: true
+    notes?: true
+    createdAt?: true
+  }
+
+  export type ItemSpecificationRevisionMaxAggregateInputType = {
+    id?: true
+    companyId?: true
+    itemId?: true
+    revision?: true
+    notes?: true
+    createdAt?: true
+  }
+
+  export type ItemSpecificationRevisionCountAggregateInputType = {
+    id?: true
+    companyId?: true
+    itemId?: true
+    revision?: true
+    notes?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type ItemSpecificationRevisionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ItemSpecificationRevision to aggregate.
+     */
+    where?: ItemSpecificationRevisionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ItemSpecificationRevisions to fetch.
+     */
+    orderBy?: ItemSpecificationRevisionOrderByWithRelationInput | ItemSpecificationRevisionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ItemSpecificationRevisionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ItemSpecificationRevisions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ItemSpecificationRevisions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ItemSpecificationRevisions
+    **/
+    _count?: true | ItemSpecificationRevisionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ItemSpecificationRevisionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ItemSpecificationRevisionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ItemSpecificationRevisionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ItemSpecificationRevisionMaxAggregateInputType
+  }
+
+  export type GetItemSpecificationRevisionAggregateType<T extends ItemSpecificationRevisionAggregateArgs> = {
+        [P in keyof T & keyof AggregateItemSpecificationRevision]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateItemSpecificationRevision[P]>
+      : GetScalarType<T[P], AggregateItemSpecificationRevision[P]>
+  }
+
+
+
+
+  export type ItemSpecificationRevisionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ItemSpecificationRevisionWhereInput
+    orderBy?: ItemSpecificationRevisionOrderByWithAggregationInput | ItemSpecificationRevisionOrderByWithAggregationInput[]
+    by: ItemSpecificationRevisionScalarFieldEnum[] | ItemSpecificationRevisionScalarFieldEnum
+    having?: ItemSpecificationRevisionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ItemSpecificationRevisionCountAggregateInputType | true
+    _avg?: ItemSpecificationRevisionAvgAggregateInputType
+    _sum?: ItemSpecificationRevisionSumAggregateInputType
+    _min?: ItemSpecificationRevisionMinAggregateInputType
+    _max?: ItemSpecificationRevisionMaxAggregateInputType
+  }
+
+  export type ItemSpecificationRevisionGroupByOutputType = {
+    id: number
+    companyId: number
+    itemId: number
+    revision: number
+    notes: string | null
+    createdAt: Date
+    _count: ItemSpecificationRevisionCountAggregateOutputType | null
+    _avg: ItemSpecificationRevisionAvgAggregateOutputType | null
+    _sum: ItemSpecificationRevisionSumAggregateOutputType | null
+    _min: ItemSpecificationRevisionMinAggregateOutputType | null
+    _max: ItemSpecificationRevisionMaxAggregateOutputType | null
+  }
+
+  type GetItemSpecificationRevisionGroupByPayload<T extends ItemSpecificationRevisionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ItemSpecificationRevisionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ItemSpecificationRevisionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ItemSpecificationRevisionGroupByOutputType[P]>
+            : GetScalarType<T[P], ItemSpecificationRevisionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ItemSpecificationRevisionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    itemId?: boolean
+    revision?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    item?: boolean | ItemDefaultArgs<ExtArgs>
+    approvals?: boolean | ItemSpecificationRevision$approvalsArgs<ExtArgs>
+    _count?: boolean | ItemSpecificationRevisionCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["itemSpecificationRevision"]>
+
+  export type ItemSpecificationRevisionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    itemId?: boolean
+    revision?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    item?: boolean | ItemDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["itemSpecificationRevision"]>
+
+  export type ItemSpecificationRevisionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    itemId?: boolean
+    revision?: boolean
+    notes?: boolean
+    createdAt?: boolean
+    item?: boolean | ItemDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["itemSpecificationRevision"]>
+
+  export type ItemSpecificationRevisionSelectScalar = {
+    id?: boolean
+    companyId?: boolean
+    itemId?: boolean
+    revision?: boolean
+    notes?: boolean
+    createdAt?: boolean
+  }
+
+  export type ItemSpecificationRevisionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "companyId" | "itemId" | "revision" | "notes" | "createdAt", ExtArgs["result"]["itemSpecificationRevision"]>
+  export type ItemSpecificationRevisionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    item?: boolean | ItemDefaultArgs<ExtArgs>
+    approvals?: boolean | ItemSpecificationRevision$approvalsArgs<ExtArgs>
+    _count?: boolean | ItemSpecificationRevisionCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type ItemSpecificationRevisionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    item?: boolean | ItemDefaultArgs<ExtArgs>
+  }
+  export type ItemSpecificationRevisionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    item?: boolean | ItemDefaultArgs<ExtArgs>
+  }
+
+  export type $ItemSpecificationRevisionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ItemSpecificationRevision"
+    objects: {
+      item: Prisma.$ItemPayload<ExtArgs>
+      approvals: Prisma.$ItemSupplyApprovalPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      companyId: number
+      itemId: number
+      revision: number
+      notes: string | null
+      createdAt: Date
+    }, ExtArgs["result"]["itemSpecificationRevision"]>
+    composites: {}
+  }
+
+  type ItemSpecificationRevisionGetPayload<S extends boolean | null | undefined | ItemSpecificationRevisionDefaultArgs> = $Result.GetResult<Prisma.$ItemSpecificationRevisionPayload, S>
+
+  type ItemSpecificationRevisionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ItemSpecificationRevisionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ItemSpecificationRevisionCountAggregateInputType | true
+    }
+
+  export interface ItemSpecificationRevisionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ItemSpecificationRevision'], meta: { name: 'ItemSpecificationRevision' } }
+    /**
+     * Find zero or one ItemSpecificationRevision that matches the filter.
+     * @param {ItemSpecificationRevisionFindUniqueArgs} args - Arguments to find a ItemSpecificationRevision
+     * @example
+     * // Get one ItemSpecificationRevision
+     * const itemSpecificationRevision = await prisma.itemSpecificationRevision.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ItemSpecificationRevisionFindUniqueArgs>(args: SelectSubset<T, ItemSpecificationRevisionFindUniqueArgs<ExtArgs>>): Prisma__ItemSpecificationRevisionClient<$Result.GetResult<Prisma.$ItemSpecificationRevisionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ItemSpecificationRevision that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ItemSpecificationRevisionFindUniqueOrThrowArgs} args - Arguments to find a ItemSpecificationRevision
+     * @example
+     * // Get one ItemSpecificationRevision
+     * const itemSpecificationRevision = await prisma.itemSpecificationRevision.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ItemSpecificationRevisionFindUniqueOrThrowArgs>(args: SelectSubset<T, ItemSpecificationRevisionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ItemSpecificationRevisionClient<$Result.GetResult<Prisma.$ItemSpecificationRevisionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ItemSpecificationRevision that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ItemSpecificationRevisionFindFirstArgs} args - Arguments to find a ItemSpecificationRevision
+     * @example
+     * // Get one ItemSpecificationRevision
+     * const itemSpecificationRevision = await prisma.itemSpecificationRevision.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ItemSpecificationRevisionFindFirstArgs>(args?: SelectSubset<T, ItemSpecificationRevisionFindFirstArgs<ExtArgs>>): Prisma__ItemSpecificationRevisionClient<$Result.GetResult<Prisma.$ItemSpecificationRevisionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ItemSpecificationRevision that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ItemSpecificationRevisionFindFirstOrThrowArgs} args - Arguments to find a ItemSpecificationRevision
+     * @example
+     * // Get one ItemSpecificationRevision
+     * const itemSpecificationRevision = await prisma.itemSpecificationRevision.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ItemSpecificationRevisionFindFirstOrThrowArgs>(args?: SelectSubset<T, ItemSpecificationRevisionFindFirstOrThrowArgs<ExtArgs>>): Prisma__ItemSpecificationRevisionClient<$Result.GetResult<Prisma.$ItemSpecificationRevisionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ItemSpecificationRevisions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ItemSpecificationRevisionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ItemSpecificationRevisions
+     * const itemSpecificationRevisions = await prisma.itemSpecificationRevision.findMany()
+     * 
+     * // Get first 10 ItemSpecificationRevisions
+     * const itemSpecificationRevisions = await prisma.itemSpecificationRevision.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const itemSpecificationRevisionWithIdOnly = await prisma.itemSpecificationRevision.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ItemSpecificationRevisionFindManyArgs>(args?: SelectSubset<T, ItemSpecificationRevisionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ItemSpecificationRevisionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ItemSpecificationRevision.
+     * @param {ItemSpecificationRevisionCreateArgs} args - Arguments to create a ItemSpecificationRevision.
+     * @example
+     * // Create one ItemSpecificationRevision
+     * const ItemSpecificationRevision = await prisma.itemSpecificationRevision.create({
+     *   data: {
+     *     // ... data to create a ItemSpecificationRevision
+     *   }
+     * })
+     * 
+     */
+    create<T extends ItemSpecificationRevisionCreateArgs>(args: SelectSubset<T, ItemSpecificationRevisionCreateArgs<ExtArgs>>): Prisma__ItemSpecificationRevisionClient<$Result.GetResult<Prisma.$ItemSpecificationRevisionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ItemSpecificationRevisions.
+     * @param {ItemSpecificationRevisionCreateManyArgs} args - Arguments to create many ItemSpecificationRevisions.
+     * @example
+     * // Create many ItemSpecificationRevisions
+     * const itemSpecificationRevision = await prisma.itemSpecificationRevision.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ItemSpecificationRevisionCreateManyArgs>(args?: SelectSubset<T, ItemSpecificationRevisionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ItemSpecificationRevisions and returns the data saved in the database.
+     * @param {ItemSpecificationRevisionCreateManyAndReturnArgs} args - Arguments to create many ItemSpecificationRevisions.
+     * @example
+     * // Create many ItemSpecificationRevisions
+     * const itemSpecificationRevision = await prisma.itemSpecificationRevision.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ItemSpecificationRevisions and only return the `id`
+     * const itemSpecificationRevisionWithIdOnly = await prisma.itemSpecificationRevision.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ItemSpecificationRevisionCreateManyAndReturnArgs>(args?: SelectSubset<T, ItemSpecificationRevisionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ItemSpecificationRevisionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ItemSpecificationRevision.
+     * @param {ItemSpecificationRevisionDeleteArgs} args - Arguments to delete one ItemSpecificationRevision.
+     * @example
+     * // Delete one ItemSpecificationRevision
+     * const ItemSpecificationRevision = await prisma.itemSpecificationRevision.delete({
+     *   where: {
+     *     // ... filter to delete one ItemSpecificationRevision
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ItemSpecificationRevisionDeleteArgs>(args: SelectSubset<T, ItemSpecificationRevisionDeleteArgs<ExtArgs>>): Prisma__ItemSpecificationRevisionClient<$Result.GetResult<Prisma.$ItemSpecificationRevisionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ItemSpecificationRevision.
+     * @param {ItemSpecificationRevisionUpdateArgs} args - Arguments to update one ItemSpecificationRevision.
+     * @example
+     * // Update one ItemSpecificationRevision
+     * const itemSpecificationRevision = await prisma.itemSpecificationRevision.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ItemSpecificationRevisionUpdateArgs>(args: SelectSubset<T, ItemSpecificationRevisionUpdateArgs<ExtArgs>>): Prisma__ItemSpecificationRevisionClient<$Result.GetResult<Prisma.$ItemSpecificationRevisionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ItemSpecificationRevisions.
+     * @param {ItemSpecificationRevisionDeleteManyArgs} args - Arguments to filter ItemSpecificationRevisions to delete.
+     * @example
+     * // Delete a few ItemSpecificationRevisions
+     * const { count } = await prisma.itemSpecificationRevision.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ItemSpecificationRevisionDeleteManyArgs>(args?: SelectSubset<T, ItemSpecificationRevisionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ItemSpecificationRevisions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ItemSpecificationRevisionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ItemSpecificationRevisions
+     * const itemSpecificationRevision = await prisma.itemSpecificationRevision.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ItemSpecificationRevisionUpdateManyArgs>(args: SelectSubset<T, ItemSpecificationRevisionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ItemSpecificationRevisions and returns the data updated in the database.
+     * @param {ItemSpecificationRevisionUpdateManyAndReturnArgs} args - Arguments to update many ItemSpecificationRevisions.
+     * @example
+     * // Update many ItemSpecificationRevisions
+     * const itemSpecificationRevision = await prisma.itemSpecificationRevision.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ItemSpecificationRevisions and only return the `id`
+     * const itemSpecificationRevisionWithIdOnly = await prisma.itemSpecificationRevision.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ItemSpecificationRevisionUpdateManyAndReturnArgs>(args: SelectSubset<T, ItemSpecificationRevisionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ItemSpecificationRevisionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ItemSpecificationRevision.
+     * @param {ItemSpecificationRevisionUpsertArgs} args - Arguments to update or create a ItemSpecificationRevision.
+     * @example
+     * // Update or create a ItemSpecificationRevision
+     * const itemSpecificationRevision = await prisma.itemSpecificationRevision.upsert({
+     *   create: {
+     *     // ... data to create a ItemSpecificationRevision
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ItemSpecificationRevision we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ItemSpecificationRevisionUpsertArgs>(args: SelectSubset<T, ItemSpecificationRevisionUpsertArgs<ExtArgs>>): Prisma__ItemSpecificationRevisionClient<$Result.GetResult<Prisma.$ItemSpecificationRevisionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ItemSpecificationRevisions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ItemSpecificationRevisionCountArgs} args - Arguments to filter ItemSpecificationRevisions to count.
+     * @example
+     * // Count the number of ItemSpecificationRevisions
+     * const count = await prisma.itemSpecificationRevision.count({
+     *   where: {
+     *     // ... the filter for the ItemSpecificationRevisions we want to count
+     *   }
+     * })
+    **/
+    count<T extends ItemSpecificationRevisionCountArgs>(
+      args?: Subset<T, ItemSpecificationRevisionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ItemSpecificationRevisionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ItemSpecificationRevision.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ItemSpecificationRevisionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ItemSpecificationRevisionAggregateArgs>(args: Subset<T, ItemSpecificationRevisionAggregateArgs>): Prisma.PrismaPromise<GetItemSpecificationRevisionAggregateType<T>>
+
+    /**
+     * Group by ItemSpecificationRevision.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ItemSpecificationRevisionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ItemSpecificationRevisionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ItemSpecificationRevisionGroupByArgs['orderBy'] }
+        : { orderBy?: ItemSpecificationRevisionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ItemSpecificationRevisionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetItemSpecificationRevisionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ItemSpecificationRevision model
+   */
+  readonly fields: ItemSpecificationRevisionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ItemSpecificationRevision.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ItemSpecificationRevisionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    item<T extends ItemDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ItemDefaultArgs<ExtArgs>>): Prisma__ItemClient<$Result.GetResult<Prisma.$ItemPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    approvals<T extends ItemSpecificationRevision$approvalsArgs<ExtArgs> = {}>(args?: Subset<T, ItemSpecificationRevision$approvalsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ItemSupplyApprovalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ItemSpecificationRevision model
+   */
+  interface ItemSpecificationRevisionFieldRefs {
+    readonly id: FieldRef<"ItemSpecificationRevision", 'Int'>
+    readonly companyId: FieldRef<"ItemSpecificationRevision", 'Int'>
+    readonly itemId: FieldRef<"ItemSpecificationRevision", 'Int'>
+    readonly revision: FieldRef<"ItemSpecificationRevision", 'Int'>
+    readonly notes: FieldRef<"ItemSpecificationRevision", 'String'>
+    readonly createdAt: FieldRef<"ItemSpecificationRevision", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ItemSpecificationRevision findUnique
+   */
+  export type ItemSpecificationRevisionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSpecificationRevision
+     */
+    select?: ItemSpecificationRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSpecificationRevision
+     */
+    omit?: ItemSpecificationRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSpecificationRevisionInclude<ExtArgs> | null
+    /**
+     * Filter, which ItemSpecificationRevision to fetch.
+     */
+    where: ItemSpecificationRevisionWhereUniqueInput
+  }
+
+  /**
+   * ItemSpecificationRevision findUniqueOrThrow
+   */
+  export type ItemSpecificationRevisionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSpecificationRevision
+     */
+    select?: ItemSpecificationRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSpecificationRevision
+     */
+    omit?: ItemSpecificationRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSpecificationRevisionInclude<ExtArgs> | null
+    /**
+     * Filter, which ItemSpecificationRevision to fetch.
+     */
+    where: ItemSpecificationRevisionWhereUniqueInput
+  }
+
+  /**
+   * ItemSpecificationRevision findFirst
+   */
+  export type ItemSpecificationRevisionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSpecificationRevision
+     */
+    select?: ItemSpecificationRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSpecificationRevision
+     */
+    omit?: ItemSpecificationRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSpecificationRevisionInclude<ExtArgs> | null
+    /**
+     * Filter, which ItemSpecificationRevision to fetch.
+     */
+    where?: ItemSpecificationRevisionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ItemSpecificationRevisions to fetch.
+     */
+    orderBy?: ItemSpecificationRevisionOrderByWithRelationInput | ItemSpecificationRevisionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ItemSpecificationRevisions.
+     */
+    cursor?: ItemSpecificationRevisionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ItemSpecificationRevisions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ItemSpecificationRevisions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ItemSpecificationRevisions.
+     */
+    distinct?: ItemSpecificationRevisionScalarFieldEnum | ItemSpecificationRevisionScalarFieldEnum[]
+  }
+
+  /**
+   * ItemSpecificationRevision findFirstOrThrow
+   */
+  export type ItemSpecificationRevisionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSpecificationRevision
+     */
+    select?: ItemSpecificationRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSpecificationRevision
+     */
+    omit?: ItemSpecificationRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSpecificationRevisionInclude<ExtArgs> | null
+    /**
+     * Filter, which ItemSpecificationRevision to fetch.
+     */
+    where?: ItemSpecificationRevisionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ItemSpecificationRevisions to fetch.
+     */
+    orderBy?: ItemSpecificationRevisionOrderByWithRelationInput | ItemSpecificationRevisionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ItemSpecificationRevisions.
+     */
+    cursor?: ItemSpecificationRevisionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ItemSpecificationRevisions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ItemSpecificationRevisions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ItemSpecificationRevisions.
+     */
+    distinct?: ItemSpecificationRevisionScalarFieldEnum | ItemSpecificationRevisionScalarFieldEnum[]
+  }
+
+  /**
+   * ItemSpecificationRevision findMany
+   */
+  export type ItemSpecificationRevisionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSpecificationRevision
+     */
+    select?: ItemSpecificationRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSpecificationRevision
+     */
+    omit?: ItemSpecificationRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSpecificationRevisionInclude<ExtArgs> | null
+    /**
+     * Filter, which ItemSpecificationRevisions to fetch.
+     */
+    where?: ItemSpecificationRevisionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ItemSpecificationRevisions to fetch.
+     */
+    orderBy?: ItemSpecificationRevisionOrderByWithRelationInput | ItemSpecificationRevisionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ItemSpecificationRevisions.
+     */
+    cursor?: ItemSpecificationRevisionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ItemSpecificationRevisions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ItemSpecificationRevisions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ItemSpecificationRevisions.
+     */
+    distinct?: ItemSpecificationRevisionScalarFieldEnum | ItemSpecificationRevisionScalarFieldEnum[]
+  }
+
+  /**
+   * ItemSpecificationRevision create
+   */
+  export type ItemSpecificationRevisionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSpecificationRevision
+     */
+    select?: ItemSpecificationRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSpecificationRevision
+     */
+    omit?: ItemSpecificationRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSpecificationRevisionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ItemSpecificationRevision.
+     */
+    data: XOR<ItemSpecificationRevisionCreateInput, ItemSpecificationRevisionUncheckedCreateInput>
+  }
+
+  /**
+   * ItemSpecificationRevision createMany
+   */
+  export type ItemSpecificationRevisionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ItemSpecificationRevisions.
+     */
+    data: ItemSpecificationRevisionCreateManyInput | ItemSpecificationRevisionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ItemSpecificationRevision createManyAndReturn
+   */
+  export type ItemSpecificationRevisionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSpecificationRevision
+     */
+    select?: ItemSpecificationRevisionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSpecificationRevision
+     */
+    omit?: ItemSpecificationRevisionOmit<ExtArgs> | null
+    /**
+     * The data used to create many ItemSpecificationRevisions.
+     */
+    data: ItemSpecificationRevisionCreateManyInput | ItemSpecificationRevisionCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSpecificationRevisionIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ItemSpecificationRevision update
+   */
+  export type ItemSpecificationRevisionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSpecificationRevision
+     */
+    select?: ItemSpecificationRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSpecificationRevision
+     */
+    omit?: ItemSpecificationRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSpecificationRevisionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ItemSpecificationRevision.
+     */
+    data: XOR<ItemSpecificationRevisionUpdateInput, ItemSpecificationRevisionUncheckedUpdateInput>
+    /**
+     * Choose, which ItemSpecificationRevision to update.
+     */
+    where: ItemSpecificationRevisionWhereUniqueInput
+  }
+
+  /**
+   * ItemSpecificationRevision updateMany
+   */
+  export type ItemSpecificationRevisionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ItemSpecificationRevisions.
+     */
+    data: XOR<ItemSpecificationRevisionUpdateManyMutationInput, ItemSpecificationRevisionUncheckedUpdateManyInput>
+    /**
+     * Filter which ItemSpecificationRevisions to update
+     */
+    where?: ItemSpecificationRevisionWhereInput
+    /**
+     * Limit how many ItemSpecificationRevisions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ItemSpecificationRevision updateManyAndReturn
+   */
+  export type ItemSpecificationRevisionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSpecificationRevision
+     */
+    select?: ItemSpecificationRevisionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSpecificationRevision
+     */
+    omit?: ItemSpecificationRevisionOmit<ExtArgs> | null
+    /**
+     * The data used to update ItemSpecificationRevisions.
+     */
+    data: XOR<ItemSpecificationRevisionUpdateManyMutationInput, ItemSpecificationRevisionUncheckedUpdateManyInput>
+    /**
+     * Filter which ItemSpecificationRevisions to update
+     */
+    where?: ItemSpecificationRevisionWhereInput
+    /**
+     * Limit how many ItemSpecificationRevisions to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSpecificationRevisionIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ItemSpecificationRevision upsert
+   */
+  export type ItemSpecificationRevisionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSpecificationRevision
+     */
+    select?: ItemSpecificationRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSpecificationRevision
+     */
+    omit?: ItemSpecificationRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSpecificationRevisionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ItemSpecificationRevision to update in case it exists.
+     */
+    where: ItemSpecificationRevisionWhereUniqueInput
+    /**
+     * In case the ItemSpecificationRevision found by the `where` argument doesn't exist, create a new ItemSpecificationRevision with this data.
+     */
+    create: XOR<ItemSpecificationRevisionCreateInput, ItemSpecificationRevisionUncheckedCreateInput>
+    /**
+     * In case the ItemSpecificationRevision was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ItemSpecificationRevisionUpdateInput, ItemSpecificationRevisionUncheckedUpdateInput>
+  }
+
+  /**
+   * ItemSpecificationRevision delete
+   */
+  export type ItemSpecificationRevisionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSpecificationRevision
+     */
+    select?: ItemSpecificationRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSpecificationRevision
+     */
+    omit?: ItemSpecificationRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSpecificationRevisionInclude<ExtArgs> | null
+    /**
+     * Filter which ItemSpecificationRevision to delete.
+     */
+    where: ItemSpecificationRevisionWhereUniqueInput
+  }
+
+  /**
+   * ItemSpecificationRevision deleteMany
+   */
+  export type ItemSpecificationRevisionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ItemSpecificationRevisions to delete
+     */
+    where?: ItemSpecificationRevisionWhereInput
+    /**
+     * Limit how many ItemSpecificationRevisions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ItemSpecificationRevision.approvals
+   */
+  export type ItemSpecificationRevision$approvalsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSupplyApproval
+     */
+    select?: ItemSupplyApprovalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSupplyApproval
+     */
+    omit?: ItemSupplyApprovalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSupplyApprovalInclude<ExtArgs> | null
+    where?: ItemSupplyApprovalWhereInput
+    orderBy?: ItemSupplyApprovalOrderByWithRelationInput | ItemSupplyApprovalOrderByWithRelationInput[]
+    cursor?: ItemSupplyApprovalWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ItemSupplyApprovalScalarFieldEnum | ItemSupplyApprovalScalarFieldEnum[]
+  }
+
+  /**
+   * ItemSpecificationRevision without action
+   */
+  export type ItemSpecificationRevisionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSpecificationRevision
+     */
+    select?: ItemSpecificationRevisionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSpecificationRevision
+     */
+    omit?: ItemSpecificationRevisionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSpecificationRevisionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SupplierSiteApproval
+   */
+
+  export type AggregateSupplierSiteApproval = {
+    _count: SupplierSiteApprovalCountAggregateOutputType | null
+    _avg: SupplierSiteApprovalAvgAggregateOutputType | null
+    _sum: SupplierSiteApprovalSumAggregateOutputType | null
+    _min: SupplierSiteApprovalMinAggregateOutputType | null
+    _max: SupplierSiteApprovalMaxAggregateOutputType | null
+  }
+
+  export type SupplierSiteApprovalAvgAggregateOutputType = {
+    id: number | null
+    companyId: number | null
+    manufacturingSiteId: number | null
+    supplierSiteId: number | null
+    submittedById: number | null
+    decidedById: number | null
+  }
+
+  export type SupplierSiteApprovalSumAggregateOutputType = {
+    id: number | null
+    companyId: number | null
+    manufacturingSiteId: number | null
+    supplierSiteId: number | null
+    submittedById: number | null
+    decidedById: number | null
+  }
+
+  export type SupplierSiteApprovalMinAggregateOutputType = {
+    id: number | null
+    companyId: number | null
+    manufacturingSiteId: number | null
+    supplierSiteId: number | null
+    status: $Enums.SupplyApprovalStatus | null
+    validFrom: Date | null
+    validUntil: Date | null
+    submittedById: number | null
+    submittedAt: Date | null
+    decidedById: number | null
+    decidedAt: Date | null
+    decisionReason: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SupplierSiteApprovalMaxAggregateOutputType = {
+    id: number | null
+    companyId: number | null
+    manufacturingSiteId: number | null
+    supplierSiteId: number | null
+    status: $Enums.SupplyApprovalStatus | null
+    validFrom: Date | null
+    validUntil: Date | null
+    submittedById: number | null
+    submittedAt: Date | null
+    decidedById: number | null
+    decidedAt: Date | null
+    decisionReason: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type SupplierSiteApprovalCountAggregateOutputType = {
+    id: number
+    companyId: number
+    manufacturingSiteId: number
+    supplierSiteId: number
+    status: number
+    validFrom: number
+    validUntil: number
+    submittedById: number
+    submittedAt: number
+    decidedById: number
+    decidedAt: number
+    decisionReason: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type SupplierSiteApprovalAvgAggregateInputType = {
+    id?: true
+    companyId?: true
+    manufacturingSiteId?: true
+    supplierSiteId?: true
+    submittedById?: true
+    decidedById?: true
+  }
+
+  export type SupplierSiteApprovalSumAggregateInputType = {
+    id?: true
+    companyId?: true
+    manufacturingSiteId?: true
+    supplierSiteId?: true
+    submittedById?: true
+    decidedById?: true
+  }
+
+  export type SupplierSiteApprovalMinAggregateInputType = {
+    id?: true
+    companyId?: true
+    manufacturingSiteId?: true
+    supplierSiteId?: true
+    status?: true
+    validFrom?: true
+    validUntil?: true
+    submittedById?: true
+    submittedAt?: true
+    decidedById?: true
+    decidedAt?: true
+    decisionReason?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SupplierSiteApprovalMaxAggregateInputType = {
+    id?: true
+    companyId?: true
+    manufacturingSiteId?: true
+    supplierSiteId?: true
+    status?: true
+    validFrom?: true
+    validUntil?: true
+    submittedById?: true
+    submittedAt?: true
+    decidedById?: true
+    decidedAt?: true
+    decisionReason?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type SupplierSiteApprovalCountAggregateInputType = {
+    id?: true
+    companyId?: true
+    manufacturingSiteId?: true
+    supplierSiteId?: true
+    status?: true
+    validFrom?: true
+    validUntil?: true
+    submittedById?: true
+    submittedAt?: true
+    decidedById?: true
+    decidedAt?: true
+    decisionReason?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type SupplierSiteApprovalAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SupplierSiteApproval to aggregate.
+     */
+    where?: SupplierSiteApprovalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SupplierSiteApprovals to fetch.
+     */
+    orderBy?: SupplierSiteApprovalOrderByWithRelationInput | SupplierSiteApprovalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SupplierSiteApprovalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SupplierSiteApprovals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SupplierSiteApprovals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SupplierSiteApprovals
+    **/
+    _count?: true | SupplierSiteApprovalCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: SupplierSiteApprovalAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: SupplierSiteApprovalSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SupplierSiteApprovalMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SupplierSiteApprovalMaxAggregateInputType
+  }
+
+  export type GetSupplierSiteApprovalAggregateType<T extends SupplierSiteApprovalAggregateArgs> = {
+        [P in keyof T & keyof AggregateSupplierSiteApproval]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSupplierSiteApproval[P]>
+      : GetScalarType<T[P], AggregateSupplierSiteApproval[P]>
+  }
+
+
+
+
+  export type SupplierSiteApprovalGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SupplierSiteApprovalWhereInput
+    orderBy?: SupplierSiteApprovalOrderByWithAggregationInput | SupplierSiteApprovalOrderByWithAggregationInput[]
+    by: SupplierSiteApprovalScalarFieldEnum[] | SupplierSiteApprovalScalarFieldEnum
+    having?: SupplierSiteApprovalScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SupplierSiteApprovalCountAggregateInputType | true
+    _avg?: SupplierSiteApprovalAvgAggregateInputType
+    _sum?: SupplierSiteApprovalSumAggregateInputType
+    _min?: SupplierSiteApprovalMinAggregateInputType
+    _max?: SupplierSiteApprovalMaxAggregateInputType
+  }
+
+  export type SupplierSiteApprovalGroupByOutputType = {
+    id: number
+    companyId: number
+    manufacturingSiteId: number
+    supplierSiteId: number
+    status: $Enums.SupplyApprovalStatus
+    validFrom: Date | null
+    validUntil: Date | null
+    submittedById: number | null
+    submittedAt: Date | null
+    decidedById: number | null
+    decidedAt: Date | null
+    decisionReason: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: SupplierSiteApprovalCountAggregateOutputType | null
+    _avg: SupplierSiteApprovalAvgAggregateOutputType | null
+    _sum: SupplierSiteApprovalSumAggregateOutputType | null
+    _min: SupplierSiteApprovalMinAggregateOutputType | null
+    _max: SupplierSiteApprovalMaxAggregateOutputType | null
+  }
+
+  type GetSupplierSiteApprovalGroupByPayload<T extends SupplierSiteApprovalGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SupplierSiteApprovalGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SupplierSiteApprovalGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SupplierSiteApprovalGroupByOutputType[P]>
+            : GetScalarType<T[P], SupplierSiteApprovalGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SupplierSiteApprovalSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    manufacturingSiteId?: boolean
+    supplierSiteId?: boolean
+    status?: boolean
+    validFrom?: boolean
+    validUntil?: boolean
+    submittedById?: boolean
+    submittedAt?: boolean
+    decidedById?: boolean
+    decidedAt?: boolean
+    decisionReason?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    itemApprovals?: boolean | SupplierSiteApproval$itemApprovalsArgs<ExtArgs>
+    evidenceRequirements?: boolean | SupplierSiteApproval$evidenceRequirementsArgs<ExtArgs>
+    _count?: boolean | SupplierSiteApprovalCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["supplierSiteApproval"]>
+
+  export type SupplierSiteApprovalSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    manufacturingSiteId?: boolean
+    supplierSiteId?: boolean
+    status?: boolean
+    validFrom?: boolean
+    validUntil?: boolean
+    submittedById?: boolean
+    submittedAt?: boolean
+    decidedById?: boolean
+    decidedAt?: boolean
+    decisionReason?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["supplierSiteApproval"]>
+
+  export type SupplierSiteApprovalSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    manufacturingSiteId?: boolean
+    supplierSiteId?: boolean
+    status?: boolean
+    validFrom?: boolean
+    validUntil?: boolean
+    submittedById?: boolean
+    submittedAt?: boolean
+    decidedById?: boolean
+    decidedAt?: boolean
+    decisionReason?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }, ExtArgs["result"]["supplierSiteApproval"]>
+
+  export type SupplierSiteApprovalSelectScalar = {
+    id?: boolean
+    companyId?: boolean
+    manufacturingSiteId?: boolean
+    supplierSiteId?: boolean
+    status?: boolean
+    validFrom?: boolean
+    validUntil?: boolean
+    submittedById?: boolean
+    submittedAt?: boolean
+    decidedById?: boolean
+    decidedAt?: boolean
+    decisionReason?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type SupplierSiteApprovalOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "companyId" | "manufacturingSiteId" | "supplierSiteId" | "status" | "validFrom" | "validUntil" | "submittedById" | "submittedAt" | "decidedById" | "decidedAt" | "decisionReason" | "createdAt" | "updatedAt", ExtArgs["result"]["supplierSiteApproval"]>
+  export type SupplierSiteApprovalInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    itemApprovals?: boolean | SupplierSiteApproval$itemApprovalsArgs<ExtArgs>
+    evidenceRequirements?: boolean | SupplierSiteApproval$evidenceRequirementsArgs<ExtArgs>
+    _count?: boolean | SupplierSiteApprovalCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type SupplierSiteApprovalIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type SupplierSiteApprovalIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $SupplierSiteApprovalPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SupplierSiteApproval"
+    objects: {
+      itemApprovals: Prisma.$ItemSupplyApprovalPayload<ExtArgs>[]
+      evidenceRequirements: Prisma.$SupplierSiteEvidenceRequirementPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      companyId: number
+      manufacturingSiteId: number
+      supplierSiteId: number
+      status: $Enums.SupplyApprovalStatus
+      validFrom: Date | null
+      validUntil: Date | null
+      submittedById: number | null
+      submittedAt: Date | null
+      decidedById: number | null
+      decidedAt: Date | null
+      decisionReason: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["supplierSiteApproval"]>
+    composites: {}
+  }
+
+  type SupplierSiteApprovalGetPayload<S extends boolean | null | undefined | SupplierSiteApprovalDefaultArgs> = $Result.GetResult<Prisma.$SupplierSiteApprovalPayload, S>
+
+  type SupplierSiteApprovalCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SupplierSiteApprovalFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SupplierSiteApprovalCountAggregateInputType | true
+    }
+
+  export interface SupplierSiteApprovalDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SupplierSiteApproval'], meta: { name: 'SupplierSiteApproval' } }
+    /**
+     * Find zero or one SupplierSiteApproval that matches the filter.
+     * @param {SupplierSiteApprovalFindUniqueArgs} args - Arguments to find a SupplierSiteApproval
+     * @example
+     * // Get one SupplierSiteApproval
+     * const supplierSiteApproval = await prisma.supplierSiteApproval.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SupplierSiteApprovalFindUniqueArgs>(args: SelectSubset<T, SupplierSiteApprovalFindUniqueArgs<ExtArgs>>): Prisma__SupplierSiteApprovalClient<$Result.GetResult<Prisma.$SupplierSiteApprovalPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one SupplierSiteApproval that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SupplierSiteApprovalFindUniqueOrThrowArgs} args - Arguments to find a SupplierSiteApproval
+     * @example
+     * // Get one SupplierSiteApproval
+     * const supplierSiteApproval = await prisma.supplierSiteApproval.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SupplierSiteApprovalFindUniqueOrThrowArgs>(args: SelectSubset<T, SupplierSiteApprovalFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SupplierSiteApprovalClient<$Result.GetResult<Prisma.$SupplierSiteApprovalPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SupplierSiteApproval that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupplierSiteApprovalFindFirstArgs} args - Arguments to find a SupplierSiteApproval
+     * @example
+     * // Get one SupplierSiteApproval
+     * const supplierSiteApproval = await prisma.supplierSiteApproval.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SupplierSiteApprovalFindFirstArgs>(args?: SelectSubset<T, SupplierSiteApprovalFindFirstArgs<ExtArgs>>): Prisma__SupplierSiteApprovalClient<$Result.GetResult<Prisma.$SupplierSiteApprovalPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SupplierSiteApproval that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupplierSiteApprovalFindFirstOrThrowArgs} args - Arguments to find a SupplierSiteApproval
+     * @example
+     * // Get one SupplierSiteApproval
+     * const supplierSiteApproval = await prisma.supplierSiteApproval.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SupplierSiteApprovalFindFirstOrThrowArgs>(args?: SelectSubset<T, SupplierSiteApprovalFindFirstOrThrowArgs<ExtArgs>>): Prisma__SupplierSiteApprovalClient<$Result.GetResult<Prisma.$SupplierSiteApprovalPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more SupplierSiteApprovals that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupplierSiteApprovalFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SupplierSiteApprovals
+     * const supplierSiteApprovals = await prisma.supplierSiteApproval.findMany()
+     * 
+     * // Get first 10 SupplierSiteApprovals
+     * const supplierSiteApprovals = await prisma.supplierSiteApproval.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const supplierSiteApprovalWithIdOnly = await prisma.supplierSiteApproval.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SupplierSiteApprovalFindManyArgs>(args?: SelectSubset<T, SupplierSiteApprovalFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SupplierSiteApprovalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a SupplierSiteApproval.
+     * @param {SupplierSiteApprovalCreateArgs} args - Arguments to create a SupplierSiteApproval.
+     * @example
+     * // Create one SupplierSiteApproval
+     * const SupplierSiteApproval = await prisma.supplierSiteApproval.create({
+     *   data: {
+     *     // ... data to create a SupplierSiteApproval
+     *   }
+     * })
+     * 
+     */
+    create<T extends SupplierSiteApprovalCreateArgs>(args: SelectSubset<T, SupplierSiteApprovalCreateArgs<ExtArgs>>): Prisma__SupplierSiteApprovalClient<$Result.GetResult<Prisma.$SupplierSiteApprovalPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many SupplierSiteApprovals.
+     * @param {SupplierSiteApprovalCreateManyArgs} args - Arguments to create many SupplierSiteApprovals.
+     * @example
+     * // Create many SupplierSiteApprovals
+     * const supplierSiteApproval = await prisma.supplierSiteApproval.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SupplierSiteApprovalCreateManyArgs>(args?: SelectSubset<T, SupplierSiteApprovalCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SupplierSiteApprovals and returns the data saved in the database.
+     * @param {SupplierSiteApprovalCreateManyAndReturnArgs} args - Arguments to create many SupplierSiteApprovals.
+     * @example
+     * // Create many SupplierSiteApprovals
+     * const supplierSiteApproval = await prisma.supplierSiteApproval.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SupplierSiteApprovals and only return the `id`
+     * const supplierSiteApprovalWithIdOnly = await prisma.supplierSiteApproval.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SupplierSiteApprovalCreateManyAndReturnArgs>(args?: SelectSubset<T, SupplierSiteApprovalCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SupplierSiteApprovalPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a SupplierSiteApproval.
+     * @param {SupplierSiteApprovalDeleteArgs} args - Arguments to delete one SupplierSiteApproval.
+     * @example
+     * // Delete one SupplierSiteApproval
+     * const SupplierSiteApproval = await prisma.supplierSiteApproval.delete({
+     *   where: {
+     *     // ... filter to delete one SupplierSiteApproval
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SupplierSiteApprovalDeleteArgs>(args: SelectSubset<T, SupplierSiteApprovalDeleteArgs<ExtArgs>>): Prisma__SupplierSiteApprovalClient<$Result.GetResult<Prisma.$SupplierSiteApprovalPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one SupplierSiteApproval.
+     * @param {SupplierSiteApprovalUpdateArgs} args - Arguments to update one SupplierSiteApproval.
+     * @example
+     * // Update one SupplierSiteApproval
+     * const supplierSiteApproval = await prisma.supplierSiteApproval.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SupplierSiteApprovalUpdateArgs>(args: SelectSubset<T, SupplierSiteApprovalUpdateArgs<ExtArgs>>): Prisma__SupplierSiteApprovalClient<$Result.GetResult<Prisma.$SupplierSiteApprovalPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more SupplierSiteApprovals.
+     * @param {SupplierSiteApprovalDeleteManyArgs} args - Arguments to filter SupplierSiteApprovals to delete.
+     * @example
+     * // Delete a few SupplierSiteApprovals
+     * const { count } = await prisma.supplierSiteApproval.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SupplierSiteApprovalDeleteManyArgs>(args?: SelectSubset<T, SupplierSiteApprovalDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SupplierSiteApprovals.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupplierSiteApprovalUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SupplierSiteApprovals
+     * const supplierSiteApproval = await prisma.supplierSiteApproval.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SupplierSiteApprovalUpdateManyArgs>(args: SelectSubset<T, SupplierSiteApprovalUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SupplierSiteApprovals and returns the data updated in the database.
+     * @param {SupplierSiteApprovalUpdateManyAndReturnArgs} args - Arguments to update many SupplierSiteApprovals.
+     * @example
+     * // Update many SupplierSiteApprovals
+     * const supplierSiteApproval = await prisma.supplierSiteApproval.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more SupplierSiteApprovals and only return the `id`
+     * const supplierSiteApprovalWithIdOnly = await prisma.supplierSiteApproval.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SupplierSiteApprovalUpdateManyAndReturnArgs>(args: SelectSubset<T, SupplierSiteApprovalUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SupplierSiteApprovalPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one SupplierSiteApproval.
+     * @param {SupplierSiteApprovalUpsertArgs} args - Arguments to update or create a SupplierSiteApproval.
+     * @example
+     * // Update or create a SupplierSiteApproval
+     * const supplierSiteApproval = await prisma.supplierSiteApproval.upsert({
+     *   create: {
+     *     // ... data to create a SupplierSiteApproval
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SupplierSiteApproval we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SupplierSiteApprovalUpsertArgs>(args: SelectSubset<T, SupplierSiteApprovalUpsertArgs<ExtArgs>>): Prisma__SupplierSiteApprovalClient<$Result.GetResult<Prisma.$SupplierSiteApprovalPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of SupplierSiteApprovals.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupplierSiteApprovalCountArgs} args - Arguments to filter SupplierSiteApprovals to count.
+     * @example
+     * // Count the number of SupplierSiteApprovals
+     * const count = await prisma.supplierSiteApproval.count({
+     *   where: {
+     *     // ... the filter for the SupplierSiteApprovals we want to count
+     *   }
+     * })
+    **/
+    count<T extends SupplierSiteApprovalCountArgs>(
+      args?: Subset<T, SupplierSiteApprovalCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SupplierSiteApprovalCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SupplierSiteApproval.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupplierSiteApprovalAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SupplierSiteApprovalAggregateArgs>(args: Subset<T, SupplierSiteApprovalAggregateArgs>): Prisma.PrismaPromise<GetSupplierSiteApprovalAggregateType<T>>
+
+    /**
+     * Group by SupplierSiteApproval.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupplierSiteApprovalGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SupplierSiteApprovalGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SupplierSiteApprovalGroupByArgs['orderBy'] }
+        : { orderBy?: SupplierSiteApprovalGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SupplierSiteApprovalGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSupplierSiteApprovalGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SupplierSiteApproval model
+   */
+  readonly fields: SupplierSiteApprovalFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SupplierSiteApproval.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SupplierSiteApprovalClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    itemApprovals<T extends SupplierSiteApproval$itemApprovalsArgs<ExtArgs> = {}>(args?: Subset<T, SupplierSiteApproval$itemApprovalsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ItemSupplyApprovalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    evidenceRequirements<T extends SupplierSiteApproval$evidenceRequirementsArgs<ExtArgs> = {}>(args?: Subset<T, SupplierSiteApproval$evidenceRequirementsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SupplierSiteEvidenceRequirementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SupplierSiteApproval model
+   */
+  interface SupplierSiteApprovalFieldRefs {
+    readonly id: FieldRef<"SupplierSiteApproval", 'Int'>
+    readonly companyId: FieldRef<"SupplierSiteApproval", 'Int'>
+    readonly manufacturingSiteId: FieldRef<"SupplierSiteApproval", 'Int'>
+    readonly supplierSiteId: FieldRef<"SupplierSiteApproval", 'Int'>
+    readonly status: FieldRef<"SupplierSiteApproval", 'SupplyApprovalStatus'>
+    readonly validFrom: FieldRef<"SupplierSiteApproval", 'DateTime'>
+    readonly validUntil: FieldRef<"SupplierSiteApproval", 'DateTime'>
+    readonly submittedById: FieldRef<"SupplierSiteApproval", 'Int'>
+    readonly submittedAt: FieldRef<"SupplierSiteApproval", 'DateTime'>
+    readonly decidedById: FieldRef<"SupplierSiteApproval", 'Int'>
+    readonly decidedAt: FieldRef<"SupplierSiteApproval", 'DateTime'>
+    readonly decisionReason: FieldRef<"SupplierSiteApproval", 'String'>
+    readonly createdAt: FieldRef<"SupplierSiteApproval", 'DateTime'>
+    readonly updatedAt: FieldRef<"SupplierSiteApproval", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SupplierSiteApproval findUnique
+   */
+  export type SupplierSiteApprovalFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplierSiteApproval
+     */
+    select?: SupplierSiteApprovalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplierSiteApproval
+     */
+    omit?: SupplierSiteApprovalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierSiteApprovalInclude<ExtArgs> | null
+    /**
+     * Filter, which SupplierSiteApproval to fetch.
+     */
+    where: SupplierSiteApprovalWhereUniqueInput
+  }
+
+  /**
+   * SupplierSiteApproval findUniqueOrThrow
+   */
+  export type SupplierSiteApprovalFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplierSiteApproval
+     */
+    select?: SupplierSiteApprovalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplierSiteApproval
+     */
+    omit?: SupplierSiteApprovalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierSiteApprovalInclude<ExtArgs> | null
+    /**
+     * Filter, which SupplierSiteApproval to fetch.
+     */
+    where: SupplierSiteApprovalWhereUniqueInput
+  }
+
+  /**
+   * SupplierSiteApproval findFirst
+   */
+  export type SupplierSiteApprovalFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplierSiteApproval
+     */
+    select?: SupplierSiteApprovalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplierSiteApproval
+     */
+    omit?: SupplierSiteApprovalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierSiteApprovalInclude<ExtArgs> | null
+    /**
+     * Filter, which SupplierSiteApproval to fetch.
+     */
+    where?: SupplierSiteApprovalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SupplierSiteApprovals to fetch.
+     */
+    orderBy?: SupplierSiteApprovalOrderByWithRelationInput | SupplierSiteApprovalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SupplierSiteApprovals.
+     */
+    cursor?: SupplierSiteApprovalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SupplierSiteApprovals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SupplierSiteApprovals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SupplierSiteApprovals.
+     */
+    distinct?: SupplierSiteApprovalScalarFieldEnum | SupplierSiteApprovalScalarFieldEnum[]
+  }
+
+  /**
+   * SupplierSiteApproval findFirstOrThrow
+   */
+  export type SupplierSiteApprovalFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplierSiteApproval
+     */
+    select?: SupplierSiteApprovalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplierSiteApproval
+     */
+    omit?: SupplierSiteApprovalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierSiteApprovalInclude<ExtArgs> | null
+    /**
+     * Filter, which SupplierSiteApproval to fetch.
+     */
+    where?: SupplierSiteApprovalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SupplierSiteApprovals to fetch.
+     */
+    orderBy?: SupplierSiteApprovalOrderByWithRelationInput | SupplierSiteApprovalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SupplierSiteApprovals.
+     */
+    cursor?: SupplierSiteApprovalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SupplierSiteApprovals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SupplierSiteApprovals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SupplierSiteApprovals.
+     */
+    distinct?: SupplierSiteApprovalScalarFieldEnum | SupplierSiteApprovalScalarFieldEnum[]
+  }
+
+  /**
+   * SupplierSiteApproval findMany
+   */
+  export type SupplierSiteApprovalFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplierSiteApproval
+     */
+    select?: SupplierSiteApprovalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplierSiteApproval
+     */
+    omit?: SupplierSiteApprovalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierSiteApprovalInclude<ExtArgs> | null
+    /**
+     * Filter, which SupplierSiteApprovals to fetch.
+     */
+    where?: SupplierSiteApprovalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SupplierSiteApprovals to fetch.
+     */
+    orderBy?: SupplierSiteApprovalOrderByWithRelationInput | SupplierSiteApprovalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SupplierSiteApprovals.
+     */
+    cursor?: SupplierSiteApprovalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SupplierSiteApprovals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SupplierSiteApprovals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SupplierSiteApprovals.
+     */
+    distinct?: SupplierSiteApprovalScalarFieldEnum | SupplierSiteApprovalScalarFieldEnum[]
+  }
+
+  /**
+   * SupplierSiteApproval create
+   */
+  export type SupplierSiteApprovalCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplierSiteApproval
+     */
+    select?: SupplierSiteApprovalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplierSiteApproval
+     */
+    omit?: SupplierSiteApprovalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierSiteApprovalInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SupplierSiteApproval.
+     */
+    data: XOR<SupplierSiteApprovalCreateInput, SupplierSiteApprovalUncheckedCreateInput>
+  }
+
+  /**
+   * SupplierSiteApproval createMany
+   */
+  export type SupplierSiteApprovalCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SupplierSiteApprovals.
+     */
+    data: SupplierSiteApprovalCreateManyInput | SupplierSiteApprovalCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SupplierSiteApproval createManyAndReturn
+   */
+  export type SupplierSiteApprovalCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplierSiteApproval
+     */
+    select?: SupplierSiteApprovalSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplierSiteApproval
+     */
+    omit?: SupplierSiteApprovalOmit<ExtArgs> | null
+    /**
+     * The data used to create many SupplierSiteApprovals.
+     */
+    data: SupplierSiteApprovalCreateManyInput | SupplierSiteApprovalCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SupplierSiteApproval update
+   */
+  export type SupplierSiteApprovalUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplierSiteApproval
+     */
+    select?: SupplierSiteApprovalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplierSiteApproval
+     */
+    omit?: SupplierSiteApprovalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierSiteApprovalInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SupplierSiteApproval.
+     */
+    data: XOR<SupplierSiteApprovalUpdateInput, SupplierSiteApprovalUncheckedUpdateInput>
+    /**
+     * Choose, which SupplierSiteApproval to update.
+     */
+    where: SupplierSiteApprovalWhereUniqueInput
+  }
+
+  /**
+   * SupplierSiteApproval updateMany
+   */
+  export type SupplierSiteApprovalUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SupplierSiteApprovals.
+     */
+    data: XOR<SupplierSiteApprovalUpdateManyMutationInput, SupplierSiteApprovalUncheckedUpdateManyInput>
+    /**
+     * Filter which SupplierSiteApprovals to update
+     */
+    where?: SupplierSiteApprovalWhereInput
+    /**
+     * Limit how many SupplierSiteApprovals to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SupplierSiteApproval updateManyAndReturn
+   */
+  export type SupplierSiteApprovalUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplierSiteApproval
+     */
+    select?: SupplierSiteApprovalSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplierSiteApproval
+     */
+    omit?: SupplierSiteApprovalOmit<ExtArgs> | null
+    /**
+     * The data used to update SupplierSiteApprovals.
+     */
+    data: XOR<SupplierSiteApprovalUpdateManyMutationInput, SupplierSiteApprovalUncheckedUpdateManyInput>
+    /**
+     * Filter which SupplierSiteApprovals to update
+     */
+    where?: SupplierSiteApprovalWhereInput
+    /**
+     * Limit how many SupplierSiteApprovals to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SupplierSiteApproval upsert
+   */
+  export type SupplierSiteApprovalUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplierSiteApproval
+     */
+    select?: SupplierSiteApprovalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplierSiteApproval
+     */
+    omit?: SupplierSiteApprovalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierSiteApprovalInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SupplierSiteApproval to update in case it exists.
+     */
+    where: SupplierSiteApprovalWhereUniqueInput
+    /**
+     * In case the SupplierSiteApproval found by the `where` argument doesn't exist, create a new SupplierSiteApproval with this data.
+     */
+    create: XOR<SupplierSiteApprovalCreateInput, SupplierSiteApprovalUncheckedCreateInput>
+    /**
+     * In case the SupplierSiteApproval was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SupplierSiteApprovalUpdateInput, SupplierSiteApprovalUncheckedUpdateInput>
+  }
+
+  /**
+   * SupplierSiteApproval delete
+   */
+  export type SupplierSiteApprovalDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplierSiteApproval
+     */
+    select?: SupplierSiteApprovalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplierSiteApproval
+     */
+    omit?: SupplierSiteApprovalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierSiteApprovalInclude<ExtArgs> | null
+    /**
+     * Filter which SupplierSiteApproval to delete.
+     */
+    where: SupplierSiteApprovalWhereUniqueInput
+  }
+
+  /**
+   * SupplierSiteApproval deleteMany
+   */
+  export type SupplierSiteApprovalDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SupplierSiteApprovals to delete
+     */
+    where?: SupplierSiteApprovalWhereInput
+    /**
+     * Limit how many SupplierSiteApprovals to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * SupplierSiteApproval.itemApprovals
+   */
+  export type SupplierSiteApproval$itemApprovalsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSupplyApproval
+     */
+    select?: ItemSupplyApprovalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSupplyApproval
+     */
+    omit?: ItemSupplyApprovalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSupplyApprovalInclude<ExtArgs> | null
+    where?: ItemSupplyApprovalWhereInput
+    orderBy?: ItemSupplyApprovalOrderByWithRelationInput | ItemSupplyApprovalOrderByWithRelationInput[]
+    cursor?: ItemSupplyApprovalWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ItemSupplyApprovalScalarFieldEnum | ItemSupplyApprovalScalarFieldEnum[]
+  }
+
+  /**
+   * SupplierSiteApproval.evidenceRequirements
+   */
+  export type SupplierSiteApproval$evidenceRequirementsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplierSiteEvidenceRequirement
+     */
+    select?: SupplierSiteEvidenceRequirementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplierSiteEvidenceRequirement
+     */
+    omit?: SupplierSiteEvidenceRequirementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierSiteEvidenceRequirementInclude<ExtArgs> | null
+    where?: SupplierSiteEvidenceRequirementWhereInput
+    orderBy?: SupplierSiteEvidenceRequirementOrderByWithRelationInput | SupplierSiteEvidenceRequirementOrderByWithRelationInput[]
+    cursor?: SupplierSiteEvidenceRequirementWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SupplierSiteEvidenceRequirementScalarFieldEnum | SupplierSiteEvidenceRequirementScalarFieldEnum[]
+  }
+
+  /**
+   * SupplierSiteApproval without action
+   */
+  export type SupplierSiteApprovalDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplierSiteApproval
+     */
+    select?: SupplierSiteApprovalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplierSiteApproval
+     */
+    omit?: SupplierSiteApprovalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierSiteApprovalInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ItemSupplyApproval
+   */
+
+  export type AggregateItemSupplyApproval = {
+    _count: ItemSupplyApprovalCountAggregateOutputType | null
+    _avg: ItemSupplyApprovalAvgAggregateOutputType | null
+    _sum: ItemSupplyApprovalSumAggregateOutputType | null
+    _min: ItemSupplyApprovalMinAggregateOutputType | null
+    _max: ItemSupplyApprovalMaxAggregateOutputType | null
+  }
+
+  export type ItemSupplyApprovalAvgAggregateOutputType = {
+    id: number | null
+    companyId: number | null
+    manufacturingSiteId: number | null
+    supplierSiteId: number | null
+    supplierSiteApprovalId: number | null
+    itemSpecificationRevisionId: number | null
+    customerCompanyId: number | null
+    submittedById: number | null
+    decidedById: number | null
+  }
+
+  export type ItemSupplyApprovalSumAggregateOutputType = {
+    id: number | null
+    companyId: number | null
+    manufacturingSiteId: number | null
+    supplierSiteId: number | null
+    supplierSiteApprovalId: number | null
+    itemSpecificationRevisionId: number | null
+    customerCompanyId: number | null
+    submittedById: number | null
+    decidedById: number | null
+  }
+
+  export type ItemSupplyApprovalMinAggregateOutputType = {
+    id: number | null
+    companyId: number | null
+    manufacturingSiteId: number | null
+    supplierSiteId: number | null
+    supplierSiteApprovalId: number | null
+    itemSpecificationRevisionId: number | null
+    customerCompanyId: number | null
+    status: $Enums.SupplyApprovalStatus | null
+    validFrom: Date | null
+    validUntil: Date | null
+    submittedById: number | null
+    submittedAt: Date | null
+    decidedById: number | null
+    decidedAt: Date | null
+    decisionReason: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ItemSupplyApprovalMaxAggregateOutputType = {
+    id: number | null
+    companyId: number | null
+    manufacturingSiteId: number | null
+    supplierSiteId: number | null
+    supplierSiteApprovalId: number | null
+    itemSpecificationRevisionId: number | null
+    customerCompanyId: number | null
+    status: $Enums.SupplyApprovalStatus | null
+    validFrom: Date | null
+    validUntil: Date | null
+    submittedById: number | null
+    submittedAt: Date | null
+    decidedById: number | null
+    decidedAt: Date | null
+    decisionReason: string | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type ItemSupplyApprovalCountAggregateOutputType = {
+    id: number
+    companyId: number
+    manufacturingSiteId: number
+    supplierSiteId: number
+    supplierSiteApprovalId: number
+    itemSpecificationRevisionId: number
+    customerCompanyId: number
+    status: number
+    validFrom: number
+    validUntil: number
+    submittedById: number
+    submittedAt: number
+    decidedById: number
+    decidedAt: number
+    decisionReason: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type ItemSupplyApprovalAvgAggregateInputType = {
+    id?: true
+    companyId?: true
+    manufacturingSiteId?: true
+    supplierSiteId?: true
+    supplierSiteApprovalId?: true
+    itemSpecificationRevisionId?: true
+    customerCompanyId?: true
+    submittedById?: true
+    decidedById?: true
+  }
+
+  export type ItemSupplyApprovalSumAggregateInputType = {
+    id?: true
+    companyId?: true
+    manufacturingSiteId?: true
+    supplierSiteId?: true
+    supplierSiteApprovalId?: true
+    itemSpecificationRevisionId?: true
+    customerCompanyId?: true
+    submittedById?: true
+    decidedById?: true
+  }
+
+  export type ItemSupplyApprovalMinAggregateInputType = {
+    id?: true
+    companyId?: true
+    manufacturingSiteId?: true
+    supplierSiteId?: true
+    supplierSiteApprovalId?: true
+    itemSpecificationRevisionId?: true
+    customerCompanyId?: true
+    status?: true
+    validFrom?: true
+    validUntil?: true
+    submittedById?: true
+    submittedAt?: true
+    decidedById?: true
+    decidedAt?: true
+    decisionReason?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ItemSupplyApprovalMaxAggregateInputType = {
+    id?: true
+    companyId?: true
+    manufacturingSiteId?: true
+    supplierSiteId?: true
+    supplierSiteApprovalId?: true
+    itemSpecificationRevisionId?: true
+    customerCompanyId?: true
+    status?: true
+    validFrom?: true
+    validUntil?: true
+    submittedById?: true
+    submittedAt?: true
+    decidedById?: true
+    decidedAt?: true
+    decisionReason?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type ItemSupplyApprovalCountAggregateInputType = {
+    id?: true
+    companyId?: true
+    manufacturingSiteId?: true
+    supplierSiteId?: true
+    supplierSiteApprovalId?: true
+    itemSpecificationRevisionId?: true
+    customerCompanyId?: true
+    status?: true
+    validFrom?: true
+    validUntil?: true
+    submittedById?: true
+    submittedAt?: true
+    decidedById?: true
+    decidedAt?: true
+    decisionReason?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type ItemSupplyApprovalAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ItemSupplyApproval to aggregate.
+     */
+    where?: ItemSupplyApprovalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ItemSupplyApprovals to fetch.
+     */
+    orderBy?: ItemSupplyApprovalOrderByWithRelationInput | ItemSupplyApprovalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ItemSupplyApprovalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ItemSupplyApprovals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ItemSupplyApprovals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ItemSupplyApprovals
+    **/
+    _count?: true | ItemSupplyApprovalCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ItemSupplyApprovalAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ItemSupplyApprovalSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ItemSupplyApprovalMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ItemSupplyApprovalMaxAggregateInputType
+  }
+
+  export type GetItemSupplyApprovalAggregateType<T extends ItemSupplyApprovalAggregateArgs> = {
+        [P in keyof T & keyof AggregateItemSupplyApproval]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateItemSupplyApproval[P]>
+      : GetScalarType<T[P], AggregateItemSupplyApproval[P]>
+  }
+
+
+
+
+  export type ItemSupplyApprovalGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ItemSupplyApprovalWhereInput
+    orderBy?: ItemSupplyApprovalOrderByWithAggregationInput | ItemSupplyApprovalOrderByWithAggregationInput[]
+    by: ItemSupplyApprovalScalarFieldEnum[] | ItemSupplyApprovalScalarFieldEnum
+    having?: ItemSupplyApprovalScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ItemSupplyApprovalCountAggregateInputType | true
+    _avg?: ItemSupplyApprovalAvgAggregateInputType
+    _sum?: ItemSupplyApprovalSumAggregateInputType
+    _min?: ItemSupplyApprovalMinAggregateInputType
+    _max?: ItemSupplyApprovalMaxAggregateInputType
+  }
+
+  export type ItemSupplyApprovalGroupByOutputType = {
+    id: number
+    companyId: number
+    manufacturingSiteId: number
+    supplierSiteId: number
+    supplierSiteApprovalId: number
+    itemSpecificationRevisionId: number
+    customerCompanyId: number | null
+    status: $Enums.SupplyApprovalStatus
+    validFrom: Date | null
+    validUntil: Date | null
+    submittedById: number | null
+    submittedAt: Date | null
+    decidedById: number | null
+    decidedAt: Date | null
+    decisionReason: string | null
+    createdAt: Date
+    updatedAt: Date
+    _count: ItemSupplyApprovalCountAggregateOutputType | null
+    _avg: ItemSupplyApprovalAvgAggregateOutputType | null
+    _sum: ItemSupplyApprovalSumAggregateOutputType | null
+    _min: ItemSupplyApprovalMinAggregateOutputType | null
+    _max: ItemSupplyApprovalMaxAggregateOutputType | null
+  }
+
+  type GetItemSupplyApprovalGroupByPayload<T extends ItemSupplyApprovalGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ItemSupplyApprovalGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ItemSupplyApprovalGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ItemSupplyApprovalGroupByOutputType[P]>
+            : GetScalarType<T[P], ItemSupplyApprovalGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ItemSupplyApprovalSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    manufacturingSiteId?: boolean
+    supplierSiteId?: boolean
+    supplierSiteApprovalId?: boolean
+    itemSpecificationRevisionId?: boolean
+    customerCompanyId?: boolean
+    status?: boolean
+    validFrom?: boolean
+    validUntil?: boolean
+    submittedById?: boolean
+    submittedAt?: boolean
+    decidedById?: boolean
+    decidedAt?: boolean
+    decisionReason?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    supplierSiteApproval?: boolean | SupplierSiteApprovalDefaultArgs<ExtArgs>
+    itemSpecificationRevision?: boolean | ItemSpecificationRevisionDefaultArgs<ExtArgs>
+    evidenceRequirements?: boolean | ItemSupplyApproval$evidenceRequirementsArgs<ExtArgs>
+    _count?: boolean | ItemSupplyApprovalCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["itemSupplyApproval"]>
+
+  export type ItemSupplyApprovalSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    manufacturingSiteId?: boolean
+    supplierSiteId?: boolean
+    supplierSiteApprovalId?: boolean
+    itemSpecificationRevisionId?: boolean
+    customerCompanyId?: boolean
+    status?: boolean
+    validFrom?: boolean
+    validUntil?: boolean
+    submittedById?: boolean
+    submittedAt?: boolean
+    decidedById?: boolean
+    decidedAt?: boolean
+    decisionReason?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    supplierSiteApproval?: boolean | SupplierSiteApprovalDefaultArgs<ExtArgs>
+    itemSpecificationRevision?: boolean | ItemSpecificationRevisionDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["itemSupplyApproval"]>
+
+  export type ItemSupplyApprovalSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    manufacturingSiteId?: boolean
+    supplierSiteId?: boolean
+    supplierSiteApprovalId?: boolean
+    itemSpecificationRevisionId?: boolean
+    customerCompanyId?: boolean
+    status?: boolean
+    validFrom?: boolean
+    validUntil?: boolean
+    submittedById?: boolean
+    submittedAt?: boolean
+    decidedById?: boolean
+    decidedAt?: boolean
+    decisionReason?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    supplierSiteApproval?: boolean | SupplierSiteApprovalDefaultArgs<ExtArgs>
+    itemSpecificationRevision?: boolean | ItemSpecificationRevisionDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["itemSupplyApproval"]>
+
+  export type ItemSupplyApprovalSelectScalar = {
+    id?: boolean
+    companyId?: boolean
+    manufacturingSiteId?: boolean
+    supplierSiteId?: boolean
+    supplierSiteApprovalId?: boolean
+    itemSpecificationRevisionId?: boolean
+    customerCompanyId?: boolean
+    status?: boolean
+    validFrom?: boolean
+    validUntil?: boolean
+    submittedById?: boolean
+    submittedAt?: boolean
+    decidedById?: boolean
+    decidedAt?: boolean
+    decisionReason?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type ItemSupplyApprovalOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "companyId" | "manufacturingSiteId" | "supplierSiteId" | "supplierSiteApprovalId" | "itemSpecificationRevisionId" | "customerCompanyId" | "status" | "validFrom" | "validUntil" | "submittedById" | "submittedAt" | "decidedById" | "decidedAt" | "decisionReason" | "createdAt" | "updatedAt", ExtArgs["result"]["itemSupplyApproval"]>
+  export type ItemSupplyApprovalInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    supplierSiteApproval?: boolean | SupplierSiteApprovalDefaultArgs<ExtArgs>
+    itemSpecificationRevision?: boolean | ItemSpecificationRevisionDefaultArgs<ExtArgs>
+    evidenceRequirements?: boolean | ItemSupplyApproval$evidenceRequirementsArgs<ExtArgs>
+    _count?: boolean | ItemSupplyApprovalCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type ItemSupplyApprovalIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    supplierSiteApproval?: boolean | SupplierSiteApprovalDefaultArgs<ExtArgs>
+    itemSpecificationRevision?: boolean | ItemSpecificationRevisionDefaultArgs<ExtArgs>
+  }
+  export type ItemSupplyApprovalIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    supplierSiteApproval?: boolean | SupplierSiteApprovalDefaultArgs<ExtArgs>
+    itemSpecificationRevision?: boolean | ItemSpecificationRevisionDefaultArgs<ExtArgs>
+  }
+
+  export type $ItemSupplyApprovalPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ItemSupplyApproval"
+    objects: {
+      supplierSiteApproval: Prisma.$SupplierSiteApprovalPayload<ExtArgs>
+      itemSpecificationRevision: Prisma.$ItemSpecificationRevisionPayload<ExtArgs>
+      evidenceRequirements: Prisma.$ItemSupplyEvidenceRequirementPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      companyId: number
+      manufacturingSiteId: number
+      supplierSiteId: number
+      supplierSiteApprovalId: number
+      itemSpecificationRevisionId: number
+      customerCompanyId: number | null
+      status: $Enums.SupplyApprovalStatus
+      validFrom: Date | null
+      validUntil: Date | null
+      submittedById: number | null
+      submittedAt: Date | null
+      decidedById: number | null
+      decidedAt: Date | null
+      decisionReason: string | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["itemSupplyApproval"]>
+    composites: {}
+  }
+
+  type ItemSupplyApprovalGetPayload<S extends boolean | null | undefined | ItemSupplyApprovalDefaultArgs> = $Result.GetResult<Prisma.$ItemSupplyApprovalPayload, S>
+
+  type ItemSupplyApprovalCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ItemSupplyApprovalFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ItemSupplyApprovalCountAggregateInputType | true
+    }
+
+  export interface ItemSupplyApprovalDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ItemSupplyApproval'], meta: { name: 'ItemSupplyApproval' } }
+    /**
+     * Find zero or one ItemSupplyApproval that matches the filter.
+     * @param {ItemSupplyApprovalFindUniqueArgs} args - Arguments to find a ItemSupplyApproval
+     * @example
+     * // Get one ItemSupplyApproval
+     * const itemSupplyApproval = await prisma.itemSupplyApproval.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ItemSupplyApprovalFindUniqueArgs>(args: SelectSubset<T, ItemSupplyApprovalFindUniqueArgs<ExtArgs>>): Prisma__ItemSupplyApprovalClient<$Result.GetResult<Prisma.$ItemSupplyApprovalPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ItemSupplyApproval that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ItemSupplyApprovalFindUniqueOrThrowArgs} args - Arguments to find a ItemSupplyApproval
+     * @example
+     * // Get one ItemSupplyApproval
+     * const itemSupplyApproval = await prisma.itemSupplyApproval.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ItemSupplyApprovalFindUniqueOrThrowArgs>(args: SelectSubset<T, ItemSupplyApprovalFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ItemSupplyApprovalClient<$Result.GetResult<Prisma.$ItemSupplyApprovalPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ItemSupplyApproval that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ItemSupplyApprovalFindFirstArgs} args - Arguments to find a ItemSupplyApproval
+     * @example
+     * // Get one ItemSupplyApproval
+     * const itemSupplyApproval = await prisma.itemSupplyApproval.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ItemSupplyApprovalFindFirstArgs>(args?: SelectSubset<T, ItemSupplyApprovalFindFirstArgs<ExtArgs>>): Prisma__ItemSupplyApprovalClient<$Result.GetResult<Prisma.$ItemSupplyApprovalPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ItemSupplyApproval that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ItemSupplyApprovalFindFirstOrThrowArgs} args - Arguments to find a ItemSupplyApproval
+     * @example
+     * // Get one ItemSupplyApproval
+     * const itemSupplyApproval = await prisma.itemSupplyApproval.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ItemSupplyApprovalFindFirstOrThrowArgs>(args?: SelectSubset<T, ItemSupplyApprovalFindFirstOrThrowArgs<ExtArgs>>): Prisma__ItemSupplyApprovalClient<$Result.GetResult<Prisma.$ItemSupplyApprovalPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ItemSupplyApprovals that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ItemSupplyApprovalFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ItemSupplyApprovals
+     * const itemSupplyApprovals = await prisma.itemSupplyApproval.findMany()
+     * 
+     * // Get first 10 ItemSupplyApprovals
+     * const itemSupplyApprovals = await prisma.itemSupplyApproval.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const itemSupplyApprovalWithIdOnly = await prisma.itemSupplyApproval.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ItemSupplyApprovalFindManyArgs>(args?: SelectSubset<T, ItemSupplyApprovalFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ItemSupplyApprovalPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ItemSupplyApproval.
+     * @param {ItemSupplyApprovalCreateArgs} args - Arguments to create a ItemSupplyApproval.
+     * @example
+     * // Create one ItemSupplyApproval
+     * const ItemSupplyApproval = await prisma.itemSupplyApproval.create({
+     *   data: {
+     *     // ... data to create a ItemSupplyApproval
+     *   }
+     * })
+     * 
+     */
+    create<T extends ItemSupplyApprovalCreateArgs>(args: SelectSubset<T, ItemSupplyApprovalCreateArgs<ExtArgs>>): Prisma__ItemSupplyApprovalClient<$Result.GetResult<Prisma.$ItemSupplyApprovalPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ItemSupplyApprovals.
+     * @param {ItemSupplyApprovalCreateManyArgs} args - Arguments to create many ItemSupplyApprovals.
+     * @example
+     * // Create many ItemSupplyApprovals
+     * const itemSupplyApproval = await prisma.itemSupplyApproval.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ItemSupplyApprovalCreateManyArgs>(args?: SelectSubset<T, ItemSupplyApprovalCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ItemSupplyApprovals and returns the data saved in the database.
+     * @param {ItemSupplyApprovalCreateManyAndReturnArgs} args - Arguments to create many ItemSupplyApprovals.
+     * @example
+     * // Create many ItemSupplyApprovals
+     * const itemSupplyApproval = await prisma.itemSupplyApproval.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ItemSupplyApprovals and only return the `id`
+     * const itemSupplyApprovalWithIdOnly = await prisma.itemSupplyApproval.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ItemSupplyApprovalCreateManyAndReturnArgs>(args?: SelectSubset<T, ItemSupplyApprovalCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ItemSupplyApprovalPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ItemSupplyApproval.
+     * @param {ItemSupplyApprovalDeleteArgs} args - Arguments to delete one ItemSupplyApproval.
+     * @example
+     * // Delete one ItemSupplyApproval
+     * const ItemSupplyApproval = await prisma.itemSupplyApproval.delete({
+     *   where: {
+     *     // ... filter to delete one ItemSupplyApproval
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ItemSupplyApprovalDeleteArgs>(args: SelectSubset<T, ItemSupplyApprovalDeleteArgs<ExtArgs>>): Prisma__ItemSupplyApprovalClient<$Result.GetResult<Prisma.$ItemSupplyApprovalPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ItemSupplyApproval.
+     * @param {ItemSupplyApprovalUpdateArgs} args - Arguments to update one ItemSupplyApproval.
+     * @example
+     * // Update one ItemSupplyApproval
+     * const itemSupplyApproval = await prisma.itemSupplyApproval.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ItemSupplyApprovalUpdateArgs>(args: SelectSubset<T, ItemSupplyApprovalUpdateArgs<ExtArgs>>): Prisma__ItemSupplyApprovalClient<$Result.GetResult<Prisma.$ItemSupplyApprovalPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ItemSupplyApprovals.
+     * @param {ItemSupplyApprovalDeleteManyArgs} args - Arguments to filter ItemSupplyApprovals to delete.
+     * @example
+     * // Delete a few ItemSupplyApprovals
+     * const { count } = await prisma.itemSupplyApproval.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ItemSupplyApprovalDeleteManyArgs>(args?: SelectSubset<T, ItemSupplyApprovalDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ItemSupplyApprovals.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ItemSupplyApprovalUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ItemSupplyApprovals
+     * const itemSupplyApproval = await prisma.itemSupplyApproval.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ItemSupplyApprovalUpdateManyArgs>(args: SelectSubset<T, ItemSupplyApprovalUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ItemSupplyApprovals and returns the data updated in the database.
+     * @param {ItemSupplyApprovalUpdateManyAndReturnArgs} args - Arguments to update many ItemSupplyApprovals.
+     * @example
+     * // Update many ItemSupplyApprovals
+     * const itemSupplyApproval = await prisma.itemSupplyApproval.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ItemSupplyApprovals and only return the `id`
+     * const itemSupplyApprovalWithIdOnly = await prisma.itemSupplyApproval.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ItemSupplyApprovalUpdateManyAndReturnArgs>(args: SelectSubset<T, ItemSupplyApprovalUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ItemSupplyApprovalPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ItemSupplyApproval.
+     * @param {ItemSupplyApprovalUpsertArgs} args - Arguments to update or create a ItemSupplyApproval.
+     * @example
+     * // Update or create a ItemSupplyApproval
+     * const itemSupplyApproval = await prisma.itemSupplyApproval.upsert({
+     *   create: {
+     *     // ... data to create a ItemSupplyApproval
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ItemSupplyApproval we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ItemSupplyApprovalUpsertArgs>(args: SelectSubset<T, ItemSupplyApprovalUpsertArgs<ExtArgs>>): Prisma__ItemSupplyApprovalClient<$Result.GetResult<Prisma.$ItemSupplyApprovalPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ItemSupplyApprovals.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ItemSupplyApprovalCountArgs} args - Arguments to filter ItemSupplyApprovals to count.
+     * @example
+     * // Count the number of ItemSupplyApprovals
+     * const count = await prisma.itemSupplyApproval.count({
+     *   where: {
+     *     // ... the filter for the ItemSupplyApprovals we want to count
+     *   }
+     * })
+    **/
+    count<T extends ItemSupplyApprovalCountArgs>(
+      args?: Subset<T, ItemSupplyApprovalCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ItemSupplyApprovalCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ItemSupplyApproval.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ItemSupplyApprovalAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ItemSupplyApprovalAggregateArgs>(args: Subset<T, ItemSupplyApprovalAggregateArgs>): Prisma.PrismaPromise<GetItemSupplyApprovalAggregateType<T>>
+
+    /**
+     * Group by ItemSupplyApproval.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ItemSupplyApprovalGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ItemSupplyApprovalGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ItemSupplyApprovalGroupByArgs['orderBy'] }
+        : { orderBy?: ItemSupplyApprovalGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ItemSupplyApprovalGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetItemSupplyApprovalGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ItemSupplyApproval model
+   */
+  readonly fields: ItemSupplyApprovalFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ItemSupplyApproval.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ItemSupplyApprovalClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    supplierSiteApproval<T extends SupplierSiteApprovalDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SupplierSiteApprovalDefaultArgs<ExtArgs>>): Prisma__SupplierSiteApprovalClient<$Result.GetResult<Prisma.$SupplierSiteApprovalPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    itemSpecificationRevision<T extends ItemSpecificationRevisionDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ItemSpecificationRevisionDefaultArgs<ExtArgs>>): Prisma__ItemSpecificationRevisionClient<$Result.GetResult<Prisma.$ItemSpecificationRevisionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    evidenceRequirements<T extends ItemSupplyApproval$evidenceRequirementsArgs<ExtArgs> = {}>(args?: Subset<T, ItemSupplyApproval$evidenceRequirementsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ItemSupplyEvidenceRequirementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ItemSupplyApproval model
+   */
+  interface ItemSupplyApprovalFieldRefs {
+    readonly id: FieldRef<"ItemSupplyApproval", 'Int'>
+    readonly companyId: FieldRef<"ItemSupplyApproval", 'Int'>
+    readonly manufacturingSiteId: FieldRef<"ItemSupplyApproval", 'Int'>
+    readonly supplierSiteId: FieldRef<"ItemSupplyApproval", 'Int'>
+    readonly supplierSiteApprovalId: FieldRef<"ItemSupplyApproval", 'Int'>
+    readonly itemSpecificationRevisionId: FieldRef<"ItemSupplyApproval", 'Int'>
+    readonly customerCompanyId: FieldRef<"ItemSupplyApproval", 'Int'>
+    readonly status: FieldRef<"ItemSupplyApproval", 'SupplyApprovalStatus'>
+    readonly validFrom: FieldRef<"ItemSupplyApproval", 'DateTime'>
+    readonly validUntil: FieldRef<"ItemSupplyApproval", 'DateTime'>
+    readonly submittedById: FieldRef<"ItemSupplyApproval", 'Int'>
+    readonly submittedAt: FieldRef<"ItemSupplyApproval", 'DateTime'>
+    readonly decidedById: FieldRef<"ItemSupplyApproval", 'Int'>
+    readonly decidedAt: FieldRef<"ItemSupplyApproval", 'DateTime'>
+    readonly decisionReason: FieldRef<"ItemSupplyApproval", 'String'>
+    readonly createdAt: FieldRef<"ItemSupplyApproval", 'DateTime'>
+    readonly updatedAt: FieldRef<"ItemSupplyApproval", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ItemSupplyApproval findUnique
+   */
+  export type ItemSupplyApprovalFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSupplyApproval
+     */
+    select?: ItemSupplyApprovalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSupplyApproval
+     */
+    omit?: ItemSupplyApprovalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSupplyApprovalInclude<ExtArgs> | null
+    /**
+     * Filter, which ItemSupplyApproval to fetch.
+     */
+    where: ItemSupplyApprovalWhereUniqueInput
+  }
+
+  /**
+   * ItemSupplyApproval findUniqueOrThrow
+   */
+  export type ItemSupplyApprovalFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSupplyApproval
+     */
+    select?: ItemSupplyApprovalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSupplyApproval
+     */
+    omit?: ItemSupplyApprovalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSupplyApprovalInclude<ExtArgs> | null
+    /**
+     * Filter, which ItemSupplyApproval to fetch.
+     */
+    where: ItemSupplyApprovalWhereUniqueInput
+  }
+
+  /**
+   * ItemSupplyApproval findFirst
+   */
+  export type ItemSupplyApprovalFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSupplyApproval
+     */
+    select?: ItemSupplyApprovalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSupplyApproval
+     */
+    omit?: ItemSupplyApprovalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSupplyApprovalInclude<ExtArgs> | null
+    /**
+     * Filter, which ItemSupplyApproval to fetch.
+     */
+    where?: ItemSupplyApprovalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ItemSupplyApprovals to fetch.
+     */
+    orderBy?: ItemSupplyApprovalOrderByWithRelationInput | ItemSupplyApprovalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ItemSupplyApprovals.
+     */
+    cursor?: ItemSupplyApprovalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ItemSupplyApprovals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ItemSupplyApprovals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ItemSupplyApprovals.
+     */
+    distinct?: ItemSupplyApprovalScalarFieldEnum | ItemSupplyApprovalScalarFieldEnum[]
+  }
+
+  /**
+   * ItemSupplyApproval findFirstOrThrow
+   */
+  export type ItemSupplyApprovalFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSupplyApproval
+     */
+    select?: ItemSupplyApprovalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSupplyApproval
+     */
+    omit?: ItemSupplyApprovalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSupplyApprovalInclude<ExtArgs> | null
+    /**
+     * Filter, which ItemSupplyApproval to fetch.
+     */
+    where?: ItemSupplyApprovalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ItemSupplyApprovals to fetch.
+     */
+    orderBy?: ItemSupplyApprovalOrderByWithRelationInput | ItemSupplyApprovalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ItemSupplyApprovals.
+     */
+    cursor?: ItemSupplyApprovalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ItemSupplyApprovals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ItemSupplyApprovals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ItemSupplyApprovals.
+     */
+    distinct?: ItemSupplyApprovalScalarFieldEnum | ItemSupplyApprovalScalarFieldEnum[]
+  }
+
+  /**
+   * ItemSupplyApproval findMany
+   */
+  export type ItemSupplyApprovalFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSupplyApproval
+     */
+    select?: ItemSupplyApprovalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSupplyApproval
+     */
+    omit?: ItemSupplyApprovalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSupplyApprovalInclude<ExtArgs> | null
+    /**
+     * Filter, which ItemSupplyApprovals to fetch.
+     */
+    where?: ItemSupplyApprovalWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ItemSupplyApprovals to fetch.
+     */
+    orderBy?: ItemSupplyApprovalOrderByWithRelationInput | ItemSupplyApprovalOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ItemSupplyApprovals.
+     */
+    cursor?: ItemSupplyApprovalWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ItemSupplyApprovals from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ItemSupplyApprovals.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ItemSupplyApprovals.
+     */
+    distinct?: ItemSupplyApprovalScalarFieldEnum | ItemSupplyApprovalScalarFieldEnum[]
+  }
+
+  /**
+   * ItemSupplyApproval create
+   */
+  export type ItemSupplyApprovalCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSupplyApproval
+     */
+    select?: ItemSupplyApprovalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSupplyApproval
+     */
+    omit?: ItemSupplyApprovalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSupplyApprovalInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ItemSupplyApproval.
+     */
+    data: XOR<ItemSupplyApprovalCreateInput, ItemSupplyApprovalUncheckedCreateInput>
+  }
+
+  /**
+   * ItemSupplyApproval createMany
+   */
+  export type ItemSupplyApprovalCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ItemSupplyApprovals.
+     */
+    data: ItemSupplyApprovalCreateManyInput | ItemSupplyApprovalCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ItemSupplyApproval createManyAndReturn
+   */
+  export type ItemSupplyApprovalCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSupplyApproval
+     */
+    select?: ItemSupplyApprovalSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSupplyApproval
+     */
+    omit?: ItemSupplyApprovalOmit<ExtArgs> | null
+    /**
+     * The data used to create many ItemSupplyApprovals.
+     */
+    data: ItemSupplyApprovalCreateManyInput | ItemSupplyApprovalCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSupplyApprovalIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ItemSupplyApproval update
+   */
+  export type ItemSupplyApprovalUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSupplyApproval
+     */
+    select?: ItemSupplyApprovalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSupplyApproval
+     */
+    omit?: ItemSupplyApprovalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSupplyApprovalInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ItemSupplyApproval.
+     */
+    data: XOR<ItemSupplyApprovalUpdateInput, ItemSupplyApprovalUncheckedUpdateInput>
+    /**
+     * Choose, which ItemSupplyApproval to update.
+     */
+    where: ItemSupplyApprovalWhereUniqueInput
+  }
+
+  /**
+   * ItemSupplyApproval updateMany
+   */
+  export type ItemSupplyApprovalUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ItemSupplyApprovals.
+     */
+    data: XOR<ItemSupplyApprovalUpdateManyMutationInput, ItemSupplyApprovalUncheckedUpdateManyInput>
+    /**
+     * Filter which ItemSupplyApprovals to update
+     */
+    where?: ItemSupplyApprovalWhereInput
+    /**
+     * Limit how many ItemSupplyApprovals to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ItemSupplyApproval updateManyAndReturn
+   */
+  export type ItemSupplyApprovalUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSupplyApproval
+     */
+    select?: ItemSupplyApprovalSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSupplyApproval
+     */
+    omit?: ItemSupplyApprovalOmit<ExtArgs> | null
+    /**
+     * The data used to update ItemSupplyApprovals.
+     */
+    data: XOR<ItemSupplyApprovalUpdateManyMutationInput, ItemSupplyApprovalUncheckedUpdateManyInput>
+    /**
+     * Filter which ItemSupplyApprovals to update
+     */
+    where?: ItemSupplyApprovalWhereInput
+    /**
+     * Limit how many ItemSupplyApprovals to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSupplyApprovalIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ItemSupplyApproval upsert
+   */
+  export type ItemSupplyApprovalUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSupplyApproval
+     */
+    select?: ItemSupplyApprovalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSupplyApproval
+     */
+    omit?: ItemSupplyApprovalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSupplyApprovalInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ItemSupplyApproval to update in case it exists.
+     */
+    where: ItemSupplyApprovalWhereUniqueInput
+    /**
+     * In case the ItemSupplyApproval found by the `where` argument doesn't exist, create a new ItemSupplyApproval with this data.
+     */
+    create: XOR<ItemSupplyApprovalCreateInput, ItemSupplyApprovalUncheckedCreateInput>
+    /**
+     * In case the ItemSupplyApproval was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ItemSupplyApprovalUpdateInput, ItemSupplyApprovalUncheckedUpdateInput>
+  }
+
+  /**
+   * ItemSupplyApproval delete
+   */
+  export type ItemSupplyApprovalDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSupplyApproval
+     */
+    select?: ItemSupplyApprovalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSupplyApproval
+     */
+    omit?: ItemSupplyApprovalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSupplyApprovalInclude<ExtArgs> | null
+    /**
+     * Filter which ItemSupplyApproval to delete.
+     */
+    where: ItemSupplyApprovalWhereUniqueInput
+  }
+
+  /**
+   * ItemSupplyApproval deleteMany
+   */
+  export type ItemSupplyApprovalDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ItemSupplyApprovals to delete
+     */
+    where?: ItemSupplyApprovalWhereInput
+    /**
+     * Limit how many ItemSupplyApprovals to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ItemSupplyApproval.evidenceRequirements
+   */
+  export type ItemSupplyApproval$evidenceRequirementsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSupplyEvidenceRequirement
+     */
+    select?: ItemSupplyEvidenceRequirementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSupplyEvidenceRequirement
+     */
+    omit?: ItemSupplyEvidenceRequirementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSupplyEvidenceRequirementInclude<ExtArgs> | null
+    where?: ItemSupplyEvidenceRequirementWhereInput
+    orderBy?: ItemSupplyEvidenceRequirementOrderByWithRelationInput | ItemSupplyEvidenceRequirementOrderByWithRelationInput[]
+    cursor?: ItemSupplyEvidenceRequirementWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ItemSupplyEvidenceRequirementScalarFieldEnum | ItemSupplyEvidenceRequirementScalarFieldEnum[]
+  }
+
+  /**
+   * ItemSupplyApproval without action
+   */
+  export type ItemSupplyApprovalDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSupplyApproval
+     */
+    select?: ItemSupplyApprovalSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSupplyApproval
+     */
+    omit?: ItemSupplyApprovalOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSupplyApprovalInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SupplyEvidenceVersion
+   */
+
+  export type AggregateSupplyEvidenceVersion = {
+    _count: SupplyEvidenceVersionCountAggregateOutputType | null
+    _avg: SupplyEvidenceVersionAvgAggregateOutputType | null
+    _sum: SupplyEvidenceVersionSumAggregateOutputType | null
+    _min: SupplyEvidenceVersionMinAggregateOutputType | null
+    _max: SupplyEvidenceVersionMaxAggregateOutputType | null
+  }
+
+  export type SupplyEvidenceVersionAvgAggregateOutputType = {
+    id: number | null
+    companyId: number | null
+    supplierSiteId: number | null
+    version: number | null
+    verifiedById: number | null
+  }
+
+  export type SupplyEvidenceVersionSumAggregateOutputType = {
+    id: number | null
+    companyId: number | null
+    supplierSiteId: number | null
+    version: number | null
+    verifiedById: number | null
+  }
+
+  export type SupplyEvidenceVersionMinAggregateOutputType = {
+    id: number | null
+    companyId: number | null
+    supplierSiteId: number | null
+    documentKey: string | null
+    version: number | null
+    evidenceType: string | null
+    reference: string | null
+    storageKey: string | null
+    validFrom: Date | null
+    validUntil: Date | null
+    status: $Enums.SupplyEvidenceStatus | null
+    verifiedById: number | null
+    verifiedAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type SupplyEvidenceVersionMaxAggregateOutputType = {
+    id: number | null
+    companyId: number | null
+    supplierSiteId: number | null
+    documentKey: string | null
+    version: number | null
+    evidenceType: string | null
+    reference: string | null
+    storageKey: string | null
+    validFrom: Date | null
+    validUntil: Date | null
+    status: $Enums.SupplyEvidenceStatus | null
+    verifiedById: number | null
+    verifiedAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type SupplyEvidenceVersionCountAggregateOutputType = {
+    id: number
+    companyId: number
+    supplierSiteId: number
+    documentKey: number
+    version: number
+    evidenceType: number
+    reference: number
+    storageKey: number
+    validFrom: number
+    validUntil: number
+    status: number
+    verifiedById: number
+    verifiedAt: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type SupplyEvidenceVersionAvgAggregateInputType = {
+    id?: true
+    companyId?: true
+    supplierSiteId?: true
+    version?: true
+    verifiedById?: true
+  }
+
+  export type SupplyEvidenceVersionSumAggregateInputType = {
+    id?: true
+    companyId?: true
+    supplierSiteId?: true
+    version?: true
+    verifiedById?: true
+  }
+
+  export type SupplyEvidenceVersionMinAggregateInputType = {
+    id?: true
+    companyId?: true
+    supplierSiteId?: true
+    documentKey?: true
+    version?: true
+    evidenceType?: true
+    reference?: true
+    storageKey?: true
+    validFrom?: true
+    validUntil?: true
+    status?: true
+    verifiedById?: true
+    verifiedAt?: true
+    createdAt?: true
+  }
+
+  export type SupplyEvidenceVersionMaxAggregateInputType = {
+    id?: true
+    companyId?: true
+    supplierSiteId?: true
+    documentKey?: true
+    version?: true
+    evidenceType?: true
+    reference?: true
+    storageKey?: true
+    validFrom?: true
+    validUntil?: true
+    status?: true
+    verifiedById?: true
+    verifiedAt?: true
+    createdAt?: true
+  }
+
+  export type SupplyEvidenceVersionCountAggregateInputType = {
+    id?: true
+    companyId?: true
+    supplierSiteId?: true
+    documentKey?: true
+    version?: true
+    evidenceType?: true
+    reference?: true
+    storageKey?: true
+    validFrom?: true
+    validUntil?: true
+    status?: true
+    verifiedById?: true
+    verifiedAt?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type SupplyEvidenceVersionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SupplyEvidenceVersion to aggregate.
+     */
+    where?: SupplyEvidenceVersionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SupplyEvidenceVersions to fetch.
+     */
+    orderBy?: SupplyEvidenceVersionOrderByWithRelationInput | SupplyEvidenceVersionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SupplyEvidenceVersionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SupplyEvidenceVersions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SupplyEvidenceVersions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SupplyEvidenceVersions
+    **/
+    _count?: true | SupplyEvidenceVersionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: SupplyEvidenceVersionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: SupplyEvidenceVersionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SupplyEvidenceVersionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SupplyEvidenceVersionMaxAggregateInputType
+  }
+
+  export type GetSupplyEvidenceVersionAggregateType<T extends SupplyEvidenceVersionAggregateArgs> = {
+        [P in keyof T & keyof AggregateSupplyEvidenceVersion]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSupplyEvidenceVersion[P]>
+      : GetScalarType<T[P], AggregateSupplyEvidenceVersion[P]>
+  }
+
+
+
+
+  export type SupplyEvidenceVersionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SupplyEvidenceVersionWhereInput
+    orderBy?: SupplyEvidenceVersionOrderByWithAggregationInput | SupplyEvidenceVersionOrderByWithAggregationInput[]
+    by: SupplyEvidenceVersionScalarFieldEnum[] | SupplyEvidenceVersionScalarFieldEnum
+    having?: SupplyEvidenceVersionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SupplyEvidenceVersionCountAggregateInputType | true
+    _avg?: SupplyEvidenceVersionAvgAggregateInputType
+    _sum?: SupplyEvidenceVersionSumAggregateInputType
+    _min?: SupplyEvidenceVersionMinAggregateInputType
+    _max?: SupplyEvidenceVersionMaxAggregateInputType
+  }
+
+  export type SupplyEvidenceVersionGroupByOutputType = {
+    id: number
+    companyId: number
+    supplierSiteId: number
+    documentKey: string
+    version: number
+    evidenceType: string
+    reference: string | null
+    storageKey: string
+    validFrom: Date | null
+    validUntil: Date | null
+    status: $Enums.SupplyEvidenceStatus
+    verifiedById: number | null
+    verifiedAt: Date | null
+    createdAt: Date
+    _count: SupplyEvidenceVersionCountAggregateOutputType | null
+    _avg: SupplyEvidenceVersionAvgAggregateOutputType | null
+    _sum: SupplyEvidenceVersionSumAggregateOutputType | null
+    _min: SupplyEvidenceVersionMinAggregateOutputType | null
+    _max: SupplyEvidenceVersionMaxAggregateOutputType | null
+  }
+
+  type GetSupplyEvidenceVersionGroupByPayload<T extends SupplyEvidenceVersionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SupplyEvidenceVersionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SupplyEvidenceVersionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SupplyEvidenceVersionGroupByOutputType[P]>
+            : GetScalarType<T[P], SupplyEvidenceVersionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SupplyEvidenceVersionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    supplierSiteId?: boolean
+    documentKey?: boolean
+    version?: boolean
+    evidenceType?: boolean
+    reference?: boolean
+    storageKey?: boolean
+    validFrom?: boolean
+    validUntil?: boolean
+    status?: boolean
+    verifiedById?: boolean
+    verifiedAt?: boolean
+    createdAt?: boolean
+    siteRequirements?: boolean | SupplyEvidenceVersion$siteRequirementsArgs<ExtArgs>
+    itemRequirements?: boolean | SupplyEvidenceVersion$itemRequirementsArgs<ExtArgs>
+    _count?: boolean | SupplyEvidenceVersionCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["supplyEvidenceVersion"]>
+
+  export type SupplyEvidenceVersionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    supplierSiteId?: boolean
+    documentKey?: boolean
+    version?: boolean
+    evidenceType?: boolean
+    reference?: boolean
+    storageKey?: boolean
+    validFrom?: boolean
+    validUntil?: boolean
+    status?: boolean
+    verifiedById?: boolean
+    verifiedAt?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["supplyEvidenceVersion"]>
+
+  export type SupplyEvidenceVersionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    supplierSiteId?: boolean
+    documentKey?: boolean
+    version?: boolean
+    evidenceType?: boolean
+    reference?: boolean
+    storageKey?: boolean
+    validFrom?: boolean
+    validUntil?: boolean
+    status?: boolean
+    verifiedById?: boolean
+    verifiedAt?: boolean
+    createdAt?: boolean
+  }, ExtArgs["result"]["supplyEvidenceVersion"]>
+
+  export type SupplyEvidenceVersionSelectScalar = {
+    id?: boolean
+    companyId?: boolean
+    supplierSiteId?: boolean
+    documentKey?: boolean
+    version?: boolean
+    evidenceType?: boolean
+    reference?: boolean
+    storageKey?: boolean
+    validFrom?: boolean
+    validUntil?: boolean
+    status?: boolean
+    verifiedById?: boolean
+    verifiedAt?: boolean
+    createdAt?: boolean
+  }
+
+  export type SupplyEvidenceVersionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "companyId" | "supplierSiteId" | "documentKey" | "version" | "evidenceType" | "reference" | "storageKey" | "validFrom" | "validUntil" | "status" | "verifiedById" | "verifiedAt" | "createdAt", ExtArgs["result"]["supplyEvidenceVersion"]>
+  export type SupplyEvidenceVersionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    siteRequirements?: boolean | SupplyEvidenceVersion$siteRequirementsArgs<ExtArgs>
+    itemRequirements?: boolean | SupplyEvidenceVersion$itemRequirementsArgs<ExtArgs>
+    _count?: boolean | SupplyEvidenceVersionCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type SupplyEvidenceVersionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type SupplyEvidenceVersionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $SupplyEvidenceVersionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SupplyEvidenceVersion"
+    objects: {
+      siteRequirements: Prisma.$SupplierSiteEvidenceRequirementPayload<ExtArgs>[]
+      itemRequirements: Prisma.$ItemSupplyEvidenceRequirementPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      companyId: number
+      supplierSiteId: number
+      documentKey: string
+      version: number
+      evidenceType: string
+      reference: string | null
+      storageKey: string
+      validFrom: Date | null
+      validUntil: Date | null
+      status: $Enums.SupplyEvidenceStatus
+      verifiedById: number | null
+      verifiedAt: Date | null
+      createdAt: Date
+    }, ExtArgs["result"]["supplyEvidenceVersion"]>
+    composites: {}
+  }
+
+  type SupplyEvidenceVersionGetPayload<S extends boolean | null | undefined | SupplyEvidenceVersionDefaultArgs> = $Result.GetResult<Prisma.$SupplyEvidenceVersionPayload, S>
+
+  type SupplyEvidenceVersionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SupplyEvidenceVersionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SupplyEvidenceVersionCountAggregateInputType | true
+    }
+
+  export interface SupplyEvidenceVersionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SupplyEvidenceVersion'], meta: { name: 'SupplyEvidenceVersion' } }
+    /**
+     * Find zero or one SupplyEvidenceVersion that matches the filter.
+     * @param {SupplyEvidenceVersionFindUniqueArgs} args - Arguments to find a SupplyEvidenceVersion
+     * @example
+     * // Get one SupplyEvidenceVersion
+     * const supplyEvidenceVersion = await prisma.supplyEvidenceVersion.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SupplyEvidenceVersionFindUniqueArgs>(args: SelectSubset<T, SupplyEvidenceVersionFindUniqueArgs<ExtArgs>>): Prisma__SupplyEvidenceVersionClient<$Result.GetResult<Prisma.$SupplyEvidenceVersionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one SupplyEvidenceVersion that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SupplyEvidenceVersionFindUniqueOrThrowArgs} args - Arguments to find a SupplyEvidenceVersion
+     * @example
+     * // Get one SupplyEvidenceVersion
+     * const supplyEvidenceVersion = await prisma.supplyEvidenceVersion.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SupplyEvidenceVersionFindUniqueOrThrowArgs>(args: SelectSubset<T, SupplyEvidenceVersionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SupplyEvidenceVersionClient<$Result.GetResult<Prisma.$SupplyEvidenceVersionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SupplyEvidenceVersion that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupplyEvidenceVersionFindFirstArgs} args - Arguments to find a SupplyEvidenceVersion
+     * @example
+     * // Get one SupplyEvidenceVersion
+     * const supplyEvidenceVersion = await prisma.supplyEvidenceVersion.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SupplyEvidenceVersionFindFirstArgs>(args?: SelectSubset<T, SupplyEvidenceVersionFindFirstArgs<ExtArgs>>): Prisma__SupplyEvidenceVersionClient<$Result.GetResult<Prisma.$SupplyEvidenceVersionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SupplyEvidenceVersion that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupplyEvidenceVersionFindFirstOrThrowArgs} args - Arguments to find a SupplyEvidenceVersion
+     * @example
+     * // Get one SupplyEvidenceVersion
+     * const supplyEvidenceVersion = await prisma.supplyEvidenceVersion.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SupplyEvidenceVersionFindFirstOrThrowArgs>(args?: SelectSubset<T, SupplyEvidenceVersionFindFirstOrThrowArgs<ExtArgs>>): Prisma__SupplyEvidenceVersionClient<$Result.GetResult<Prisma.$SupplyEvidenceVersionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more SupplyEvidenceVersions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupplyEvidenceVersionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SupplyEvidenceVersions
+     * const supplyEvidenceVersions = await prisma.supplyEvidenceVersion.findMany()
+     * 
+     * // Get first 10 SupplyEvidenceVersions
+     * const supplyEvidenceVersions = await prisma.supplyEvidenceVersion.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const supplyEvidenceVersionWithIdOnly = await prisma.supplyEvidenceVersion.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SupplyEvidenceVersionFindManyArgs>(args?: SelectSubset<T, SupplyEvidenceVersionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SupplyEvidenceVersionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a SupplyEvidenceVersion.
+     * @param {SupplyEvidenceVersionCreateArgs} args - Arguments to create a SupplyEvidenceVersion.
+     * @example
+     * // Create one SupplyEvidenceVersion
+     * const SupplyEvidenceVersion = await prisma.supplyEvidenceVersion.create({
+     *   data: {
+     *     // ... data to create a SupplyEvidenceVersion
+     *   }
+     * })
+     * 
+     */
+    create<T extends SupplyEvidenceVersionCreateArgs>(args: SelectSubset<T, SupplyEvidenceVersionCreateArgs<ExtArgs>>): Prisma__SupplyEvidenceVersionClient<$Result.GetResult<Prisma.$SupplyEvidenceVersionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many SupplyEvidenceVersions.
+     * @param {SupplyEvidenceVersionCreateManyArgs} args - Arguments to create many SupplyEvidenceVersions.
+     * @example
+     * // Create many SupplyEvidenceVersions
+     * const supplyEvidenceVersion = await prisma.supplyEvidenceVersion.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SupplyEvidenceVersionCreateManyArgs>(args?: SelectSubset<T, SupplyEvidenceVersionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SupplyEvidenceVersions and returns the data saved in the database.
+     * @param {SupplyEvidenceVersionCreateManyAndReturnArgs} args - Arguments to create many SupplyEvidenceVersions.
+     * @example
+     * // Create many SupplyEvidenceVersions
+     * const supplyEvidenceVersion = await prisma.supplyEvidenceVersion.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SupplyEvidenceVersions and only return the `id`
+     * const supplyEvidenceVersionWithIdOnly = await prisma.supplyEvidenceVersion.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SupplyEvidenceVersionCreateManyAndReturnArgs>(args?: SelectSubset<T, SupplyEvidenceVersionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SupplyEvidenceVersionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a SupplyEvidenceVersion.
+     * @param {SupplyEvidenceVersionDeleteArgs} args - Arguments to delete one SupplyEvidenceVersion.
+     * @example
+     * // Delete one SupplyEvidenceVersion
+     * const SupplyEvidenceVersion = await prisma.supplyEvidenceVersion.delete({
+     *   where: {
+     *     // ... filter to delete one SupplyEvidenceVersion
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SupplyEvidenceVersionDeleteArgs>(args: SelectSubset<T, SupplyEvidenceVersionDeleteArgs<ExtArgs>>): Prisma__SupplyEvidenceVersionClient<$Result.GetResult<Prisma.$SupplyEvidenceVersionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one SupplyEvidenceVersion.
+     * @param {SupplyEvidenceVersionUpdateArgs} args - Arguments to update one SupplyEvidenceVersion.
+     * @example
+     * // Update one SupplyEvidenceVersion
+     * const supplyEvidenceVersion = await prisma.supplyEvidenceVersion.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SupplyEvidenceVersionUpdateArgs>(args: SelectSubset<T, SupplyEvidenceVersionUpdateArgs<ExtArgs>>): Prisma__SupplyEvidenceVersionClient<$Result.GetResult<Prisma.$SupplyEvidenceVersionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more SupplyEvidenceVersions.
+     * @param {SupplyEvidenceVersionDeleteManyArgs} args - Arguments to filter SupplyEvidenceVersions to delete.
+     * @example
+     * // Delete a few SupplyEvidenceVersions
+     * const { count } = await prisma.supplyEvidenceVersion.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SupplyEvidenceVersionDeleteManyArgs>(args?: SelectSubset<T, SupplyEvidenceVersionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SupplyEvidenceVersions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupplyEvidenceVersionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SupplyEvidenceVersions
+     * const supplyEvidenceVersion = await prisma.supplyEvidenceVersion.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SupplyEvidenceVersionUpdateManyArgs>(args: SelectSubset<T, SupplyEvidenceVersionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SupplyEvidenceVersions and returns the data updated in the database.
+     * @param {SupplyEvidenceVersionUpdateManyAndReturnArgs} args - Arguments to update many SupplyEvidenceVersions.
+     * @example
+     * // Update many SupplyEvidenceVersions
+     * const supplyEvidenceVersion = await prisma.supplyEvidenceVersion.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more SupplyEvidenceVersions and only return the `id`
+     * const supplyEvidenceVersionWithIdOnly = await prisma.supplyEvidenceVersion.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SupplyEvidenceVersionUpdateManyAndReturnArgs>(args: SelectSubset<T, SupplyEvidenceVersionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SupplyEvidenceVersionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one SupplyEvidenceVersion.
+     * @param {SupplyEvidenceVersionUpsertArgs} args - Arguments to update or create a SupplyEvidenceVersion.
+     * @example
+     * // Update or create a SupplyEvidenceVersion
+     * const supplyEvidenceVersion = await prisma.supplyEvidenceVersion.upsert({
+     *   create: {
+     *     // ... data to create a SupplyEvidenceVersion
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SupplyEvidenceVersion we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SupplyEvidenceVersionUpsertArgs>(args: SelectSubset<T, SupplyEvidenceVersionUpsertArgs<ExtArgs>>): Prisma__SupplyEvidenceVersionClient<$Result.GetResult<Prisma.$SupplyEvidenceVersionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of SupplyEvidenceVersions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupplyEvidenceVersionCountArgs} args - Arguments to filter SupplyEvidenceVersions to count.
+     * @example
+     * // Count the number of SupplyEvidenceVersions
+     * const count = await prisma.supplyEvidenceVersion.count({
+     *   where: {
+     *     // ... the filter for the SupplyEvidenceVersions we want to count
+     *   }
+     * })
+    **/
+    count<T extends SupplyEvidenceVersionCountArgs>(
+      args?: Subset<T, SupplyEvidenceVersionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SupplyEvidenceVersionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SupplyEvidenceVersion.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupplyEvidenceVersionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SupplyEvidenceVersionAggregateArgs>(args: Subset<T, SupplyEvidenceVersionAggregateArgs>): Prisma.PrismaPromise<GetSupplyEvidenceVersionAggregateType<T>>
+
+    /**
+     * Group by SupplyEvidenceVersion.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupplyEvidenceVersionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SupplyEvidenceVersionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SupplyEvidenceVersionGroupByArgs['orderBy'] }
+        : { orderBy?: SupplyEvidenceVersionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SupplyEvidenceVersionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSupplyEvidenceVersionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SupplyEvidenceVersion model
+   */
+  readonly fields: SupplyEvidenceVersionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SupplyEvidenceVersion.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SupplyEvidenceVersionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    siteRequirements<T extends SupplyEvidenceVersion$siteRequirementsArgs<ExtArgs> = {}>(args?: Subset<T, SupplyEvidenceVersion$siteRequirementsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SupplierSiteEvidenceRequirementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    itemRequirements<T extends SupplyEvidenceVersion$itemRequirementsArgs<ExtArgs> = {}>(args?: Subset<T, SupplyEvidenceVersion$itemRequirementsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ItemSupplyEvidenceRequirementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SupplyEvidenceVersion model
+   */
+  interface SupplyEvidenceVersionFieldRefs {
+    readonly id: FieldRef<"SupplyEvidenceVersion", 'Int'>
+    readonly companyId: FieldRef<"SupplyEvidenceVersion", 'Int'>
+    readonly supplierSiteId: FieldRef<"SupplyEvidenceVersion", 'Int'>
+    readonly documentKey: FieldRef<"SupplyEvidenceVersion", 'String'>
+    readonly version: FieldRef<"SupplyEvidenceVersion", 'Int'>
+    readonly evidenceType: FieldRef<"SupplyEvidenceVersion", 'String'>
+    readonly reference: FieldRef<"SupplyEvidenceVersion", 'String'>
+    readonly storageKey: FieldRef<"SupplyEvidenceVersion", 'String'>
+    readonly validFrom: FieldRef<"SupplyEvidenceVersion", 'DateTime'>
+    readonly validUntil: FieldRef<"SupplyEvidenceVersion", 'DateTime'>
+    readonly status: FieldRef<"SupplyEvidenceVersion", 'SupplyEvidenceStatus'>
+    readonly verifiedById: FieldRef<"SupplyEvidenceVersion", 'Int'>
+    readonly verifiedAt: FieldRef<"SupplyEvidenceVersion", 'DateTime'>
+    readonly createdAt: FieldRef<"SupplyEvidenceVersion", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SupplyEvidenceVersion findUnique
+   */
+  export type SupplyEvidenceVersionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplyEvidenceVersion
+     */
+    select?: SupplyEvidenceVersionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplyEvidenceVersion
+     */
+    omit?: SupplyEvidenceVersionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplyEvidenceVersionInclude<ExtArgs> | null
+    /**
+     * Filter, which SupplyEvidenceVersion to fetch.
+     */
+    where: SupplyEvidenceVersionWhereUniqueInput
+  }
+
+  /**
+   * SupplyEvidenceVersion findUniqueOrThrow
+   */
+  export type SupplyEvidenceVersionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplyEvidenceVersion
+     */
+    select?: SupplyEvidenceVersionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplyEvidenceVersion
+     */
+    omit?: SupplyEvidenceVersionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplyEvidenceVersionInclude<ExtArgs> | null
+    /**
+     * Filter, which SupplyEvidenceVersion to fetch.
+     */
+    where: SupplyEvidenceVersionWhereUniqueInput
+  }
+
+  /**
+   * SupplyEvidenceVersion findFirst
+   */
+  export type SupplyEvidenceVersionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplyEvidenceVersion
+     */
+    select?: SupplyEvidenceVersionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplyEvidenceVersion
+     */
+    omit?: SupplyEvidenceVersionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplyEvidenceVersionInclude<ExtArgs> | null
+    /**
+     * Filter, which SupplyEvidenceVersion to fetch.
+     */
+    where?: SupplyEvidenceVersionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SupplyEvidenceVersions to fetch.
+     */
+    orderBy?: SupplyEvidenceVersionOrderByWithRelationInput | SupplyEvidenceVersionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SupplyEvidenceVersions.
+     */
+    cursor?: SupplyEvidenceVersionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SupplyEvidenceVersions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SupplyEvidenceVersions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SupplyEvidenceVersions.
+     */
+    distinct?: SupplyEvidenceVersionScalarFieldEnum | SupplyEvidenceVersionScalarFieldEnum[]
+  }
+
+  /**
+   * SupplyEvidenceVersion findFirstOrThrow
+   */
+  export type SupplyEvidenceVersionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplyEvidenceVersion
+     */
+    select?: SupplyEvidenceVersionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplyEvidenceVersion
+     */
+    omit?: SupplyEvidenceVersionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplyEvidenceVersionInclude<ExtArgs> | null
+    /**
+     * Filter, which SupplyEvidenceVersion to fetch.
+     */
+    where?: SupplyEvidenceVersionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SupplyEvidenceVersions to fetch.
+     */
+    orderBy?: SupplyEvidenceVersionOrderByWithRelationInput | SupplyEvidenceVersionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SupplyEvidenceVersions.
+     */
+    cursor?: SupplyEvidenceVersionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SupplyEvidenceVersions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SupplyEvidenceVersions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SupplyEvidenceVersions.
+     */
+    distinct?: SupplyEvidenceVersionScalarFieldEnum | SupplyEvidenceVersionScalarFieldEnum[]
+  }
+
+  /**
+   * SupplyEvidenceVersion findMany
+   */
+  export type SupplyEvidenceVersionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplyEvidenceVersion
+     */
+    select?: SupplyEvidenceVersionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplyEvidenceVersion
+     */
+    omit?: SupplyEvidenceVersionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplyEvidenceVersionInclude<ExtArgs> | null
+    /**
+     * Filter, which SupplyEvidenceVersions to fetch.
+     */
+    where?: SupplyEvidenceVersionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SupplyEvidenceVersions to fetch.
+     */
+    orderBy?: SupplyEvidenceVersionOrderByWithRelationInput | SupplyEvidenceVersionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SupplyEvidenceVersions.
+     */
+    cursor?: SupplyEvidenceVersionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SupplyEvidenceVersions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SupplyEvidenceVersions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SupplyEvidenceVersions.
+     */
+    distinct?: SupplyEvidenceVersionScalarFieldEnum | SupplyEvidenceVersionScalarFieldEnum[]
+  }
+
+  /**
+   * SupplyEvidenceVersion create
+   */
+  export type SupplyEvidenceVersionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplyEvidenceVersion
+     */
+    select?: SupplyEvidenceVersionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplyEvidenceVersion
+     */
+    omit?: SupplyEvidenceVersionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplyEvidenceVersionInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SupplyEvidenceVersion.
+     */
+    data: XOR<SupplyEvidenceVersionCreateInput, SupplyEvidenceVersionUncheckedCreateInput>
+  }
+
+  /**
+   * SupplyEvidenceVersion createMany
+   */
+  export type SupplyEvidenceVersionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SupplyEvidenceVersions.
+     */
+    data: SupplyEvidenceVersionCreateManyInput | SupplyEvidenceVersionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SupplyEvidenceVersion createManyAndReturn
+   */
+  export type SupplyEvidenceVersionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplyEvidenceVersion
+     */
+    select?: SupplyEvidenceVersionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplyEvidenceVersion
+     */
+    omit?: SupplyEvidenceVersionOmit<ExtArgs> | null
+    /**
+     * The data used to create many SupplyEvidenceVersions.
+     */
+    data: SupplyEvidenceVersionCreateManyInput | SupplyEvidenceVersionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SupplyEvidenceVersion update
+   */
+  export type SupplyEvidenceVersionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplyEvidenceVersion
+     */
+    select?: SupplyEvidenceVersionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplyEvidenceVersion
+     */
+    omit?: SupplyEvidenceVersionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplyEvidenceVersionInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SupplyEvidenceVersion.
+     */
+    data: XOR<SupplyEvidenceVersionUpdateInput, SupplyEvidenceVersionUncheckedUpdateInput>
+    /**
+     * Choose, which SupplyEvidenceVersion to update.
+     */
+    where: SupplyEvidenceVersionWhereUniqueInput
+  }
+
+  /**
+   * SupplyEvidenceVersion updateMany
+   */
+  export type SupplyEvidenceVersionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SupplyEvidenceVersions.
+     */
+    data: XOR<SupplyEvidenceVersionUpdateManyMutationInput, SupplyEvidenceVersionUncheckedUpdateManyInput>
+    /**
+     * Filter which SupplyEvidenceVersions to update
+     */
+    where?: SupplyEvidenceVersionWhereInput
+    /**
+     * Limit how many SupplyEvidenceVersions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SupplyEvidenceVersion updateManyAndReturn
+   */
+  export type SupplyEvidenceVersionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplyEvidenceVersion
+     */
+    select?: SupplyEvidenceVersionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplyEvidenceVersion
+     */
+    omit?: SupplyEvidenceVersionOmit<ExtArgs> | null
+    /**
+     * The data used to update SupplyEvidenceVersions.
+     */
+    data: XOR<SupplyEvidenceVersionUpdateManyMutationInput, SupplyEvidenceVersionUncheckedUpdateManyInput>
+    /**
+     * Filter which SupplyEvidenceVersions to update
+     */
+    where?: SupplyEvidenceVersionWhereInput
+    /**
+     * Limit how many SupplyEvidenceVersions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SupplyEvidenceVersion upsert
+   */
+  export type SupplyEvidenceVersionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplyEvidenceVersion
+     */
+    select?: SupplyEvidenceVersionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplyEvidenceVersion
+     */
+    omit?: SupplyEvidenceVersionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplyEvidenceVersionInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SupplyEvidenceVersion to update in case it exists.
+     */
+    where: SupplyEvidenceVersionWhereUniqueInput
+    /**
+     * In case the SupplyEvidenceVersion found by the `where` argument doesn't exist, create a new SupplyEvidenceVersion with this data.
+     */
+    create: XOR<SupplyEvidenceVersionCreateInput, SupplyEvidenceVersionUncheckedCreateInput>
+    /**
+     * In case the SupplyEvidenceVersion was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SupplyEvidenceVersionUpdateInput, SupplyEvidenceVersionUncheckedUpdateInput>
+  }
+
+  /**
+   * SupplyEvidenceVersion delete
+   */
+  export type SupplyEvidenceVersionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplyEvidenceVersion
+     */
+    select?: SupplyEvidenceVersionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplyEvidenceVersion
+     */
+    omit?: SupplyEvidenceVersionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplyEvidenceVersionInclude<ExtArgs> | null
+    /**
+     * Filter which SupplyEvidenceVersion to delete.
+     */
+    where: SupplyEvidenceVersionWhereUniqueInput
+  }
+
+  /**
+   * SupplyEvidenceVersion deleteMany
+   */
+  export type SupplyEvidenceVersionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SupplyEvidenceVersions to delete
+     */
+    where?: SupplyEvidenceVersionWhereInput
+    /**
+     * Limit how many SupplyEvidenceVersions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * SupplyEvidenceVersion.siteRequirements
+   */
+  export type SupplyEvidenceVersion$siteRequirementsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplierSiteEvidenceRequirement
+     */
+    select?: SupplierSiteEvidenceRequirementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplierSiteEvidenceRequirement
+     */
+    omit?: SupplierSiteEvidenceRequirementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierSiteEvidenceRequirementInclude<ExtArgs> | null
+    where?: SupplierSiteEvidenceRequirementWhereInput
+    orderBy?: SupplierSiteEvidenceRequirementOrderByWithRelationInput | SupplierSiteEvidenceRequirementOrderByWithRelationInput[]
+    cursor?: SupplierSiteEvidenceRequirementWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SupplierSiteEvidenceRequirementScalarFieldEnum | SupplierSiteEvidenceRequirementScalarFieldEnum[]
+  }
+
+  /**
+   * SupplyEvidenceVersion.itemRequirements
+   */
+  export type SupplyEvidenceVersion$itemRequirementsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSupplyEvidenceRequirement
+     */
+    select?: ItemSupplyEvidenceRequirementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSupplyEvidenceRequirement
+     */
+    omit?: ItemSupplyEvidenceRequirementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSupplyEvidenceRequirementInclude<ExtArgs> | null
+    where?: ItemSupplyEvidenceRequirementWhereInput
+    orderBy?: ItemSupplyEvidenceRequirementOrderByWithRelationInput | ItemSupplyEvidenceRequirementOrderByWithRelationInput[]
+    cursor?: ItemSupplyEvidenceRequirementWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ItemSupplyEvidenceRequirementScalarFieldEnum | ItemSupplyEvidenceRequirementScalarFieldEnum[]
+  }
+
+  /**
+   * SupplyEvidenceVersion without action
+   */
+  export type SupplyEvidenceVersionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplyEvidenceVersion
+     */
+    select?: SupplyEvidenceVersionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplyEvidenceVersion
+     */
+    omit?: SupplyEvidenceVersionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplyEvidenceVersionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SupplierSiteEvidenceRequirement
+   */
+
+  export type AggregateSupplierSiteEvidenceRequirement = {
+    _count: SupplierSiteEvidenceRequirementCountAggregateOutputType | null
+    _avg: SupplierSiteEvidenceRequirementAvgAggregateOutputType | null
+    _sum: SupplierSiteEvidenceRequirementSumAggregateOutputType | null
+    _min: SupplierSiteEvidenceRequirementMinAggregateOutputType | null
+    _max: SupplierSiteEvidenceRequirementMaxAggregateOutputType | null
+  }
+
+  export type SupplierSiteEvidenceRequirementAvgAggregateOutputType = {
+    id: number | null
+    companyId: number | null
+    manufacturingSiteId: number | null
+    supplierSiteId: number | null
+    approvalId: number | null
+    evidenceVersionId: number | null
+  }
+
+  export type SupplierSiteEvidenceRequirementSumAggregateOutputType = {
+    id: number | null
+    companyId: number | null
+    manufacturingSiteId: number | null
+    supplierSiteId: number | null
+    approvalId: number | null
+    evidenceVersionId: number | null
+  }
+
+  export type SupplierSiteEvidenceRequirementMinAggregateOutputType = {
+    id: number | null
+    companyId: number | null
+    manufacturingSiteId: number | null
+    supplierSiteId: number | null
+    approvalId: number | null
+    evidenceType: string | null
+    evidenceVersionId: number | null
+  }
+
+  export type SupplierSiteEvidenceRequirementMaxAggregateOutputType = {
+    id: number | null
+    companyId: number | null
+    manufacturingSiteId: number | null
+    supplierSiteId: number | null
+    approvalId: number | null
+    evidenceType: string | null
+    evidenceVersionId: number | null
+  }
+
+  export type SupplierSiteEvidenceRequirementCountAggregateOutputType = {
+    id: number
+    companyId: number
+    manufacturingSiteId: number
+    supplierSiteId: number
+    approvalId: number
+    evidenceType: number
+    evidenceVersionId: number
+    _all: number
+  }
+
+
+  export type SupplierSiteEvidenceRequirementAvgAggregateInputType = {
+    id?: true
+    companyId?: true
+    manufacturingSiteId?: true
+    supplierSiteId?: true
+    approvalId?: true
+    evidenceVersionId?: true
+  }
+
+  export type SupplierSiteEvidenceRequirementSumAggregateInputType = {
+    id?: true
+    companyId?: true
+    manufacturingSiteId?: true
+    supplierSiteId?: true
+    approvalId?: true
+    evidenceVersionId?: true
+  }
+
+  export type SupplierSiteEvidenceRequirementMinAggregateInputType = {
+    id?: true
+    companyId?: true
+    manufacturingSiteId?: true
+    supplierSiteId?: true
+    approvalId?: true
+    evidenceType?: true
+    evidenceVersionId?: true
+  }
+
+  export type SupplierSiteEvidenceRequirementMaxAggregateInputType = {
+    id?: true
+    companyId?: true
+    manufacturingSiteId?: true
+    supplierSiteId?: true
+    approvalId?: true
+    evidenceType?: true
+    evidenceVersionId?: true
+  }
+
+  export type SupplierSiteEvidenceRequirementCountAggregateInputType = {
+    id?: true
+    companyId?: true
+    manufacturingSiteId?: true
+    supplierSiteId?: true
+    approvalId?: true
+    evidenceType?: true
+    evidenceVersionId?: true
+    _all?: true
+  }
+
+  export type SupplierSiteEvidenceRequirementAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SupplierSiteEvidenceRequirement to aggregate.
+     */
+    where?: SupplierSiteEvidenceRequirementWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SupplierSiteEvidenceRequirements to fetch.
+     */
+    orderBy?: SupplierSiteEvidenceRequirementOrderByWithRelationInput | SupplierSiteEvidenceRequirementOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SupplierSiteEvidenceRequirementWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SupplierSiteEvidenceRequirements from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SupplierSiteEvidenceRequirements.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SupplierSiteEvidenceRequirements
+    **/
+    _count?: true | SupplierSiteEvidenceRequirementCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: SupplierSiteEvidenceRequirementAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: SupplierSiteEvidenceRequirementSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SupplierSiteEvidenceRequirementMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SupplierSiteEvidenceRequirementMaxAggregateInputType
+  }
+
+  export type GetSupplierSiteEvidenceRequirementAggregateType<T extends SupplierSiteEvidenceRequirementAggregateArgs> = {
+        [P in keyof T & keyof AggregateSupplierSiteEvidenceRequirement]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSupplierSiteEvidenceRequirement[P]>
+      : GetScalarType<T[P], AggregateSupplierSiteEvidenceRequirement[P]>
+  }
+
+
+
+
+  export type SupplierSiteEvidenceRequirementGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SupplierSiteEvidenceRequirementWhereInput
+    orderBy?: SupplierSiteEvidenceRequirementOrderByWithAggregationInput | SupplierSiteEvidenceRequirementOrderByWithAggregationInput[]
+    by: SupplierSiteEvidenceRequirementScalarFieldEnum[] | SupplierSiteEvidenceRequirementScalarFieldEnum
+    having?: SupplierSiteEvidenceRequirementScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SupplierSiteEvidenceRequirementCountAggregateInputType | true
+    _avg?: SupplierSiteEvidenceRequirementAvgAggregateInputType
+    _sum?: SupplierSiteEvidenceRequirementSumAggregateInputType
+    _min?: SupplierSiteEvidenceRequirementMinAggregateInputType
+    _max?: SupplierSiteEvidenceRequirementMaxAggregateInputType
+  }
+
+  export type SupplierSiteEvidenceRequirementGroupByOutputType = {
+    id: number
+    companyId: number
+    manufacturingSiteId: number
+    supplierSiteId: number
+    approvalId: number
+    evidenceType: string
+    evidenceVersionId: number | null
+    _count: SupplierSiteEvidenceRequirementCountAggregateOutputType | null
+    _avg: SupplierSiteEvidenceRequirementAvgAggregateOutputType | null
+    _sum: SupplierSiteEvidenceRequirementSumAggregateOutputType | null
+    _min: SupplierSiteEvidenceRequirementMinAggregateOutputType | null
+    _max: SupplierSiteEvidenceRequirementMaxAggregateOutputType | null
+  }
+
+  type GetSupplierSiteEvidenceRequirementGroupByPayload<T extends SupplierSiteEvidenceRequirementGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SupplierSiteEvidenceRequirementGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SupplierSiteEvidenceRequirementGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SupplierSiteEvidenceRequirementGroupByOutputType[P]>
+            : GetScalarType<T[P], SupplierSiteEvidenceRequirementGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SupplierSiteEvidenceRequirementSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    manufacturingSiteId?: boolean
+    supplierSiteId?: boolean
+    approvalId?: boolean
+    evidenceType?: boolean
+    evidenceVersionId?: boolean
+    approval?: boolean | SupplierSiteApprovalDefaultArgs<ExtArgs>
+    evidenceVersion?: boolean | SupplierSiteEvidenceRequirement$evidenceVersionArgs<ExtArgs>
+  }, ExtArgs["result"]["supplierSiteEvidenceRequirement"]>
+
+  export type SupplierSiteEvidenceRequirementSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    manufacturingSiteId?: boolean
+    supplierSiteId?: boolean
+    approvalId?: boolean
+    evidenceType?: boolean
+    evidenceVersionId?: boolean
+    approval?: boolean | SupplierSiteApprovalDefaultArgs<ExtArgs>
+    evidenceVersion?: boolean | SupplierSiteEvidenceRequirement$evidenceVersionArgs<ExtArgs>
+  }, ExtArgs["result"]["supplierSiteEvidenceRequirement"]>
+
+  export type SupplierSiteEvidenceRequirementSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    manufacturingSiteId?: boolean
+    supplierSiteId?: boolean
+    approvalId?: boolean
+    evidenceType?: boolean
+    evidenceVersionId?: boolean
+    approval?: boolean | SupplierSiteApprovalDefaultArgs<ExtArgs>
+    evidenceVersion?: boolean | SupplierSiteEvidenceRequirement$evidenceVersionArgs<ExtArgs>
+  }, ExtArgs["result"]["supplierSiteEvidenceRequirement"]>
+
+  export type SupplierSiteEvidenceRequirementSelectScalar = {
+    id?: boolean
+    companyId?: boolean
+    manufacturingSiteId?: boolean
+    supplierSiteId?: boolean
+    approvalId?: boolean
+    evidenceType?: boolean
+    evidenceVersionId?: boolean
+  }
+
+  export type SupplierSiteEvidenceRequirementOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "companyId" | "manufacturingSiteId" | "supplierSiteId" | "approvalId" | "evidenceType" | "evidenceVersionId", ExtArgs["result"]["supplierSiteEvidenceRequirement"]>
+  export type SupplierSiteEvidenceRequirementInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    approval?: boolean | SupplierSiteApprovalDefaultArgs<ExtArgs>
+    evidenceVersion?: boolean | SupplierSiteEvidenceRequirement$evidenceVersionArgs<ExtArgs>
+  }
+  export type SupplierSiteEvidenceRequirementIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    approval?: boolean | SupplierSiteApprovalDefaultArgs<ExtArgs>
+    evidenceVersion?: boolean | SupplierSiteEvidenceRequirement$evidenceVersionArgs<ExtArgs>
+  }
+  export type SupplierSiteEvidenceRequirementIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    approval?: boolean | SupplierSiteApprovalDefaultArgs<ExtArgs>
+    evidenceVersion?: boolean | SupplierSiteEvidenceRequirement$evidenceVersionArgs<ExtArgs>
+  }
+
+  export type $SupplierSiteEvidenceRequirementPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SupplierSiteEvidenceRequirement"
+    objects: {
+      approval: Prisma.$SupplierSiteApprovalPayload<ExtArgs>
+      evidenceVersion: Prisma.$SupplyEvidenceVersionPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      companyId: number
+      manufacturingSiteId: number
+      supplierSiteId: number
+      approvalId: number
+      evidenceType: string
+      evidenceVersionId: number | null
+    }, ExtArgs["result"]["supplierSiteEvidenceRequirement"]>
+    composites: {}
+  }
+
+  type SupplierSiteEvidenceRequirementGetPayload<S extends boolean | null | undefined | SupplierSiteEvidenceRequirementDefaultArgs> = $Result.GetResult<Prisma.$SupplierSiteEvidenceRequirementPayload, S>
+
+  type SupplierSiteEvidenceRequirementCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SupplierSiteEvidenceRequirementFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SupplierSiteEvidenceRequirementCountAggregateInputType | true
+    }
+
+  export interface SupplierSiteEvidenceRequirementDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SupplierSiteEvidenceRequirement'], meta: { name: 'SupplierSiteEvidenceRequirement' } }
+    /**
+     * Find zero or one SupplierSiteEvidenceRequirement that matches the filter.
+     * @param {SupplierSiteEvidenceRequirementFindUniqueArgs} args - Arguments to find a SupplierSiteEvidenceRequirement
+     * @example
+     * // Get one SupplierSiteEvidenceRequirement
+     * const supplierSiteEvidenceRequirement = await prisma.supplierSiteEvidenceRequirement.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SupplierSiteEvidenceRequirementFindUniqueArgs>(args: SelectSubset<T, SupplierSiteEvidenceRequirementFindUniqueArgs<ExtArgs>>): Prisma__SupplierSiteEvidenceRequirementClient<$Result.GetResult<Prisma.$SupplierSiteEvidenceRequirementPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one SupplierSiteEvidenceRequirement that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SupplierSiteEvidenceRequirementFindUniqueOrThrowArgs} args - Arguments to find a SupplierSiteEvidenceRequirement
+     * @example
+     * // Get one SupplierSiteEvidenceRequirement
+     * const supplierSiteEvidenceRequirement = await prisma.supplierSiteEvidenceRequirement.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SupplierSiteEvidenceRequirementFindUniqueOrThrowArgs>(args: SelectSubset<T, SupplierSiteEvidenceRequirementFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SupplierSiteEvidenceRequirementClient<$Result.GetResult<Prisma.$SupplierSiteEvidenceRequirementPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SupplierSiteEvidenceRequirement that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupplierSiteEvidenceRequirementFindFirstArgs} args - Arguments to find a SupplierSiteEvidenceRequirement
+     * @example
+     * // Get one SupplierSiteEvidenceRequirement
+     * const supplierSiteEvidenceRequirement = await prisma.supplierSiteEvidenceRequirement.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SupplierSiteEvidenceRequirementFindFirstArgs>(args?: SelectSubset<T, SupplierSiteEvidenceRequirementFindFirstArgs<ExtArgs>>): Prisma__SupplierSiteEvidenceRequirementClient<$Result.GetResult<Prisma.$SupplierSiteEvidenceRequirementPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SupplierSiteEvidenceRequirement that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupplierSiteEvidenceRequirementFindFirstOrThrowArgs} args - Arguments to find a SupplierSiteEvidenceRequirement
+     * @example
+     * // Get one SupplierSiteEvidenceRequirement
+     * const supplierSiteEvidenceRequirement = await prisma.supplierSiteEvidenceRequirement.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SupplierSiteEvidenceRequirementFindFirstOrThrowArgs>(args?: SelectSubset<T, SupplierSiteEvidenceRequirementFindFirstOrThrowArgs<ExtArgs>>): Prisma__SupplierSiteEvidenceRequirementClient<$Result.GetResult<Prisma.$SupplierSiteEvidenceRequirementPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more SupplierSiteEvidenceRequirements that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupplierSiteEvidenceRequirementFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SupplierSiteEvidenceRequirements
+     * const supplierSiteEvidenceRequirements = await prisma.supplierSiteEvidenceRequirement.findMany()
+     * 
+     * // Get first 10 SupplierSiteEvidenceRequirements
+     * const supplierSiteEvidenceRequirements = await prisma.supplierSiteEvidenceRequirement.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const supplierSiteEvidenceRequirementWithIdOnly = await prisma.supplierSiteEvidenceRequirement.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SupplierSiteEvidenceRequirementFindManyArgs>(args?: SelectSubset<T, SupplierSiteEvidenceRequirementFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SupplierSiteEvidenceRequirementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a SupplierSiteEvidenceRequirement.
+     * @param {SupplierSiteEvidenceRequirementCreateArgs} args - Arguments to create a SupplierSiteEvidenceRequirement.
+     * @example
+     * // Create one SupplierSiteEvidenceRequirement
+     * const SupplierSiteEvidenceRequirement = await prisma.supplierSiteEvidenceRequirement.create({
+     *   data: {
+     *     // ... data to create a SupplierSiteEvidenceRequirement
+     *   }
+     * })
+     * 
+     */
+    create<T extends SupplierSiteEvidenceRequirementCreateArgs>(args: SelectSubset<T, SupplierSiteEvidenceRequirementCreateArgs<ExtArgs>>): Prisma__SupplierSiteEvidenceRequirementClient<$Result.GetResult<Prisma.$SupplierSiteEvidenceRequirementPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many SupplierSiteEvidenceRequirements.
+     * @param {SupplierSiteEvidenceRequirementCreateManyArgs} args - Arguments to create many SupplierSiteEvidenceRequirements.
+     * @example
+     * // Create many SupplierSiteEvidenceRequirements
+     * const supplierSiteEvidenceRequirement = await prisma.supplierSiteEvidenceRequirement.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SupplierSiteEvidenceRequirementCreateManyArgs>(args?: SelectSubset<T, SupplierSiteEvidenceRequirementCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SupplierSiteEvidenceRequirements and returns the data saved in the database.
+     * @param {SupplierSiteEvidenceRequirementCreateManyAndReturnArgs} args - Arguments to create many SupplierSiteEvidenceRequirements.
+     * @example
+     * // Create many SupplierSiteEvidenceRequirements
+     * const supplierSiteEvidenceRequirement = await prisma.supplierSiteEvidenceRequirement.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SupplierSiteEvidenceRequirements and only return the `id`
+     * const supplierSiteEvidenceRequirementWithIdOnly = await prisma.supplierSiteEvidenceRequirement.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SupplierSiteEvidenceRequirementCreateManyAndReturnArgs>(args?: SelectSubset<T, SupplierSiteEvidenceRequirementCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SupplierSiteEvidenceRequirementPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a SupplierSiteEvidenceRequirement.
+     * @param {SupplierSiteEvidenceRequirementDeleteArgs} args - Arguments to delete one SupplierSiteEvidenceRequirement.
+     * @example
+     * // Delete one SupplierSiteEvidenceRequirement
+     * const SupplierSiteEvidenceRequirement = await prisma.supplierSiteEvidenceRequirement.delete({
+     *   where: {
+     *     // ... filter to delete one SupplierSiteEvidenceRequirement
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SupplierSiteEvidenceRequirementDeleteArgs>(args: SelectSubset<T, SupplierSiteEvidenceRequirementDeleteArgs<ExtArgs>>): Prisma__SupplierSiteEvidenceRequirementClient<$Result.GetResult<Prisma.$SupplierSiteEvidenceRequirementPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one SupplierSiteEvidenceRequirement.
+     * @param {SupplierSiteEvidenceRequirementUpdateArgs} args - Arguments to update one SupplierSiteEvidenceRequirement.
+     * @example
+     * // Update one SupplierSiteEvidenceRequirement
+     * const supplierSiteEvidenceRequirement = await prisma.supplierSiteEvidenceRequirement.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SupplierSiteEvidenceRequirementUpdateArgs>(args: SelectSubset<T, SupplierSiteEvidenceRequirementUpdateArgs<ExtArgs>>): Prisma__SupplierSiteEvidenceRequirementClient<$Result.GetResult<Prisma.$SupplierSiteEvidenceRequirementPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more SupplierSiteEvidenceRequirements.
+     * @param {SupplierSiteEvidenceRequirementDeleteManyArgs} args - Arguments to filter SupplierSiteEvidenceRequirements to delete.
+     * @example
+     * // Delete a few SupplierSiteEvidenceRequirements
+     * const { count } = await prisma.supplierSiteEvidenceRequirement.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SupplierSiteEvidenceRequirementDeleteManyArgs>(args?: SelectSubset<T, SupplierSiteEvidenceRequirementDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SupplierSiteEvidenceRequirements.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupplierSiteEvidenceRequirementUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SupplierSiteEvidenceRequirements
+     * const supplierSiteEvidenceRequirement = await prisma.supplierSiteEvidenceRequirement.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SupplierSiteEvidenceRequirementUpdateManyArgs>(args: SelectSubset<T, SupplierSiteEvidenceRequirementUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SupplierSiteEvidenceRequirements and returns the data updated in the database.
+     * @param {SupplierSiteEvidenceRequirementUpdateManyAndReturnArgs} args - Arguments to update many SupplierSiteEvidenceRequirements.
+     * @example
+     * // Update many SupplierSiteEvidenceRequirements
+     * const supplierSiteEvidenceRequirement = await prisma.supplierSiteEvidenceRequirement.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more SupplierSiteEvidenceRequirements and only return the `id`
+     * const supplierSiteEvidenceRequirementWithIdOnly = await prisma.supplierSiteEvidenceRequirement.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SupplierSiteEvidenceRequirementUpdateManyAndReturnArgs>(args: SelectSubset<T, SupplierSiteEvidenceRequirementUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SupplierSiteEvidenceRequirementPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one SupplierSiteEvidenceRequirement.
+     * @param {SupplierSiteEvidenceRequirementUpsertArgs} args - Arguments to update or create a SupplierSiteEvidenceRequirement.
+     * @example
+     * // Update or create a SupplierSiteEvidenceRequirement
+     * const supplierSiteEvidenceRequirement = await prisma.supplierSiteEvidenceRequirement.upsert({
+     *   create: {
+     *     // ... data to create a SupplierSiteEvidenceRequirement
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SupplierSiteEvidenceRequirement we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SupplierSiteEvidenceRequirementUpsertArgs>(args: SelectSubset<T, SupplierSiteEvidenceRequirementUpsertArgs<ExtArgs>>): Prisma__SupplierSiteEvidenceRequirementClient<$Result.GetResult<Prisma.$SupplierSiteEvidenceRequirementPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of SupplierSiteEvidenceRequirements.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupplierSiteEvidenceRequirementCountArgs} args - Arguments to filter SupplierSiteEvidenceRequirements to count.
+     * @example
+     * // Count the number of SupplierSiteEvidenceRequirements
+     * const count = await prisma.supplierSiteEvidenceRequirement.count({
+     *   where: {
+     *     // ... the filter for the SupplierSiteEvidenceRequirements we want to count
+     *   }
+     * })
+    **/
+    count<T extends SupplierSiteEvidenceRequirementCountArgs>(
+      args?: Subset<T, SupplierSiteEvidenceRequirementCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SupplierSiteEvidenceRequirementCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SupplierSiteEvidenceRequirement.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupplierSiteEvidenceRequirementAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SupplierSiteEvidenceRequirementAggregateArgs>(args: Subset<T, SupplierSiteEvidenceRequirementAggregateArgs>): Prisma.PrismaPromise<GetSupplierSiteEvidenceRequirementAggregateType<T>>
+
+    /**
+     * Group by SupplierSiteEvidenceRequirement.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupplierSiteEvidenceRequirementGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SupplierSiteEvidenceRequirementGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SupplierSiteEvidenceRequirementGroupByArgs['orderBy'] }
+        : { orderBy?: SupplierSiteEvidenceRequirementGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SupplierSiteEvidenceRequirementGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSupplierSiteEvidenceRequirementGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SupplierSiteEvidenceRequirement model
+   */
+  readonly fields: SupplierSiteEvidenceRequirementFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SupplierSiteEvidenceRequirement.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SupplierSiteEvidenceRequirementClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    approval<T extends SupplierSiteApprovalDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SupplierSiteApprovalDefaultArgs<ExtArgs>>): Prisma__SupplierSiteApprovalClient<$Result.GetResult<Prisma.$SupplierSiteApprovalPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    evidenceVersion<T extends SupplierSiteEvidenceRequirement$evidenceVersionArgs<ExtArgs> = {}>(args?: Subset<T, SupplierSiteEvidenceRequirement$evidenceVersionArgs<ExtArgs>>): Prisma__SupplyEvidenceVersionClient<$Result.GetResult<Prisma.$SupplyEvidenceVersionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SupplierSiteEvidenceRequirement model
+   */
+  interface SupplierSiteEvidenceRequirementFieldRefs {
+    readonly id: FieldRef<"SupplierSiteEvidenceRequirement", 'Int'>
+    readonly companyId: FieldRef<"SupplierSiteEvidenceRequirement", 'Int'>
+    readonly manufacturingSiteId: FieldRef<"SupplierSiteEvidenceRequirement", 'Int'>
+    readonly supplierSiteId: FieldRef<"SupplierSiteEvidenceRequirement", 'Int'>
+    readonly approvalId: FieldRef<"SupplierSiteEvidenceRequirement", 'Int'>
+    readonly evidenceType: FieldRef<"SupplierSiteEvidenceRequirement", 'String'>
+    readonly evidenceVersionId: FieldRef<"SupplierSiteEvidenceRequirement", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SupplierSiteEvidenceRequirement findUnique
+   */
+  export type SupplierSiteEvidenceRequirementFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplierSiteEvidenceRequirement
+     */
+    select?: SupplierSiteEvidenceRequirementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplierSiteEvidenceRequirement
+     */
+    omit?: SupplierSiteEvidenceRequirementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierSiteEvidenceRequirementInclude<ExtArgs> | null
+    /**
+     * Filter, which SupplierSiteEvidenceRequirement to fetch.
+     */
+    where: SupplierSiteEvidenceRequirementWhereUniqueInput
+  }
+
+  /**
+   * SupplierSiteEvidenceRequirement findUniqueOrThrow
+   */
+  export type SupplierSiteEvidenceRequirementFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplierSiteEvidenceRequirement
+     */
+    select?: SupplierSiteEvidenceRequirementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplierSiteEvidenceRequirement
+     */
+    omit?: SupplierSiteEvidenceRequirementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierSiteEvidenceRequirementInclude<ExtArgs> | null
+    /**
+     * Filter, which SupplierSiteEvidenceRequirement to fetch.
+     */
+    where: SupplierSiteEvidenceRequirementWhereUniqueInput
+  }
+
+  /**
+   * SupplierSiteEvidenceRequirement findFirst
+   */
+  export type SupplierSiteEvidenceRequirementFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplierSiteEvidenceRequirement
+     */
+    select?: SupplierSiteEvidenceRequirementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplierSiteEvidenceRequirement
+     */
+    omit?: SupplierSiteEvidenceRequirementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierSiteEvidenceRequirementInclude<ExtArgs> | null
+    /**
+     * Filter, which SupplierSiteEvidenceRequirement to fetch.
+     */
+    where?: SupplierSiteEvidenceRequirementWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SupplierSiteEvidenceRequirements to fetch.
+     */
+    orderBy?: SupplierSiteEvidenceRequirementOrderByWithRelationInput | SupplierSiteEvidenceRequirementOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SupplierSiteEvidenceRequirements.
+     */
+    cursor?: SupplierSiteEvidenceRequirementWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SupplierSiteEvidenceRequirements from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SupplierSiteEvidenceRequirements.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SupplierSiteEvidenceRequirements.
+     */
+    distinct?: SupplierSiteEvidenceRequirementScalarFieldEnum | SupplierSiteEvidenceRequirementScalarFieldEnum[]
+  }
+
+  /**
+   * SupplierSiteEvidenceRequirement findFirstOrThrow
+   */
+  export type SupplierSiteEvidenceRequirementFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplierSiteEvidenceRequirement
+     */
+    select?: SupplierSiteEvidenceRequirementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplierSiteEvidenceRequirement
+     */
+    omit?: SupplierSiteEvidenceRequirementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierSiteEvidenceRequirementInclude<ExtArgs> | null
+    /**
+     * Filter, which SupplierSiteEvidenceRequirement to fetch.
+     */
+    where?: SupplierSiteEvidenceRequirementWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SupplierSiteEvidenceRequirements to fetch.
+     */
+    orderBy?: SupplierSiteEvidenceRequirementOrderByWithRelationInput | SupplierSiteEvidenceRequirementOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SupplierSiteEvidenceRequirements.
+     */
+    cursor?: SupplierSiteEvidenceRequirementWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SupplierSiteEvidenceRequirements from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SupplierSiteEvidenceRequirements.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SupplierSiteEvidenceRequirements.
+     */
+    distinct?: SupplierSiteEvidenceRequirementScalarFieldEnum | SupplierSiteEvidenceRequirementScalarFieldEnum[]
+  }
+
+  /**
+   * SupplierSiteEvidenceRequirement findMany
+   */
+  export type SupplierSiteEvidenceRequirementFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplierSiteEvidenceRequirement
+     */
+    select?: SupplierSiteEvidenceRequirementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplierSiteEvidenceRequirement
+     */
+    omit?: SupplierSiteEvidenceRequirementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierSiteEvidenceRequirementInclude<ExtArgs> | null
+    /**
+     * Filter, which SupplierSiteEvidenceRequirements to fetch.
+     */
+    where?: SupplierSiteEvidenceRequirementWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SupplierSiteEvidenceRequirements to fetch.
+     */
+    orderBy?: SupplierSiteEvidenceRequirementOrderByWithRelationInput | SupplierSiteEvidenceRequirementOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SupplierSiteEvidenceRequirements.
+     */
+    cursor?: SupplierSiteEvidenceRequirementWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SupplierSiteEvidenceRequirements from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SupplierSiteEvidenceRequirements.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SupplierSiteEvidenceRequirements.
+     */
+    distinct?: SupplierSiteEvidenceRequirementScalarFieldEnum | SupplierSiteEvidenceRequirementScalarFieldEnum[]
+  }
+
+  /**
+   * SupplierSiteEvidenceRequirement create
+   */
+  export type SupplierSiteEvidenceRequirementCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplierSiteEvidenceRequirement
+     */
+    select?: SupplierSiteEvidenceRequirementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplierSiteEvidenceRequirement
+     */
+    omit?: SupplierSiteEvidenceRequirementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierSiteEvidenceRequirementInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SupplierSiteEvidenceRequirement.
+     */
+    data: XOR<SupplierSiteEvidenceRequirementCreateInput, SupplierSiteEvidenceRequirementUncheckedCreateInput>
+  }
+
+  /**
+   * SupplierSiteEvidenceRequirement createMany
+   */
+  export type SupplierSiteEvidenceRequirementCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SupplierSiteEvidenceRequirements.
+     */
+    data: SupplierSiteEvidenceRequirementCreateManyInput | SupplierSiteEvidenceRequirementCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SupplierSiteEvidenceRequirement createManyAndReturn
+   */
+  export type SupplierSiteEvidenceRequirementCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplierSiteEvidenceRequirement
+     */
+    select?: SupplierSiteEvidenceRequirementSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplierSiteEvidenceRequirement
+     */
+    omit?: SupplierSiteEvidenceRequirementOmit<ExtArgs> | null
+    /**
+     * The data used to create many SupplierSiteEvidenceRequirements.
+     */
+    data: SupplierSiteEvidenceRequirementCreateManyInput | SupplierSiteEvidenceRequirementCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierSiteEvidenceRequirementIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SupplierSiteEvidenceRequirement update
+   */
+  export type SupplierSiteEvidenceRequirementUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplierSiteEvidenceRequirement
+     */
+    select?: SupplierSiteEvidenceRequirementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplierSiteEvidenceRequirement
+     */
+    omit?: SupplierSiteEvidenceRequirementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierSiteEvidenceRequirementInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SupplierSiteEvidenceRequirement.
+     */
+    data: XOR<SupplierSiteEvidenceRequirementUpdateInput, SupplierSiteEvidenceRequirementUncheckedUpdateInput>
+    /**
+     * Choose, which SupplierSiteEvidenceRequirement to update.
+     */
+    where: SupplierSiteEvidenceRequirementWhereUniqueInput
+  }
+
+  /**
+   * SupplierSiteEvidenceRequirement updateMany
+   */
+  export type SupplierSiteEvidenceRequirementUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SupplierSiteEvidenceRequirements.
+     */
+    data: XOR<SupplierSiteEvidenceRequirementUpdateManyMutationInput, SupplierSiteEvidenceRequirementUncheckedUpdateManyInput>
+    /**
+     * Filter which SupplierSiteEvidenceRequirements to update
+     */
+    where?: SupplierSiteEvidenceRequirementWhereInput
+    /**
+     * Limit how many SupplierSiteEvidenceRequirements to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SupplierSiteEvidenceRequirement updateManyAndReturn
+   */
+  export type SupplierSiteEvidenceRequirementUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplierSiteEvidenceRequirement
+     */
+    select?: SupplierSiteEvidenceRequirementSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplierSiteEvidenceRequirement
+     */
+    omit?: SupplierSiteEvidenceRequirementOmit<ExtArgs> | null
+    /**
+     * The data used to update SupplierSiteEvidenceRequirements.
+     */
+    data: XOR<SupplierSiteEvidenceRequirementUpdateManyMutationInput, SupplierSiteEvidenceRequirementUncheckedUpdateManyInput>
+    /**
+     * Filter which SupplierSiteEvidenceRequirements to update
+     */
+    where?: SupplierSiteEvidenceRequirementWhereInput
+    /**
+     * Limit how many SupplierSiteEvidenceRequirements to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierSiteEvidenceRequirementIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SupplierSiteEvidenceRequirement upsert
+   */
+  export type SupplierSiteEvidenceRequirementUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplierSiteEvidenceRequirement
+     */
+    select?: SupplierSiteEvidenceRequirementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplierSiteEvidenceRequirement
+     */
+    omit?: SupplierSiteEvidenceRequirementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierSiteEvidenceRequirementInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SupplierSiteEvidenceRequirement to update in case it exists.
+     */
+    where: SupplierSiteEvidenceRequirementWhereUniqueInput
+    /**
+     * In case the SupplierSiteEvidenceRequirement found by the `where` argument doesn't exist, create a new SupplierSiteEvidenceRequirement with this data.
+     */
+    create: XOR<SupplierSiteEvidenceRequirementCreateInput, SupplierSiteEvidenceRequirementUncheckedCreateInput>
+    /**
+     * In case the SupplierSiteEvidenceRequirement was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SupplierSiteEvidenceRequirementUpdateInput, SupplierSiteEvidenceRequirementUncheckedUpdateInput>
+  }
+
+  /**
+   * SupplierSiteEvidenceRequirement delete
+   */
+  export type SupplierSiteEvidenceRequirementDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplierSiteEvidenceRequirement
+     */
+    select?: SupplierSiteEvidenceRequirementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplierSiteEvidenceRequirement
+     */
+    omit?: SupplierSiteEvidenceRequirementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierSiteEvidenceRequirementInclude<ExtArgs> | null
+    /**
+     * Filter which SupplierSiteEvidenceRequirement to delete.
+     */
+    where: SupplierSiteEvidenceRequirementWhereUniqueInput
+  }
+
+  /**
+   * SupplierSiteEvidenceRequirement deleteMany
+   */
+  export type SupplierSiteEvidenceRequirementDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SupplierSiteEvidenceRequirements to delete
+     */
+    where?: SupplierSiteEvidenceRequirementWhereInput
+    /**
+     * Limit how many SupplierSiteEvidenceRequirements to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * SupplierSiteEvidenceRequirement.evidenceVersion
+   */
+  export type SupplierSiteEvidenceRequirement$evidenceVersionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplyEvidenceVersion
+     */
+    select?: SupplyEvidenceVersionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplyEvidenceVersion
+     */
+    omit?: SupplyEvidenceVersionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplyEvidenceVersionInclude<ExtArgs> | null
+    where?: SupplyEvidenceVersionWhereInput
+  }
+
+  /**
+   * SupplierSiteEvidenceRequirement without action
+   */
+  export type SupplierSiteEvidenceRequirementDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplierSiteEvidenceRequirement
+     */
+    select?: SupplierSiteEvidenceRequirementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplierSiteEvidenceRequirement
+     */
+    omit?: SupplierSiteEvidenceRequirementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierSiteEvidenceRequirementInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ItemSupplyEvidenceRequirement
+   */
+
+  export type AggregateItemSupplyEvidenceRequirement = {
+    _count: ItemSupplyEvidenceRequirementCountAggregateOutputType | null
+    _avg: ItemSupplyEvidenceRequirementAvgAggregateOutputType | null
+    _sum: ItemSupplyEvidenceRequirementSumAggregateOutputType | null
+    _min: ItemSupplyEvidenceRequirementMinAggregateOutputType | null
+    _max: ItemSupplyEvidenceRequirementMaxAggregateOutputType | null
+  }
+
+  export type ItemSupplyEvidenceRequirementAvgAggregateOutputType = {
+    id: number | null
+    companyId: number | null
+    supplierSiteId: number | null
+    approvalId: number | null
+    evidenceVersionId: number | null
+  }
+
+  export type ItemSupplyEvidenceRequirementSumAggregateOutputType = {
+    id: number | null
+    companyId: number | null
+    supplierSiteId: number | null
+    approvalId: number | null
+    evidenceVersionId: number | null
+  }
+
+  export type ItemSupplyEvidenceRequirementMinAggregateOutputType = {
+    id: number | null
+    companyId: number | null
+    supplierSiteId: number | null
+    approvalId: number | null
+    evidenceType: string | null
+    evidenceVersionId: number | null
+  }
+
+  export type ItemSupplyEvidenceRequirementMaxAggregateOutputType = {
+    id: number | null
+    companyId: number | null
+    supplierSiteId: number | null
+    approvalId: number | null
+    evidenceType: string | null
+    evidenceVersionId: number | null
+  }
+
+  export type ItemSupplyEvidenceRequirementCountAggregateOutputType = {
+    id: number
+    companyId: number
+    supplierSiteId: number
+    approvalId: number
+    evidenceType: number
+    evidenceVersionId: number
+    _all: number
+  }
+
+
+  export type ItemSupplyEvidenceRequirementAvgAggregateInputType = {
+    id?: true
+    companyId?: true
+    supplierSiteId?: true
+    approvalId?: true
+    evidenceVersionId?: true
+  }
+
+  export type ItemSupplyEvidenceRequirementSumAggregateInputType = {
+    id?: true
+    companyId?: true
+    supplierSiteId?: true
+    approvalId?: true
+    evidenceVersionId?: true
+  }
+
+  export type ItemSupplyEvidenceRequirementMinAggregateInputType = {
+    id?: true
+    companyId?: true
+    supplierSiteId?: true
+    approvalId?: true
+    evidenceType?: true
+    evidenceVersionId?: true
+  }
+
+  export type ItemSupplyEvidenceRequirementMaxAggregateInputType = {
+    id?: true
+    companyId?: true
+    supplierSiteId?: true
+    approvalId?: true
+    evidenceType?: true
+    evidenceVersionId?: true
+  }
+
+  export type ItemSupplyEvidenceRequirementCountAggregateInputType = {
+    id?: true
+    companyId?: true
+    supplierSiteId?: true
+    approvalId?: true
+    evidenceType?: true
+    evidenceVersionId?: true
+    _all?: true
+  }
+
+  export type ItemSupplyEvidenceRequirementAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ItemSupplyEvidenceRequirement to aggregate.
+     */
+    where?: ItemSupplyEvidenceRequirementWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ItemSupplyEvidenceRequirements to fetch.
+     */
+    orderBy?: ItemSupplyEvidenceRequirementOrderByWithRelationInput | ItemSupplyEvidenceRequirementOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ItemSupplyEvidenceRequirementWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ItemSupplyEvidenceRequirements from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ItemSupplyEvidenceRequirements.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ItemSupplyEvidenceRequirements
+    **/
+    _count?: true | ItemSupplyEvidenceRequirementCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ItemSupplyEvidenceRequirementAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ItemSupplyEvidenceRequirementSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ItemSupplyEvidenceRequirementMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ItemSupplyEvidenceRequirementMaxAggregateInputType
+  }
+
+  export type GetItemSupplyEvidenceRequirementAggregateType<T extends ItemSupplyEvidenceRequirementAggregateArgs> = {
+        [P in keyof T & keyof AggregateItemSupplyEvidenceRequirement]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateItemSupplyEvidenceRequirement[P]>
+      : GetScalarType<T[P], AggregateItemSupplyEvidenceRequirement[P]>
+  }
+
+
+
+
+  export type ItemSupplyEvidenceRequirementGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ItemSupplyEvidenceRequirementWhereInput
+    orderBy?: ItemSupplyEvidenceRequirementOrderByWithAggregationInput | ItemSupplyEvidenceRequirementOrderByWithAggregationInput[]
+    by: ItemSupplyEvidenceRequirementScalarFieldEnum[] | ItemSupplyEvidenceRequirementScalarFieldEnum
+    having?: ItemSupplyEvidenceRequirementScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ItemSupplyEvidenceRequirementCountAggregateInputType | true
+    _avg?: ItemSupplyEvidenceRequirementAvgAggregateInputType
+    _sum?: ItemSupplyEvidenceRequirementSumAggregateInputType
+    _min?: ItemSupplyEvidenceRequirementMinAggregateInputType
+    _max?: ItemSupplyEvidenceRequirementMaxAggregateInputType
+  }
+
+  export type ItemSupplyEvidenceRequirementGroupByOutputType = {
+    id: number
+    companyId: number
+    supplierSiteId: number
+    approvalId: number
+    evidenceType: string
+    evidenceVersionId: number | null
+    _count: ItemSupplyEvidenceRequirementCountAggregateOutputType | null
+    _avg: ItemSupplyEvidenceRequirementAvgAggregateOutputType | null
+    _sum: ItemSupplyEvidenceRequirementSumAggregateOutputType | null
+    _min: ItemSupplyEvidenceRequirementMinAggregateOutputType | null
+    _max: ItemSupplyEvidenceRequirementMaxAggregateOutputType | null
+  }
+
+  type GetItemSupplyEvidenceRequirementGroupByPayload<T extends ItemSupplyEvidenceRequirementGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ItemSupplyEvidenceRequirementGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ItemSupplyEvidenceRequirementGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ItemSupplyEvidenceRequirementGroupByOutputType[P]>
+            : GetScalarType<T[P], ItemSupplyEvidenceRequirementGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ItemSupplyEvidenceRequirementSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    supplierSiteId?: boolean
+    approvalId?: boolean
+    evidenceType?: boolean
+    evidenceVersionId?: boolean
+    approval?: boolean | ItemSupplyApprovalDefaultArgs<ExtArgs>
+    evidenceVersion?: boolean | ItemSupplyEvidenceRequirement$evidenceVersionArgs<ExtArgs>
+  }, ExtArgs["result"]["itemSupplyEvidenceRequirement"]>
+
+  export type ItemSupplyEvidenceRequirementSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    supplierSiteId?: boolean
+    approvalId?: boolean
+    evidenceType?: boolean
+    evidenceVersionId?: boolean
+    approval?: boolean | ItemSupplyApprovalDefaultArgs<ExtArgs>
+    evidenceVersion?: boolean | ItemSupplyEvidenceRequirement$evidenceVersionArgs<ExtArgs>
+  }, ExtArgs["result"]["itemSupplyEvidenceRequirement"]>
+
+  export type ItemSupplyEvidenceRequirementSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    companyId?: boolean
+    supplierSiteId?: boolean
+    approvalId?: boolean
+    evidenceType?: boolean
+    evidenceVersionId?: boolean
+    approval?: boolean | ItemSupplyApprovalDefaultArgs<ExtArgs>
+    evidenceVersion?: boolean | ItemSupplyEvidenceRequirement$evidenceVersionArgs<ExtArgs>
+  }, ExtArgs["result"]["itemSupplyEvidenceRequirement"]>
+
+  export type ItemSupplyEvidenceRequirementSelectScalar = {
+    id?: boolean
+    companyId?: boolean
+    supplierSiteId?: boolean
+    approvalId?: boolean
+    evidenceType?: boolean
+    evidenceVersionId?: boolean
+  }
+
+  export type ItemSupplyEvidenceRequirementOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "companyId" | "supplierSiteId" | "approvalId" | "evidenceType" | "evidenceVersionId", ExtArgs["result"]["itemSupplyEvidenceRequirement"]>
+  export type ItemSupplyEvidenceRequirementInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    approval?: boolean | ItemSupplyApprovalDefaultArgs<ExtArgs>
+    evidenceVersion?: boolean | ItemSupplyEvidenceRequirement$evidenceVersionArgs<ExtArgs>
+  }
+  export type ItemSupplyEvidenceRequirementIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    approval?: boolean | ItemSupplyApprovalDefaultArgs<ExtArgs>
+    evidenceVersion?: boolean | ItemSupplyEvidenceRequirement$evidenceVersionArgs<ExtArgs>
+  }
+  export type ItemSupplyEvidenceRequirementIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    approval?: boolean | ItemSupplyApprovalDefaultArgs<ExtArgs>
+    evidenceVersion?: boolean | ItemSupplyEvidenceRequirement$evidenceVersionArgs<ExtArgs>
+  }
+
+  export type $ItemSupplyEvidenceRequirementPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ItemSupplyEvidenceRequirement"
+    objects: {
+      approval: Prisma.$ItemSupplyApprovalPayload<ExtArgs>
+      evidenceVersion: Prisma.$SupplyEvidenceVersionPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      companyId: number
+      supplierSiteId: number
+      approvalId: number
+      evidenceType: string
+      evidenceVersionId: number | null
+    }, ExtArgs["result"]["itemSupplyEvidenceRequirement"]>
+    composites: {}
+  }
+
+  type ItemSupplyEvidenceRequirementGetPayload<S extends boolean | null | undefined | ItemSupplyEvidenceRequirementDefaultArgs> = $Result.GetResult<Prisma.$ItemSupplyEvidenceRequirementPayload, S>
+
+  type ItemSupplyEvidenceRequirementCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ItemSupplyEvidenceRequirementFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ItemSupplyEvidenceRequirementCountAggregateInputType | true
+    }
+
+  export interface ItemSupplyEvidenceRequirementDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ItemSupplyEvidenceRequirement'], meta: { name: 'ItemSupplyEvidenceRequirement' } }
+    /**
+     * Find zero or one ItemSupplyEvidenceRequirement that matches the filter.
+     * @param {ItemSupplyEvidenceRequirementFindUniqueArgs} args - Arguments to find a ItemSupplyEvidenceRequirement
+     * @example
+     * // Get one ItemSupplyEvidenceRequirement
+     * const itemSupplyEvidenceRequirement = await prisma.itemSupplyEvidenceRequirement.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ItemSupplyEvidenceRequirementFindUniqueArgs>(args: SelectSubset<T, ItemSupplyEvidenceRequirementFindUniqueArgs<ExtArgs>>): Prisma__ItemSupplyEvidenceRequirementClient<$Result.GetResult<Prisma.$ItemSupplyEvidenceRequirementPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ItemSupplyEvidenceRequirement that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ItemSupplyEvidenceRequirementFindUniqueOrThrowArgs} args - Arguments to find a ItemSupplyEvidenceRequirement
+     * @example
+     * // Get one ItemSupplyEvidenceRequirement
+     * const itemSupplyEvidenceRequirement = await prisma.itemSupplyEvidenceRequirement.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ItemSupplyEvidenceRequirementFindUniqueOrThrowArgs>(args: SelectSubset<T, ItemSupplyEvidenceRequirementFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ItemSupplyEvidenceRequirementClient<$Result.GetResult<Prisma.$ItemSupplyEvidenceRequirementPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ItemSupplyEvidenceRequirement that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ItemSupplyEvidenceRequirementFindFirstArgs} args - Arguments to find a ItemSupplyEvidenceRequirement
+     * @example
+     * // Get one ItemSupplyEvidenceRequirement
+     * const itemSupplyEvidenceRequirement = await prisma.itemSupplyEvidenceRequirement.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ItemSupplyEvidenceRequirementFindFirstArgs>(args?: SelectSubset<T, ItemSupplyEvidenceRequirementFindFirstArgs<ExtArgs>>): Prisma__ItemSupplyEvidenceRequirementClient<$Result.GetResult<Prisma.$ItemSupplyEvidenceRequirementPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ItemSupplyEvidenceRequirement that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ItemSupplyEvidenceRequirementFindFirstOrThrowArgs} args - Arguments to find a ItemSupplyEvidenceRequirement
+     * @example
+     * // Get one ItemSupplyEvidenceRequirement
+     * const itemSupplyEvidenceRequirement = await prisma.itemSupplyEvidenceRequirement.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ItemSupplyEvidenceRequirementFindFirstOrThrowArgs>(args?: SelectSubset<T, ItemSupplyEvidenceRequirementFindFirstOrThrowArgs<ExtArgs>>): Prisma__ItemSupplyEvidenceRequirementClient<$Result.GetResult<Prisma.$ItemSupplyEvidenceRequirementPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ItemSupplyEvidenceRequirements that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ItemSupplyEvidenceRequirementFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ItemSupplyEvidenceRequirements
+     * const itemSupplyEvidenceRequirements = await prisma.itemSupplyEvidenceRequirement.findMany()
+     * 
+     * // Get first 10 ItemSupplyEvidenceRequirements
+     * const itemSupplyEvidenceRequirements = await prisma.itemSupplyEvidenceRequirement.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const itemSupplyEvidenceRequirementWithIdOnly = await prisma.itemSupplyEvidenceRequirement.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ItemSupplyEvidenceRequirementFindManyArgs>(args?: SelectSubset<T, ItemSupplyEvidenceRequirementFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ItemSupplyEvidenceRequirementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ItemSupplyEvidenceRequirement.
+     * @param {ItemSupplyEvidenceRequirementCreateArgs} args - Arguments to create a ItemSupplyEvidenceRequirement.
+     * @example
+     * // Create one ItemSupplyEvidenceRequirement
+     * const ItemSupplyEvidenceRequirement = await prisma.itemSupplyEvidenceRequirement.create({
+     *   data: {
+     *     // ... data to create a ItemSupplyEvidenceRequirement
+     *   }
+     * })
+     * 
+     */
+    create<T extends ItemSupplyEvidenceRequirementCreateArgs>(args: SelectSubset<T, ItemSupplyEvidenceRequirementCreateArgs<ExtArgs>>): Prisma__ItemSupplyEvidenceRequirementClient<$Result.GetResult<Prisma.$ItemSupplyEvidenceRequirementPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ItemSupplyEvidenceRequirements.
+     * @param {ItemSupplyEvidenceRequirementCreateManyArgs} args - Arguments to create many ItemSupplyEvidenceRequirements.
+     * @example
+     * // Create many ItemSupplyEvidenceRequirements
+     * const itemSupplyEvidenceRequirement = await prisma.itemSupplyEvidenceRequirement.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ItemSupplyEvidenceRequirementCreateManyArgs>(args?: SelectSubset<T, ItemSupplyEvidenceRequirementCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ItemSupplyEvidenceRequirements and returns the data saved in the database.
+     * @param {ItemSupplyEvidenceRequirementCreateManyAndReturnArgs} args - Arguments to create many ItemSupplyEvidenceRequirements.
+     * @example
+     * // Create many ItemSupplyEvidenceRequirements
+     * const itemSupplyEvidenceRequirement = await prisma.itemSupplyEvidenceRequirement.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ItemSupplyEvidenceRequirements and only return the `id`
+     * const itemSupplyEvidenceRequirementWithIdOnly = await prisma.itemSupplyEvidenceRequirement.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ItemSupplyEvidenceRequirementCreateManyAndReturnArgs>(args?: SelectSubset<T, ItemSupplyEvidenceRequirementCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ItemSupplyEvidenceRequirementPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ItemSupplyEvidenceRequirement.
+     * @param {ItemSupplyEvidenceRequirementDeleteArgs} args - Arguments to delete one ItemSupplyEvidenceRequirement.
+     * @example
+     * // Delete one ItemSupplyEvidenceRequirement
+     * const ItemSupplyEvidenceRequirement = await prisma.itemSupplyEvidenceRequirement.delete({
+     *   where: {
+     *     // ... filter to delete one ItemSupplyEvidenceRequirement
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ItemSupplyEvidenceRequirementDeleteArgs>(args: SelectSubset<T, ItemSupplyEvidenceRequirementDeleteArgs<ExtArgs>>): Prisma__ItemSupplyEvidenceRequirementClient<$Result.GetResult<Prisma.$ItemSupplyEvidenceRequirementPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ItemSupplyEvidenceRequirement.
+     * @param {ItemSupplyEvidenceRequirementUpdateArgs} args - Arguments to update one ItemSupplyEvidenceRequirement.
+     * @example
+     * // Update one ItemSupplyEvidenceRequirement
+     * const itemSupplyEvidenceRequirement = await prisma.itemSupplyEvidenceRequirement.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ItemSupplyEvidenceRequirementUpdateArgs>(args: SelectSubset<T, ItemSupplyEvidenceRequirementUpdateArgs<ExtArgs>>): Prisma__ItemSupplyEvidenceRequirementClient<$Result.GetResult<Prisma.$ItemSupplyEvidenceRequirementPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ItemSupplyEvidenceRequirements.
+     * @param {ItemSupplyEvidenceRequirementDeleteManyArgs} args - Arguments to filter ItemSupplyEvidenceRequirements to delete.
+     * @example
+     * // Delete a few ItemSupplyEvidenceRequirements
+     * const { count } = await prisma.itemSupplyEvidenceRequirement.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ItemSupplyEvidenceRequirementDeleteManyArgs>(args?: SelectSubset<T, ItemSupplyEvidenceRequirementDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ItemSupplyEvidenceRequirements.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ItemSupplyEvidenceRequirementUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ItemSupplyEvidenceRequirements
+     * const itemSupplyEvidenceRequirement = await prisma.itemSupplyEvidenceRequirement.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ItemSupplyEvidenceRequirementUpdateManyArgs>(args: SelectSubset<T, ItemSupplyEvidenceRequirementUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ItemSupplyEvidenceRequirements and returns the data updated in the database.
+     * @param {ItemSupplyEvidenceRequirementUpdateManyAndReturnArgs} args - Arguments to update many ItemSupplyEvidenceRequirements.
+     * @example
+     * // Update many ItemSupplyEvidenceRequirements
+     * const itemSupplyEvidenceRequirement = await prisma.itemSupplyEvidenceRequirement.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ItemSupplyEvidenceRequirements and only return the `id`
+     * const itemSupplyEvidenceRequirementWithIdOnly = await prisma.itemSupplyEvidenceRequirement.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ItemSupplyEvidenceRequirementUpdateManyAndReturnArgs>(args: SelectSubset<T, ItemSupplyEvidenceRequirementUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ItemSupplyEvidenceRequirementPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ItemSupplyEvidenceRequirement.
+     * @param {ItemSupplyEvidenceRequirementUpsertArgs} args - Arguments to update or create a ItemSupplyEvidenceRequirement.
+     * @example
+     * // Update or create a ItemSupplyEvidenceRequirement
+     * const itemSupplyEvidenceRequirement = await prisma.itemSupplyEvidenceRequirement.upsert({
+     *   create: {
+     *     // ... data to create a ItemSupplyEvidenceRequirement
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ItemSupplyEvidenceRequirement we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ItemSupplyEvidenceRequirementUpsertArgs>(args: SelectSubset<T, ItemSupplyEvidenceRequirementUpsertArgs<ExtArgs>>): Prisma__ItemSupplyEvidenceRequirementClient<$Result.GetResult<Prisma.$ItemSupplyEvidenceRequirementPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ItemSupplyEvidenceRequirements.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ItemSupplyEvidenceRequirementCountArgs} args - Arguments to filter ItemSupplyEvidenceRequirements to count.
+     * @example
+     * // Count the number of ItemSupplyEvidenceRequirements
+     * const count = await prisma.itemSupplyEvidenceRequirement.count({
+     *   where: {
+     *     // ... the filter for the ItemSupplyEvidenceRequirements we want to count
+     *   }
+     * })
+    **/
+    count<T extends ItemSupplyEvidenceRequirementCountArgs>(
+      args?: Subset<T, ItemSupplyEvidenceRequirementCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ItemSupplyEvidenceRequirementCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ItemSupplyEvidenceRequirement.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ItemSupplyEvidenceRequirementAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ItemSupplyEvidenceRequirementAggregateArgs>(args: Subset<T, ItemSupplyEvidenceRequirementAggregateArgs>): Prisma.PrismaPromise<GetItemSupplyEvidenceRequirementAggregateType<T>>
+
+    /**
+     * Group by ItemSupplyEvidenceRequirement.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ItemSupplyEvidenceRequirementGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ItemSupplyEvidenceRequirementGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ItemSupplyEvidenceRequirementGroupByArgs['orderBy'] }
+        : { orderBy?: ItemSupplyEvidenceRequirementGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ItemSupplyEvidenceRequirementGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetItemSupplyEvidenceRequirementGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ItemSupplyEvidenceRequirement model
+   */
+  readonly fields: ItemSupplyEvidenceRequirementFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ItemSupplyEvidenceRequirement.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ItemSupplyEvidenceRequirementClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    approval<T extends ItemSupplyApprovalDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ItemSupplyApprovalDefaultArgs<ExtArgs>>): Prisma__ItemSupplyApprovalClient<$Result.GetResult<Prisma.$ItemSupplyApprovalPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    evidenceVersion<T extends ItemSupplyEvidenceRequirement$evidenceVersionArgs<ExtArgs> = {}>(args?: Subset<T, ItemSupplyEvidenceRequirement$evidenceVersionArgs<ExtArgs>>): Prisma__SupplyEvidenceVersionClient<$Result.GetResult<Prisma.$SupplyEvidenceVersionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ItemSupplyEvidenceRequirement model
+   */
+  interface ItemSupplyEvidenceRequirementFieldRefs {
+    readonly id: FieldRef<"ItemSupplyEvidenceRequirement", 'Int'>
+    readonly companyId: FieldRef<"ItemSupplyEvidenceRequirement", 'Int'>
+    readonly supplierSiteId: FieldRef<"ItemSupplyEvidenceRequirement", 'Int'>
+    readonly approvalId: FieldRef<"ItemSupplyEvidenceRequirement", 'Int'>
+    readonly evidenceType: FieldRef<"ItemSupplyEvidenceRequirement", 'String'>
+    readonly evidenceVersionId: FieldRef<"ItemSupplyEvidenceRequirement", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ItemSupplyEvidenceRequirement findUnique
+   */
+  export type ItemSupplyEvidenceRequirementFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSupplyEvidenceRequirement
+     */
+    select?: ItemSupplyEvidenceRequirementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSupplyEvidenceRequirement
+     */
+    omit?: ItemSupplyEvidenceRequirementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSupplyEvidenceRequirementInclude<ExtArgs> | null
+    /**
+     * Filter, which ItemSupplyEvidenceRequirement to fetch.
+     */
+    where: ItemSupplyEvidenceRequirementWhereUniqueInput
+  }
+
+  /**
+   * ItemSupplyEvidenceRequirement findUniqueOrThrow
+   */
+  export type ItemSupplyEvidenceRequirementFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSupplyEvidenceRequirement
+     */
+    select?: ItemSupplyEvidenceRequirementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSupplyEvidenceRequirement
+     */
+    omit?: ItemSupplyEvidenceRequirementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSupplyEvidenceRequirementInclude<ExtArgs> | null
+    /**
+     * Filter, which ItemSupplyEvidenceRequirement to fetch.
+     */
+    where: ItemSupplyEvidenceRequirementWhereUniqueInput
+  }
+
+  /**
+   * ItemSupplyEvidenceRequirement findFirst
+   */
+  export type ItemSupplyEvidenceRequirementFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSupplyEvidenceRequirement
+     */
+    select?: ItemSupplyEvidenceRequirementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSupplyEvidenceRequirement
+     */
+    omit?: ItemSupplyEvidenceRequirementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSupplyEvidenceRequirementInclude<ExtArgs> | null
+    /**
+     * Filter, which ItemSupplyEvidenceRequirement to fetch.
+     */
+    where?: ItemSupplyEvidenceRequirementWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ItemSupplyEvidenceRequirements to fetch.
+     */
+    orderBy?: ItemSupplyEvidenceRequirementOrderByWithRelationInput | ItemSupplyEvidenceRequirementOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ItemSupplyEvidenceRequirements.
+     */
+    cursor?: ItemSupplyEvidenceRequirementWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ItemSupplyEvidenceRequirements from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ItemSupplyEvidenceRequirements.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ItemSupplyEvidenceRequirements.
+     */
+    distinct?: ItemSupplyEvidenceRequirementScalarFieldEnum | ItemSupplyEvidenceRequirementScalarFieldEnum[]
+  }
+
+  /**
+   * ItemSupplyEvidenceRequirement findFirstOrThrow
+   */
+  export type ItemSupplyEvidenceRequirementFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSupplyEvidenceRequirement
+     */
+    select?: ItemSupplyEvidenceRequirementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSupplyEvidenceRequirement
+     */
+    omit?: ItemSupplyEvidenceRequirementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSupplyEvidenceRequirementInclude<ExtArgs> | null
+    /**
+     * Filter, which ItemSupplyEvidenceRequirement to fetch.
+     */
+    where?: ItemSupplyEvidenceRequirementWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ItemSupplyEvidenceRequirements to fetch.
+     */
+    orderBy?: ItemSupplyEvidenceRequirementOrderByWithRelationInput | ItemSupplyEvidenceRequirementOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ItemSupplyEvidenceRequirements.
+     */
+    cursor?: ItemSupplyEvidenceRequirementWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ItemSupplyEvidenceRequirements from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ItemSupplyEvidenceRequirements.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ItemSupplyEvidenceRequirements.
+     */
+    distinct?: ItemSupplyEvidenceRequirementScalarFieldEnum | ItemSupplyEvidenceRequirementScalarFieldEnum[]
+  }
+
+  /**
+   * ItemSupplyEvidenceRequirement findMany
+   */
+  export type ItemSupplyEvidenceRequirementFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSupplyEvidenceRequirement
+     */
+    select?: ItemSupplyEvidenceRequirementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSupplyEvidenceRequirement
+     */
+    omit?: ItemSupplyEvidenceRequirementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSupplyEvidenceRequirementInclude<ExtArgs> | null
+    /**
+     * Filter, which ItemSupplyEvidenceRequirements to fetch.
+     */
+    where?: ItemSupplyEvidenceRequirementWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ItemSupplyEvidenceRequirements to fetch.
+     */
+    orderBy?: ItemSupplyEvidenceRequirementOrderByWithRelationInput | ItemSupplyEvidenceRequirementOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ItemSupplyEvidenceRequirements.
+     */
+    cursor?: ItemSupplyEvidenceRequirementWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ItemSupplyEvidenceRequirements from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ItemSupplyEvidenceRequirements.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ItemSupplyEvidenceRequirements.
+     */
+    distinct?: ItemSupplyEvidenceRequirementScalarFieldEnum | ItemSupplyEvidenceRequirementScalarFieldEnum[]
+  }
+
+  /**
+   * ItemSupplyEvidenceRequirement create
+   */
+  export type ItemSupplyEvidenceRequirementCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSupplyEvidenceRequirement
+     */
+    select?: ItemSupplyEvidenceRequirementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSupplyEvidenceRequirement
+     */
+    omit?: ItemSupplyEvidenceRequirementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSupplyEvidenceRequirementInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ItemSupplyEvidenceRequirement.
+     */
+    data: XOR<ItemSupplyEvidenceRequirementCreateInput, ItemSupplyEvidenceRequirementUncheckedCreateInput>
+  }
+
+  /**
+   * ItemSupplyEvidenceRequirement createMany
+   */
+  export type ItemSupplyEvidenceRequirementCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ItemSupplyEvidenceRequirements.
+     */
+    data: ItemSupplyEvidenceRequirementCreateManyInput | ItemSupplyEvidenceRequirementCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ItemSupplyEvidenceRequirement createManyAndReturn
+   */
+  export type ItemSupplyEvidenceRequirementCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSupplyEvidenceRequirement
+     */
+    select?: ItemSupplyEvidenceRequirementSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSupplyEvidenceRequirement
+     */
+    omit?: ItemSupplyEvidenceRequirementOmit<ExtArgs> | null
+    /**
+     * The data used to create many ItemSupplyEvidenceRequirements.
+     */
+    data: ItemSupplyEvidenceRequirementCreateManyInput | ItemSupplyEvidenceRequirementCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSupplyEvidenceRequirementIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ItemSupplyEvidenceRequirement update
+   */
+  export type ItemSupplyEvidenceRequirementUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSupplyEvidenceRequirement
+     */
+    select?: ItemSupplyEvidenceRequirementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSupplyEvidenceRequirement
+     */
+    omit?: ItemSupplyEvidenceRequirementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSupplyEvidenceRequirementInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ItemSupplyEvidenceRequirement.
+     */
+    data: XOR<ItemSupplyEvidenceRequirementUpdateInput, ItemSupplyEvidenceRequirementUncheckedUpdateInput>
+    /**
+     * Choose, which ItemSupplyEvidenceRequirement to update.
+     */
+    where: ItemSupplyEvidenceRequirementWhereUniqueInput
+  }
+
+  /**
+   * ItemSupplyEvidenceRequirement updateMany
+   */
+  export type ItemSupplyEvidenceRequirementUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ItemSupplyEvidenceRequirements.
+     */
+    data: XOR<ItemSupplyEvidenceRequirementUpdateManyMutationInput, ItemSupplyEvidenceRequirementUncheckedUpdateManyInput>
+    /**
+     * Filter which ItemSupplyEvidenceRequirements to update
+     */
+    where?: ItemSupplyEvidenceRequirementWhereInput
+    /**
+     * Limit how many ItemSupplyEvidenceRequirements to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ItemSupplyEvidenceRequirement updateManyAndReturn
+   */
+  export type ItemSupplyEvidenceRequirementUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSupplyEvidenceRequirement
+     */
+    select?: ItemSupplyEvidenceRequirementSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSupplyEvidenceRequirement
+     */
+    omit?: ItemSupplyEvidenceRequirementOmit<ExtArgs> | null
+    /**
+     * The data used to update ItemSupplyEvidenceRequirements.
+     */
+    data: XOR<ItemSupplyEvidenceRequirementUpdateManyMutationInput, ItemSupplyEvidenceRequirementUncheckedUpdateManyInput>
+    /**
+     * Filter which ItemSupplyEvidenceRequirements to update
+     */
+    where?: ItemSupplyEvidenceRequirementWhereInput
+    /**
+     * Limit how many ItemSupplyEvidenceRequirements to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSupplyEvidenceRequirementIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ItemSupplyEvidenceRequirement upsert
+   */
+  export type ItemSupplyEvidenceRequirementUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSupplyEvidenceRequirement
+     */
+    select?: ItemSupplyEvidenceRequirementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSupplyEvidenceRequirement
+     */
+    omit?: ItemSupplyEvidenceRequirementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSupplyEvidenceRequirementInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ItemSupplyEvidenceRequirement to update in case it exists.
+     */
+    where: ItemSupplyEvidenceRequirementWhereUniqueInput
+    /**
+     * In case the ItemSupplyEvidenceRequirement found by the `where` argument doesn't exist, create a new ItemSupplyEvidenceRequirement with this data.
+     */
+    create: XOR<ItemSupplyEvidenceRequirementCreateInput, ItemSupplyEvidenceRequirementUncheckedCreateInput>
+    /**
+     * In case the ItemSupplyEvidenceRequirement was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ItemSupplyEvidenceRequirementUpdateInput, ItemSupplyEvidenceRequirementUncheckedUpdateInput>
+  }
+
+  /**
+   * ItemSupplyEvidenceRequirement delete
+   */
+  export type ItemSupplyEvidenceRequirementDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSupplyEvidenceRequirement
+     */
+    select?: ItemSupplyEvidenceRequirementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSupplyEvidenceRequirement
+     */
+    omit?: ItemSupplyEvidenceRequirementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSupplyEvidenceRequirementInclude<ExtArgs> | null
+    /**
+     * Filter which ItemSupplyEvidenceRequirement to delete.
+     */
+    where: ItemSupplyEvidenceRequirementWhereUniqueInput
+  }
+
+  /**
+   * ItemSupplyEvidenceRequirement deleteMany
+   */
+  export type ItemSupplyEvidenceRequirementDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ItemSupplyEvidenceRequirements to delete
+     */
+    where?: ItemSupplyEvidenceRequirementWhereInput
+    /**
+     * Limit how many ItemSupplyEvidenceRequirements to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ItemSupplyEvidenceRequirement.evidenceVersion
+   */
+  export type ItemSupplyEvidenceRequirement$evidenceVersionArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplyEvidenceVersion
+     */
+    select?: SupplyEvidenceVersionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplyEvidenceVersion
+     */
+    omit?: SupplyEvidenceVersionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplyEvidenceVersionInclude<ExtArgs> | null
+    where?: SupplyEvidenceVersionWhereInput
+  }
+
+  /**
+   * ItemSupplyEvidenceRequirement without action
+   */
+  export type ItemSupplyEvidenceRequirementDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ItemSupplyEvidenceRequirement
+     */
+    select?: ItemSupplyEvidenceRequirementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ItemSupplyEvidenceRequirement
+     */
+    omit?: ItemSupplyEvidenceRequirementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ItemSupplyEvidenceRequirementInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -16125,6 +24221,106 @@ export namespace Prisma {
   };
 
   export type NutritionalInfoScalarFieldEnum = (typeof NutritionalInfoScalarFieldEnum)[keyof typeof NutritionalInfoScalarFieldEnum]
+
+
+  export const ItemSpecificationRevisionScalarFieldEnum: {
+    id: 'id',
+    companyId: 'companyId',
+    itemId: 'itemId',
+    revision: 'revision',
+    notes: 'notes',
+    createdAt: 'createdAt'
+  };
+
+  export type ItemSpecificationRevisionScalarFieldEnum = (typeof ItemSpecificationRevisionScalarFieldEnum)[keyof typeof ItemSpecificationRevisionScalarFieldEnum]
+
+
+  export const SupplierSiteApprovalScalarFieldEnum: {
+    id: 'id',
+    companyId: 'companyId',
+    manufacturingSiteId: 'manufacturingSiteId',
+    supplierSiteId: 'supplierSiteId',
+    status: 'status',
+    validFrom: 'validFrom',
+    validUntil: 'validUntil',
+    submittedById: 'submittedById',
+    submittedAt: 'submittedAt',
+    decidedById: 'decidedById',
+    decidedAt: 'decidedAt',
+    decisionReason: 'decisionReason',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type SupplierSiteApprovalScalarFieldEnum = (typeof SupplierSiteApprovalScalarFieldEnum)[keyof typeof SupplierSiteApprovalScalarFieldEnum]
+
+
+  export const ItemSupplyApprovalScalarFieldEnum: {
+    id: 'id',
+    companyId: 'companyId',
+    manufacturingSiteId: 'manufacturingSiteId',
+    supplierSiteId: 'supplierSiteId',
+    supplierSiteApprovalId: 'supplierSiteApprovalId',
+    itemSpecificationRevisionId: 'itemSpecificationRevisionId',
+    customerCompanyId: 'customerCompanyId',
+    status: 'status',
+    validFrom: 'validFrom',
+    validUntil: 'validUntil',
+    submittedById: 'submittedById',
+    submittedAt: 'submittedAt',
+    decidedById: 'decidedById',
+    decidedAt: 'decidedAt',
+    decisionReason: 'decisionReason',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type ItemSupplyApprovalScalarFieldEnum = (typeof ItemSupplyApprovalScalarFieldEnum)[keyof typeof ItemSupplyApprovalScalarFieldEnum]
+
+
+  export const SupplyEvidenceVersionScalarFieldEnum: {
+    id: 'id',
+    companyId: 'companyId',
+    supplierSiteId: 'supplierSiteId',
+    documentKey: 'documentKey',
+    version: 'version',
+    evidenceType: 'evidenceType',
+    reference: 'reference',
+    storageKey: 'storageKey',
+    validFrom: 'validFrom',
+    validUntil: 'validUntil',
+    status: 'status',
+    verifiedById: 'verifiedById',
+    verifiedAt: 'verifiedAt',
+    createdAt: 'createdAt'
+  };
+
+  export type SupplyEvidenceVersionScalarFieldEnum = (typeof SupplyEvidenceVersionScalarFieldEnum)[keyof typeof SupplyEvidenceVersionScalarFieldEnum]
+
+
+  export const SupplierSiteEvidenceRequirementScalarFieldEnum: {
+    id: 'id',
+    companyId: 'companyId',
+    manufacturingSiteId: 'manufacturingSiteId',
+    supplierSiteId: 'supplierSiteId',
+    approvalId: 'approvalId',
+    evidenceType: 'evidenceType',
+    evidenceVersionId: 'evidenceVersionId'
+  };
+
+  export type SupplierSiteEvidenceRequirementScalarFieldEnum = (typeof SupplierSiteEvidenceRequirementScalarFieldEnum)[keyof typeof SupplierSiteEvidenceRequirementScalarFieldEnum]
+
+
+  export const ItemSupplyEvidenceRequirementScalarFieldEnum: {
+    id: 'id',
+    companyId: 'companyId',
+    supplierSiteId: 'supplierSiteId',
+    approvalId: 'approvalId',
+    evidenceType: 'evidenceType',
+    evidenceVersionId: 'evidenceVersionId'
+  };
+
+  export type ItemSupplyEvidenceRequirementScalarFieldEnum = (typeof ItemSupplyEvidenceRequirementScalarFieldEnum)[keyof typeof ItemSupplyEvidenceRequirementScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -16315,6 +24511,34 @@ export namespace Prisma {
    */
   export type ListEnumRecipeStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RecipeStatus[]'>
     
+
+
+  /**
+   * Reference to a field of type 'SupplyApprovalStatus'
+   */
+  export type EnumSupplyApprovalStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SupplyApprovalStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'SupplyApprovalStatus[]'
+   */
+  export type ListEnumSupplyApprovalStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SupplyApprovalStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'SupplyEvidenceStatus'
+   */
+  export type EnumSupplyEvidenceStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SupplyEvidenceStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'SupplyEvidenceStatus[]'
+   */
+  export type ListEnumSupplyEvidenceStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SupplyEvidenceStatus[]'>
+    
   /**
    * Deep Input Types
    */
@@ -16341,6 +24565,7 @@ export namespace Prisma {
     isActive?: BoolFilter<"Item"> | boolean
     createdAt?: DateTimeFilter<"Item"> | Date | string
     updatedAt?: DateTimeFilter<"Item"> | Date | string
+    specificationRevisions?: ItemSpecificationRevisionListRelationFilter
     componentLines?: RecipeLineListRelationFilter
     outputRevisions?: RecipeRevisionListRelationFilter
     packagingLines?: ProductPackagingLineListRelationFilter
@@ -16364,6 +24589,7 @@ export namespace Prisma {
     isActive?: SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    specificationRevisions?: ItemSpecificationRevisionOrderByRelationAggregateInput
     componentLines?: RecipeLineOrderByRelationAggregateInput
     outputRevisions?: RecipeRevisionOrderByRelationAggregateInput
     packagingLines?: ProductPackagingLineOrderByRelationAggregateInput
@@ -16390,6 +24616,7 @@ export namespace Prisma {
     isActive?: BoolFilter<"Item"> | boolean
     createdAt?: DateTimeFilter<"Item"> | Date | string
     updatedAt?: DateTimeFilter<"Item"> | Date | string
+    specificationRevisions?: ItemSpecificationRevisionListRelationFilter
     componentLines?: RecipeLineListRelationFilter
     outputRevisions?: RecipeRevisionListRelationFilter
     packagingLines?: ProductPackagingLineListRelationFilter
@@ -17235,6 +25462,547 @@ export namespace Prisma {
     salt?: FloatWithAggregatesFilter<"NutritionalInfo"> | number
   }
 
+  export type ItemSpecificationRevisionWhereInput = {
+    AND?: ItemSpecificationRevisionWhereInput | ItemSpecificationRevisionWhereInput[]
+    OR?: ItemSpecificationRevisionWhereInput[]
+    NOT?: ItemSpecificationRevisionWhereInput | ItemSpecificationRevisionWhereInput[]
+    id?: IntFilter<"ItemSpecificationRevision"> | number
+    companyId?: IntFilter<"ItemSpecificationRevision"> | number
+    itemId?: IntFilter<"ItemSpecificationRevision"> | number
+    revision?: IntFilter<"ItemSpecificationRevision"> | number
+    notes?: StringNullableFilter<"ItemSpecificationRevision"> | string | null
+    createdAt?: DateTimeFilter<"ItemSpecificationRevision"> | Date | string
+    item?: XOR<ItemScalarRelationFilter, ItemWhereInput>
+    approvals?: ItemSupplyApprovalListRelationFilter
+  }
+
+  export type ItemSpecificationRevisionOrderByWithRelationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    itemId?: SortOrder
+    revision?: SortOrder
+    notes?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    item?: ItemOrderByWithRelationInput
+    approvals?: ItemSupplyApprovalOrderByRelationAggregateInput
+  }
+
+  export type ItemSpecificationRevisionWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    companyId_itemId_revision?: ItemSpecificationRevisionCompanyIdItemIdRevisionCompoundUniqueInput
+    companyId_id?: ItemSpecificationRevisionCompanyIdIdCompoundUniqueInput
+    AND?: ItemSpecificationRevisionWhereInput | ItemSpecificationRevisionWhereInput[]
+    OR?: ItemSpecificationRevisionWhereInput[]
+    NOT?: ItemSpecificationRevisionWhereInput | ItemSpecificationRevisionWhereInput[]
+    companyId?: IntFilter<"ItemSpecificationRevision"> | number
+    itemId?: IntFilter<"ItemSpecificationRevision"> | number
+    revision?: IntFilter<"ItemSpecificationRevision"> | number
+    notes?: StringNullableFilter<"ItemSpecificationRevision"> | string | null
+    createdAt?: DateTimeFilter<"ItemSpecificationRevision"> | Date | string
+    item?: XOR<ItemScalarRelationFilter, ItemWhereInput>
+    approvals?: ItemSupplyApprovalListRelationFilter
+  }, "id" | "companyId_itemId_revision" | "companyId_id">
+
+  export type ItemSpecificationRevisionOrderByWithAggregationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    itemId?: SortOrder
+    revision?: SortOrder
+    notes?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: ItemSpecificationRevisionCountOrderByAggregateInput
+    _avg?: ItemSpecificationRevisionAvgOrderByAggregateInput
+    _max?: ItemSpecificationRevisionMaxOrderByAggregateInput
+    _min?: ItemSpecificationRevisionMinOrderByAggregateInput
+    _sum?: ItemSpecificationRevisionSumOrderByAggregateInput
+  }
+
+  export type ItemSpecificationRevisionScalarWhereWithAggregatesInput = {
+    AND?: ItemSpecificationRevisionScalarWhereWithAggregatesInput | ItemSpecificationRevisionScalarWhereWithAggregatesInput[]
+    OR?: ItemSpecificationRevisionScalarWhereWithAggregatesInput[]
+    NOT?: ItemSpecificationRevisionScalarWhereWithAggregatesInput | ItemSpecificationRevisionScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"ItemSpecificationRevision"> | number
+    companyId?: IntWithAggregatesFilter<"ItemSpecificationRevision"> | number
+    itemId?: IntWithAggregatesFilter<"ItemSpecificationRevision"> | number
+    revision?: IntWithAggregatesFilter<"ItemSpecificationRevision"> | number
+    notes?: StringNullableWithAggregatesFilter<"ItemSpecificationRevision"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"ItemSpecificationRevision"> | Date | string
+  }
+
+  export type SupplierSiteApprovalWhereInput = {
+    AND?: SupplierSiteApprovalWhereInput | SupplierSiteApprovalWhereInput[]
+    OR?: SupplierSiteApprovalWhereInput[]
+    NOT?: SupplierSiteApprovalWhereInput | SupplierSiteApprovalWhereInput[]
+    id?: IntFilter<"SupplierSiteApproval"> | number
+    companyId?: IntFilter<"SupplierSiteApproval"> | number
+    manufacturingSiteId?: IntFilter<"SupplierSiteApproval"> | number
+    supplierSiteId?: IntFilter<"SupplierSiteApproval"> | number
+    status?: EnumSupplyApprovalStatusFilter<"SupplierSiteApproval"> | $Enums.SupplyApprovalStatus
+    validFrom?: DateTimeNullableFilter<"SupplierSiteApproval"> | Date | string | null
+    validUntil?: DateTimeNullableFilter<"SupplierSiteApproval"> | Date | string | null
+    submittedById?: IntNullableFilter<"SupplierSiteApproval"> | number | null
+    submittedAt?: DateTimeNullableFilter<"SupplierSiteApproval"> | Date | string | null
+    decidedById?: IntNullableFilter<"SupplierSiteApproval"> | number | null
+    decidedAt?: DateTimeNullableFilter<"SupplierSiteApproval"> | Date | string | null
+    decisionReason?: StringNullableFilter<"SupplierSiteApproval"> | string | null
+    createdAt?: DateTimeFilter<"SupplierSiteApproval"> | Date | string
+    updatedAt?: DateTimeFilter<"SupplierSiteApproval"> | Date | string
+    itemApprovals?: ItemSupplyApprovalListRelationFilter
+    evidenceRequirements?: SupplierSiteEvidenceRequirementListRelationFilter
+  }
+
+  export type SupplierSiteApprovalOrderByWithRelationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    manufacturingSiteId?: SortOrder
+    supplierSiteId?: SortOrder
+    status?: SortOrder
+    validFrom?: SortOrderInput | SortOrder
+    validUntil?: SortOrderInput | SortOrder
+    submittedById?: SortOrderInput | SortOrder
+    submittedAt?: SortOrderInput | SortOrder
+    decidedById?: SortOrderInput | SortOrder
+    decidedAt?: SortOrderInput | SortOrder
+    decisionReason?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    itemApprovals?: ItemSupplyApprovalOrderByRelationAggregateInput
+    evidenceRequirements?: SupplierSiteEvidenceRequirementOrderByRelationAggregateInput
+  }
+
+  export type SupplierSiteApprovalWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    companyId_manufacturingSiteId_supplierSiteId_id?: SupplierSiteApprovalCompanyIdManufacturingSiteIdSupplierSiteIdIdCompoundUniqueInput
+    AND?: SupplierSiteApprovalWhereInput | SupplierSiteApprovalWhereInput[]
+    OR?: SupplierSiteApprovalWhereInput[]
+    NOT?: SupplierSiteApprovalWhereInput | SupplierSiteApprovalWhereInput[]
+    companyId?: IntFilter<"SupplierSiteApproval"> | number
+    manufacturingSiteId?: IntFilter<"SupplierSiteApproval"> | number
+    supplierSiteId?: IntFilter<"SupplierSiteApproval"> | number
+    status?: EnumSupplyApprovalStatusFilter<"SupplierSiteApproval"> | $Enums.SupplyApprovalStatus
+    validFrom?: DateTimeNullableFilter<"SupplierSiteApproval"> | Date | string | null
+    validUntil?: DateTimeNullableFilter<"SupplierSiteApproval"> | Date | string | null
+    submittedById?: IntNullableFilter<"SupplierSiteApproval"> | number | null
+    submittedAt?: DateTimeNullableFilter<"SupplierSiteApproval"> | Date | string | null
+    decidedById?: IntNullableFilter<"SupplierSiteApproval"> | number | null
+    decidedAt?: DateTimeNullableFilter<"SupplierSiteApproval"> | Date | string | null
+    decisionReason?: StringNullableFilter<"SupplierSiteApproval"> | string | null
+    createdAt?: DateTimeFilter<"SupplierSiteApproval"> | Date | string
+    updatedAt?: DateTimeFilter<"SupplierSiteApproval"> | Date | string
+    itemApprovals?: ItemSupplyApprovalListRelationFilter
+    evidenceRequirements?: SupplierSiteEvidenceRequirementListRelationFilter
+  }, "id" | "companyId_manufacturingSiteId_supplierSiteId_id">
+
+  export type SupplierSiteApprovalOrderByWithAggregationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    manufacturingSiteId?: SortOrder
+    supplierSiteId?: SortOrder
+    status?: SortOrder
+    validFrom?: SortOrderInput | SortOrder
+    validUntil?: SortOrderInput | SortOrder
+    submittedById?: SortOrderInput | SortOrder
+    submittedAt?: SortOrderInput | SortOrder
+    decidedById?: SortOrderInput | SortOrder
+    decidedAt?: SortOrderInput | SortOrder
+    decisionReason?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: SupplierSiteApprovalCountOrderByAggregateInput
+    _avg?: SupplierSiteApprovalAvgOrderByAggregateInput
+    _max?: SupplierSiteApprovalMaxOrderByAggregateInput
+    _min?: SupplierSiteApprovalMinOrderByAggregateInput
+    _sum?: SupplierSiteApprovalSumOrderByAggregateInput
+  }
+
+  export type SupplierSiteApprovalScalarWhereWithAggregatesInput = {
+    AND?: SupplierSiteApprovalScalarWhereWithAggregatesInput | SupplierSiteApprovalScalarWhereWithAggregatesInput[]
+    OR?: SupplierSiteApprovalScalarWhereWithAggregatesInput[]
+    NOT?: SupplierSiteApprovalScalarWhereWithAggregatesInput | SupplierSiteApprovalScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"SupplierSiteApproval"> | number
+    companyId?: IntWithAggregatesFilter<"SupplierSiteApproval"> | number
+    manufacturingSiteId?: IntWithAggregatesFilter<"SupplierSiteApproval"> | number
+    supplierSiteId?: IntWithAggregatesFilter<"SupplierSiteApproval"> | number
+    status?: EnumSupplyApprovalStatusWithAggregatesFilter<"SupplierSiteApproval"> | $Enums.SupplyApprovalStatus
+    validFrom?: DateTimeNullableWithAggregatesFilter<"SupplierSiteApproval"> | Date | string | null
+    validUntil?: DateTimeNullableWithAggregatesFilter<"SupplierSiteApproval"> | Date | string | null
+    submittedById?: IntNullableWithAggregatesFilter<"SupplierSiteApproval"> | number | null
+    submittedAt?: DateTimeNullableWithAggregatesFilter<"SupplierSiteApproval"> | Date | string | null
+    decidedById?: IntNullableWithAggregatesFilter<"SupplierSiteApproval"> | number | null
+    decidedAt?: DateTimeNullableWithAggregatesFilter<"SupplierSiteApproval"> | Date | string | null
+    decisionReason?: StringNullableWithAggregatesFilter<"SupplierSiteApproval"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"SupplierSiteApproval"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"SupplierSiteApproval"> | Date | string
+  }
+
+  export type ItemSupplyApprovalWhereInput = {
+    AND?: ItemSupplyApprovalWhereInput | ItemSupplyApprovalWhereInput[]
+    OR?: ItemSupplyApprovalWhereInput[]
+    NOT?: ItemSupplyApprovalWhereInput | ItemSupplyApprovalWhereInput[]
+    id?: IntFilter<"ItemSupplyApproval"> | number
+    companyId?: IntFilter<"ItemSupplyApproval"> | number
+    manufacturingSiteId?: IntFilter<"ItemSupplyApproval"> | number
+    supplierSiteId?: IntFilter<"ItemSupplyApproval"> | number
+    supplierSiteApprovalId?: IntFilter<"ItemSupplyApproval"> | number
+    itemSpecificationRevisionId?: IntFilter<"ItemSupplyApproval"> | number
+    customerCompanyId?: IntNullableFilter<"ItemSupplyApproval"> | number | null
+    status?: EnumSupplyApprovalStatusFilter<"ItemSupplyApproval"> | $Enums.SupplyApprovalStatus
+    validFrom?: DateTimeNullableFilter<"ItemSupplyApproval"> | Date | string | null
+    validUntil?: DateTimeNullableFilter<"ItemSupplyApproval"> | Date | string | null
+    submittedById?: IntNullableFilter<"ItemSupplyApproval"> | number | null
+    submittedAt?: DateTimeNullableFilter<"ItemSupplyApproval"> | Date | string | null
+    decidedById?: IntNullableFilter<"ItemSupplyApproval"> | number | null
+    decidedAt?: DateTimeNullableFilter<"ItemSupplyApproval"> | Date | string | null
+    decisionReason?: StringNullableFilter<"ItemSupplyApproval"> | string | null
+    createdAt?: DateTimeFilter<"ItemSupplyApproval"> | Date | string
+    updatedAt?: DateTimeFilter<"ItemSupplyApproval"> | Date | string
+    supplierSiteApproval?: XOR<SupplierSiteApprovalScalarRelationFilter, SupplierSiteApprovalWhereInput>
+    itemSpecificationRevision?: XOR<ItemSpecificationRevisionScalarRelationFilter, ItemSpecificationRevisionWhereInput>
+    evidenceRequirements?: ItemSupplyEvidenceRequirementListRelationFilter
+  }
+
+  export type ItemSupplyApprovalOrderByWithRelationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    manufacturingSiteId?: SortOrder
+    supplierSiteId?: SortOrder
+    supplierSiteApprovalId?: SortOrder
+    itemSpecificationRevisionId?: SortOrder
+    customerCompanyId?: SortOrderInput | SortOrder
+    status?: SortOrder
+    validFrom?: SortOrderInput | SortOrder
+    validUntil?: SortOrderInput | SortOrder
+    submittedById?: SortOrderInput | SortOrder
+    submittedAt?: SortOrderInput | SortOrder
+    decidedById?: SortOrderInput | SortOrder
+    decidedAt?: SortOrderInput | SortOrder
+    decisionReason?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    supplierSiteApproval?: SupplierSiteApprovalOrderByWithRelationInput
+    itemSpecificationRevision?: ItemSpecificationRevisionOrderByWithRelationInput
+    evidenceRequirements?: ItemSupplyEvidenceRequirementOrderByRelationAggregateInput
+  }
+
+  export type ItemSupplyApprovalWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    companyId_supplierSiteId_id?: ItemSupplyApprovalCompanyIdSupplierSiteIdIdCompoundUniqueInput
+    AND?: ItemSupplyApprovalWhereInput | ItemSupplyApprovalWhereInput[]
+    OR?: ItemSupplyApprovalWhereInput[]
+    NOT?: ItemSupplyApprovalWhereInput | ItemSupplyApprovalWhereInput[]
+    companyId?: IntFilter<"ItemSupplyApproval"> | number
+    manufacturingSiteId?: IntFilter<"ItemSupplyApproval"> | number
+    supplierSiteId?: IntFilter<"ItemSupplyApproval"> | number
+    supplierSiteApprovalId?: IntFilter<"ItemSupplyApproval"> | number
+    itemSpecificationRevisionId?: IntFilter<"ItemSupplyApproval"> | number
+    customerCompanyId?: IntNullableFilter<"ItemSupplyApproval"> | number | null
+    status?: EnumSupplyApprovalStatusFilter<"ItemSupplyApproval"> | $Enums.SupplyApprovalStatus
+    validFrom?: DateTimeNullableFilter<"ItemSupplyApproval"> | Date | string | null
+    validUntil?: DateTimeNullableFilter<"ItemSupplyApproval"> | Date | string | null
+    submittedById?: IntNullableFilter<"ItemSupplyApproval"> | number | null
+    submittedAt?: DateTimeNullableFilter<"ItemSupplyApproval"> | Date | string | null
+    decidedById?: IntNullableFilter<"ItemSupplyApproval"> | number | null
+    decidedAt?: DateTimeNullableFilter<"ItemSupplyApproval"> | Date | string | null
+    decisionReason?: StringNullableFilter<"ItemSupplyApproval"> | string | null
+    createdAt?: DateTimeFilter<"ItemSupplyApproval"> | Date | string
+    updatedAt?: DateTimeFilter<"ItemSupplyApproval"> | Date | string
+    supplierSiteApproval?: XOR<SupplierSiteApprovalScalarRelationFilter, SupplierSiteApprovalWhereInput>
+    itemSpecificationRevision?: XOR<ItemSpecificationRevisionScalarRelationFilter, ItemSpecificationRevisionWhereInput>
+    evidenceRequirements?: ItemSupplyEvidenceRequirementListRelationFilter
+  }, "id" | "companyId_supplierSiteId_id">
+
+  export type ItemSupplyApprovalOrderByWithAggregationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    manufacturingSiteId?: SortOrder
+    supplierSiteId?: SortOrder
+    supplierSiteApprovalId?: SortOrder
+    itemSpecificationRevisionId?: SortOrder
+    customerCompanyId?: SortOrderInput | SortOrder
+    status?: SortOrder
+    validFrom?: SortOrderInput | SortOrder
+    validUntil?: SortOrderInput | SortOrder
+    submittedById?: SortOrderInput | SortOrder
+    submittedAt?: SortOrderInput | SortOrder
+    decidedById?: SortOrderInput | SortOrder
+    decidedAt?: SortOrderInput | SortOrder
+    decisionReason?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: ItemSupplyApprovalCountOrderByAggregateInput
+    _avg?: ItemSupplyApprovalAvgOrderByAggregateInput
+    _max?: ItemSupplyApprovalMaxOrderByAggregateInput
+    _min?: ItemSupplyApprovalMinOrderByAggregateInput
+    _sum?: ItemSupplyApprovalSumOrderByAggregateInput
+  }
+
+  export type ItemSupplyApprovalScalarWhereWithAggregatesInput = {
+    AND?: ItemSupplyApprovalScalarWhereWithAggregatesInput | ItemSupplyApprovalScalarWhereWithAggregatesInput[]
+    OR?: ItemSupplyApprovalScalarWhereWithAggregatesInput[]
+    NOT?: ItemSupplyApprovalScalarWhereWithAggregatesInput | ItemSupplyApprovalScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"ItemSupplyApproval"> | number
+    companyId?: IntWithAggregatesFilter<"ItemSupplyApproval"> | number
+    manufacturingSiteId?: IntWithAggregatesFilter<"ItemSupplyApproval"> | number
+    supplierSiteId?: IntWithAggregatesFilter<"ItemSupplyApproval"> | number
+    supplierSiteApprovalId?: IntWithAggregatesFilter<"ItemSupplyApproval"> | number
+    itemSpecificationRevisionId?: IntWithAggregatesFilter<"ItemSupplyApproval"> | number
+    customerCompanyId?: IntNullableWithAggregatesFilter<"ItemSupplyApproval"> | number | null
+    status?: EnumSupplyApprovalStatusWithAggregatesFilter<"ItemSupplyApproval"> | $Enums.SupplyApprovalStatus
+    validFrom?: DateTimeNullableWithAggregatesFilter<"ItemSupplyApproval"> | Date | string | null
+    validUntil?: DateTimeNullableWithAggregatesFilter<"ItemSupplyApproval"> | Date | string | null
+    submittedById?: IntNullableWithAggregatesFilter<"ItemSupplyApproval"> | number | null
+    submittedAt?: DateTimeNullableWithAggregatesFilter<"ItemSupplyApproval"> | Date | string | null
+    decidedById?: IntNullableWithAggregatesFilter<"ItemSupplyApproval"> | number | null
+    decidedAt?: DateTimeNullableWithAggregatesFilter<"ItemSupplyApproval"> | Date | string | null
+    decisionReason?: StringNullableWithAggregatesFilter<"ItemSupplyApproval"> | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"ItemSupplyApproval"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"ItemSupplyApproval"> | Date | string
+  }
+
+  export type SupplyEvidenceVersionWhereInput = {
+    AND?: SupplyEvidenceVersionWhereInput | SupplyEvidenceVersionWhereInput[]
+    OR?: SupplyEvidenceVersionWhereInput[]
+    NOT?: SupplyEvidenceVersionWhereInput | SupplyEvidenceVersionWhereInput[]
+    id?: IntFilter<"SupplyEvidenceVersion"> | number
+    companyId?: IntFilter<"SupplyEvidenceVersion"> | number
+    supplierSiteId?: IntFilter<"SupplyEvidenceVersion"> | number
+    documentKey?: StringFilter<"SupplyEvidenceVersion"> | string
+    version?: IntFilter<"SupplyEvidenceVersion"> | number
+    evidenceType?: StringFilter<"SupplyEvidenceVersion"> | string
+    reference?: StringNullableFilter<"SupplyEvidenceVersion"> | string | null
+    storageKey?: StringFilter<"SupplyEvidenceVersion"> | string
+    validFrom?: DateTimeNullableFilter<"SupplyEvidenceVersion"> | Date | string | null
+    validUntil?: DateTimeNullableFilter<"SupplyEvidenceVersion"> | Date | string | null
+    status?: EnumSupplyEvidenceStatusFilter<"SupplyEvidenceVersion"> | $Enums.SupplyEvidenceStatus
+    verifiedById?: IntNullableFilter<"SupplyEvidenceVersion"> | number | null
+    verifiedAt?: DateTimeNullableFilter<"SupplyEvidenceVersion"> | Date | string | null
+    createdAt?: DateTimeFilter<"SupplyEvidenceVersion"> | Date | string
+    siteRequirements?: SupplierSiteEvidenceRequirementListRelationFilter
+    itemRequirements?: ItemSupplyEvidenceRequirementListRelationFilter
+  }
+
+  export type SupplyEvidenceVersionOrderByWithRelationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    supplierSiteId?: SortOrder
+    documentKey?: SortOrder
+    version?: SortOrder
+    evidenceType?: SortOrder
+    reference?: SortOrderInput | SortOrder
+    storageKey?: SortOrder
+    validFrom?: SortOrderInput | SortOrder
+    validUntil?: SortOrderInput | SortOrder
+    status?: SortOrder
+    verifiedById?: SortOrderInput | SortOrder
+    verifiedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    siteRequirements?: SupplierSiteEvidenceRequirementOrderByRelationAggregateInput
+    itemRequirements?: ItemSupplyEvidenceRequirementOrderByRelationAggregateInput
+  }
+
+  export type SupplyEvidenceVersionWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    companyId_supplierSiteId_documentKey_version?: SupplyEvidenceVersionCompanyIdSupplierSiteIdDocumentKeyVersionCompoundUniqueInput
+    companyId_supplierSiteId_id?: SupplyEvidenceVersionCompanyIdSupplierSiteIdIdCompoundUniqueInput
+    AND?: SupplyEvidenceVersionWhereInput | SupplyEvidenceVersionWhereInput[]
+    OR?: SupplyEvidenceVersionWhereInput[]
+    NOT?: SupplyEvidenceVersionWhereInput | SupplyEvidenceVersionWhereInput[]
+    companyId?: IntFilter<"SupplyEvidenceVersion"> | number
+    supplierSiteId?: IntFilter<"SupplyEvidenceVersion"> | number
+    documentKey?: StringFilter<"SupplyEvidenceVersion"> | string
+    version?: IntFilter<"SupplyEvidenceVersion"> | number
+    evidenceType?: StringFilter<"SupplyEvidenceVersion"> | string
+    reference?: StringNullableFilter<"SupplyEvidenceVersion"> | string | null
+    storageKey?: StringFilter<"SupplyEvidenceVersion"> | string
+    validFrom?: DateTimeNullableFilter<"SupplyEvidenceVersion"> | Date | string | null
+    validUntil?: DateTimeNullableFilter<"SupplyEvidenceVersion"> | Date | string | null
+    status?: EnumSupplyEvidenceStatusFilter<"SupplyEvidenceVersion"> | $Enums.SupplyEvidenceStatus
+    verifiedById?: IntNullableFilter<"SupplyEvidenceVersion"> | number | null
+    verifiedAt?: DateTimeNullableFilter<"SupplyEvidenceVersion"> | Date | string | null
+    createdAt?: DateTimeFilter<"SupplyEvidenceVersion"> | Date | string
+    siteRequirements?: SupplierSiteEvidenceRequirementListRelationFilter
+    itemRequirements?: ItemSupplyEvidenceRequirementListRelationFilter
+  }, "id" | "companyId_supplierSiteId_documentKey_version" | "companyId_supplierSiteId_id">
+
+  export type SupplyEvidenceVersionOrderByWithAggregationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    supplierSiteId?: SortOrder
+    documentKey?: SortOrder
+    version?: SortOrder
+    evidenceType?: SortOrder
+    reference?: SortOrderInput | SortOrder
+    storageKey?: SortOrder
+    validFrom?: SortOrderInput | SortOrder
+    validUntil?: SortOrderInput | SortOrder
+    status?: SortOrder
+    verifiedById?: SortOrderInput | SortOrder
+    verifiedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: SupplyEvidenceVersionCountOrderByAggregateInput
+    _avg?: SupplyEvidenceVersionAvgOrderByAggregateInput
+    _max?: SupplyEvidenceVersionMaxOrderByAggregateInput
+    _min?: SupplyEvidenceVersionMinOrderByAggregateInput
+    _sum?: SupplyEvidenceVersionSumOrderByAggregateInput
+  }
+
+  export type SupplyEvidenceVersionScalarWhereWithAggregatesInput = {
+    AND?: SupplyEvidenceVersionScalarWhereWithAggregatesInput | SupplyEvidenceVersionScalarWhereWithAggregatesInput[]
+    OR?: SupplyEvidenceVersionScalarWhereWithAggregatesInput[]
+    NOT?: SupplyEvidenceVersionScalarWhereWithAggregatesInput | SupplyEvidenceVersionScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"SupplyEvidenceVersion"> | number
+    companyId?: IntWithAggregatesFilter<"SupplyEvidenceVersion"> | number
+    supplierSiteId?: IntWithAggregatesFilter<"SupplyEvidenceVersion"> | number
+    documentKey?: StringWithAggregatesFilter<"SupplyEvidenceVersion"> | string
+    version?: IntWithAggregatesFilter<"SupplyEvidenceVersion"> | number
+    evidenceType?: StringWithAggregatesFilter<"SupplyEvidenceVersion"> | string
+    reference?: StringNullableWithAggregatesFilter<"SupplyEvidenceVersion"> | string | null
+    storageKey?: StringWithAggregatesFilter<"SupplyEvidenceVersion"> | string
+    validFrom?: DateTimeNullableWithAggregatesFilter<"SupplyEvidenceVersion"> | Date | string | null
+    validUntil?: DateTimeNullableWithAggregatesFilter<"SupplyEvidenceVersion"> | Date | string | null
+    status?: EnumSupplyEvidenceStatusWithAggregatesFilter<"SupplyEvidenceVersion"> | $Enums.SupplyEvidenceStatus
+    verifiedById?: IntNullableWithAggregatesFilter<"SupplyEvidenceVersion"> | number | null
+    verifiedAt?: DateTimeNullableWithAggregatesFilter<"SupplyEvidenceVersion"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"SupplyEvidenceVersion"> | Date | string
+  }
+
+  export type SupplierSiteEvidenceRequirementWhereInput = {
+    AND?: SupplierSiteEvidenceRequirementWhereInput | SupplierSiteEvidenceRequirementWhereInput[]
+    OR?: SupplierSiteEvidenceRequirementWhereInput[]
+    NOT?: SupplierSiteEvidenceRequirementWhereInput | SupplierSiteEvidenceRequirementWhereInput[]
+    id?: IntFilter<"SupplierSiteEvidenceRequirement"> | number
+    companyId?: IntFilter<"SupplierSiteEvidenceRequirement"> | number
+    manufacturingSiteId?: IntFilter<"SupplierSiteEvidenceRequirement"> | number
+    supplierSiteId?: IntFilter<"SupplierSiteEvidenceRequirement"> | number
+    approvalId?: IntFilter<"SupplierSiteEvidenceRequirement"> | number
+    evidenceType?: StringFilter<"SupplierSiteEvidenceRequirement"> | string
+    evidenceVersionId?: IntNullableFilter<"SupplierSiteEvidenceRequirement"> | number | null
+    approval?: XOR<SupplierSiteApprovalScalarRelationFilter, SupplierSiteApprovalWhereInput>
+    evidenceVersion?: XOR<SupplyEvidenceVersionNullableScalarRelationFilter, SupplyEvidenceVersionWhereInput> | null
+  }
+
+  export type SupplierSiteEvidenceRequirementOrderByWithRelationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    manufacturingSiteId?: SortOrder
+    supplierSiteId?: SortOrder
+    approvalId?: SortOrder
+    evidenceType?: SortOrder
+    evidenceVersionId?: SortOrderInput | SortOrder
+    approval?: SupplierSiteApprovalOrderByWithRelationInput
+    evidenceVersion?: SupplyEvidenceVersionOrderByWithRelationInput
+  }
+
+  export type SupplierSiteEvidenceRequirementWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    companyId_manufacturingSiteId_supplierSiteId_approvalId_evidenceType?: SupplierSiteEvidenceRequirementCompanyIdManufacturingSiteIdSupplierSiteIdApprovalIdEvidenceTypeCompoundUniqueInput
+    AND?: SupplierSiteEvidenceRequirementWhereInput | SupplierSiteEvidenceRequirementWhereInput[]
+    OR?: SupplierSiteEvidenceRequirementWhereInput[]
+    NOT?: SupplierSiteEvidenceRequirementWhereInput | SupplierSiteEvidenceRequirementWhereInput[]
+    companyId?: IntFilter<"SupplierSiteEvidenceRequirement"> | number
+    manufacturingSiteId?: IntFilter<"SupplierSiteEvidenceRequirement"> | number
+    supplierSiteId?: IntFilter<"SupplierSiteEvidenceRequirement"> | number
+    approvalId?: IntFilter<"SupplierSiteEvidenceRequirement"> | number
+    evidenceType?: StringFilter<"SupplierSiteEvidenceRequirement"> | string
+    evidenceVersionId?: IntNullableFilter<"SupplierSiteEvidenceRequirement"> | number | null
+    approval?: XOR<SupplierSiteApprovalScalarRelationFilter, SupplierSiteApprovalWhereInput>
+    evidenceVersion?: XOR<SupplyEvidenceVersionNullableScalarRelationFilter, SupplyEvidenceVersionWhereInput> | null
+  }, "id" | "companyId_manufacturingSiteId_supplierSiteId_approvalId_evidenceType">
+
+  export type SupplierSiteEvidenceRequirementOrderByWithAggregationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    manufacturingSiteId?: SortOrder
+    supplierSiteId?: SortOrder
+    approvalId?: SortOrder
+    evidenceType?: SortOrder
+    evidenceVersionId?: SortOrderInput | SortOrder
+    _count?: SupplierSiteEvidenceRequirementCountOrderByAggregateInput
+    _avg?: SupplierSiteEvidenceRequirementAvgOrderByAggregateInput
+    _max?: SupplierSiteEvidenceRequirementMaxOrderByAggregateInput
+    _min?: SupplierSiteEvidenceRequirementMinOrderByAggregateInput
+    _sum?: SupplierSiteEvidenceRequirementSumOrderByAggregateInput
+  }
+
+  export type SupplierSiteEvidenceRequirementScalarWhereWithAggregatesInput = {
+    AND?: SupplierSiteEvidenceRequirementScalarWhereWithAggregatesInput | SupplierSiteEvidenceRequirementScalarWhereWithAggregatesInput[]
+    OR?: SupplierSiteEvidenceRequirementScalarWhereWithAggregatesInput[]
+    NOT?: SupplierSiteEvidenceRequirementScalarWhereWithAggregatesInput | SupplierSiteEvidenceRequirementScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"SupplierSiteEvidenceRequirement"> | number
+    companyId?: IntWithAggregatesFilter<"SupplierSiteEvidenceRequirement"> | number
+    manufacturingSiteId?: IntWithAggregatesFilter<"SupplierSiteEvidenceRequirement"> | number
+    supplierSiteId?: IntWithAggregatesFilter<"SupplierSiteEvidenceRequirement"> | number
+    approvalId?: IntWithAggregatesFilter<"SupplierSiteEvidenceRequirement"> | number
+    evidenceType?: StringWithAggregatesFilter<"SupplierSiteEvidenceRequirement"> | string
+    evidenceVersionId?: IntNullableWithAggregatesFilter<"SupplierSiteEvidenceRequirement"> | number | null
+  }
+
+  export type ItemSupplyEvidenceRequirementWhereInput = {
+    AND?: ItemSupplyEvidenceRequirementWhereInput | ItemSupplyEvidenceRequirementWhereInput[]
+    OR?: ItemSupplyEvidenceRequirementWhereInput[]
+    NOT?: ItemSupplyEvidenceRequirementWhereInput | ItemSupplyEvidenceRequirementWhereInput[]
+    id?: IntFilter<"ItemSupplyEvidenceRequirement"> | number
+    companyId?: IntFilter<"ItemSupplyEvidenceRequirement"> | number
+    supplierSiteId?: IntFilter<"ItemSupplyEvidenceRequirement"> | number
+    approvalId?: IntFilter<"ItemSupplyEvidenceRequirement"> | number
+    evidenceType?: StringFilter<"ItemSupplyEvidenceRequirement"> | string
+    evidenceVersionId?: IntNullableFilter<"ItemSupplyEvidenceRequirement"> | number | null
+    approval?: XOR<ItemSupplyApprovalScalarRelationFilter, ItemSupplyApprovalWhereInput>
+    evidenceVersion?: XOR<SupplyEvidenceVersionNullableScalarRelationFilter, SupplyEvidenceVersionWhereInput> | null
+  }
+
+  export type ItemSupplyEvidenceRequirementOrderByWithRelationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    supplierSiteId?: SortOrder
+    approvalId?: SortOrder
+    evidenceType?: SortOrder
+    evidenceVersionId?: SortOrderInput | SortOrder
+    approval?: ItemSupplyApprovalOrderByWithRelationInput
+    evidenceVersion?: SupplyEvidenceVersionOrderByWithRelationInput
+  }
+
+  export type ItemSupplyEvidenceRequirementWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    companyId_supplierSiteId_approvalId_evidenceType?: ItemSupplyEvidenceRequirementCompanyIdSupplierSiteIdApprovalIdEvidenceTypeCompoundUniqueInput
+    AND?: ItemSupplyEvidenceRequirementWhereInput | ItemSupplyEvidenceRequirementWhereInput[]
+    OR?: ItemSupplyEvidenceRequirementWhereInput[]
+    NOT?: ItemSupplyEvidenceRequirementWhereInput | ItemSupplyEvidenceRequirementWhereInput[]
+    companyId?: IntFilter<"ItemSupplyEvidenceRequirement"> | number
+    supplierSiteId?: IntFilter<"ItemSupplyEvidenceRequirement"> | number
+    approvalId?: IntFilter<"ItemSupplyEvidenceRequirement"> | number
+    evidenceType?: StringFilter<"ItemSupplyEvidenceRequirement"> | string
+    evidenceVersionId?: IntNullableFilter<"ItemSupplyEvidenceRequirement"> | number | null
+    approval?: XOR<ItemSupplyApprovalScalarRelationFilter, ItemSupplyApprovalWhereInput>
+    evidenceVersion?: XOR<SupplyEvidenceVersionNullableScalarRelationFilter, SupplyEvidenceVersionWhereInput> | null
+  }, "id" | "companyId_supplierSiteId_approvalId_evidenceType">
+
+  export type ItemSupplyEvidenceRequirementOrderByWithAggregationInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    supplierSiteId?: SortOrder
+    approvalId?: SortOrder
+    evidenceType?: SortOrder
+    evidenceVersionId?: SortOrderInput | SortOrder
+    _count?: ItemSupplyEvidenceRequirementCountOrderByAggregateInput
+    _avg?: ItemSupplyEvidenceRequirementAvgOrderByAggregateInput
+    _max?: ItemSupplyEvidenceRequirementMaxOrderByAggregateInput
+    _min?: ItemSupplyEvidenceRequirementMinOrderByAggregateInput
+    _sum?: ItemSupplyEvidenceRequirementSumOrderByAggregateInput
+  }
+
+  export type ItemSupplyEvidenceRequirementScalarWhereWithAggregatesInput = {
+    AND?: ItemSupplyEvidenceRequirementScalarWhereWithAggregatesInput | ItemSupplyEvidenceRequirementScalarWhereWithAggregatesInput[]
+    OR?: ItemSupplyEvidenceRequirementScalarWhereWithAggregatesInput[]
+    NOT?: ItemSupplyEvidenceRequirementScalarWhereWithAggregatesInput | ItemSupplyEvidenceRequirementScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"ItemSupplyEvidenceRequirement"> | number
+    companyId?: IntWithAggregatesFilter<"ItemSupplyEvidenceRequirement"> | number
+    supplierSiteId?: IntWithAggregatesFilter<"ItemSupplyEvidenceRequirement"> | number
+    approvalId?: IntWithAggregatesFilter<"ItemSupplyEvidenceRequirement"> | number
+    evidenceType?: StringWithAggregatesFilter<"ItemSupplyEvidenceRequirement"> | string
+    evidenceVersionId?: IntNullableWithAggregatesFilter<"ItemSupplyEvidenceRequirement"> | number | null
+  }
+
   export type ItemCreateInput = {
     code: string
     name: string
@@ -17252,6 +26020,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    specificationRevisions?: ItemSpecificationRevisionCreateNestedManyWithoutItemInput
     componentLines?: RecipeLineCreateNestedManyWithoutComponentItemInput
     outputRevisions?: RecipeRevisionCreateNestedManyWithoutOutputItemInput
     packagingLines?: ProductPackagingLineCreateNestedManyWithoutItemInput
@@ -17275,6 +26044,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    specificationRevisions?: ItemSpecificationRevisionUncheckedCreateNestedManyWithoutItemInput
     componentLines?: RecipeLineUncheckedCreateNestedManyWithoutComponentItemInput
     outputRevisions?: RecipeRevisionUncheckedCreateNestedManyWithoutOutputItemInput
     packagingLines?: ProductPackagingLineUncheckedCreateNestedManyWithoutItemInput
@@ -17297,6 +26067,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    specificationRevisions?: ItemSpecificationRevisionUpdateManyWithoutItemNestedInput
     componentLines?: RecipeLineUpdateManyWithoutComponentItemNestedInput
     outputRevisions?: RecipeRevisionUpdateManyWithoutOutputItemNestedInput
     packagingLines?: ProductPackagingLineUpdateManyWithoutItemNestedInput
@@ -17320,6 +26091,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    specificationRevisions?: ItemSpecificationRevisionUncheckedUpdateManyWithoutItemNestedInput
     componentLines?: RecipeLineUncheckedUpdateManyWithoutComponentItemNestedInput
     outputRevisions?: RecipeRevisionUncheckedUpdateManyWithoutOutputItemNestedInput
     packagingLines?: ProductPackagingLineUncheckedUpdateManyWithoutItemNestedInput
@@ -18195,6 +26967,555 @@ export namespace Prisma {
     salt?: FloatFieldUpdateOperationsInput | number
   }
 
+  export type ItemSpecificationRevisionCreateInput = {
+    companyId: number
+    revision: number
+    notes?: string | null
+    createdAt?: Date | string
+    item: ItemCreateNestedOneWithoutSpecificationRevisionsInput
+    approvals?: ItemSupplyApprovalCreateNestedManyWithoutItemSpecificationRevisionInput
+  }
+
+  export type ItemSpecificationRevisionUncheckedCreateInput = {
+    id?: number
+    companyId: number
+    itemId: number
+    revision: number
+    notes?: string | null
+    createdAt?: Date | string
+    approvals?: ItemSupplyApprovalUncheckedCreateNestedManyWithoutItemSpecificationRevisionInput
+  }
+
+  export type ItemSpecificationRevisionUpdateInput = {
+    companyId?: IntFieldUpdateOperationsInput | number
+    revision?: IntFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    item?: ItemUpdateOneRequiredWithoutSpecificationRevisionsNestedInput
+    approvals?: ItemSupplyApprovalUpdateManyWithoutItemSpecificationRevisionNestedInput
+  }
+
+  export type ItemSpecificationRevisionUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    companyId?: IntFieldUpdateOperationsInput | number
+    itemId?: IntFieldUpdateOperationsInput | number
+    revision?: IntFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    approvals?: ItemSupplyApprovalUncheckedUpdateManyWithoutItemSpecificationRevisionNestedInput
+  }
+
+  export type ItemSpecificationRevisionCreateManyInput = {
+    id?: number
+    companyId: number
+    itemId: number
+    revision: number
+    notes?: string | null
+    createdAt?: Date | string
+  }
+
+  export type ItemSpecificationRevisionUpdateManyMutationInput = {
+    companyId?: IntFieldUpdateOperationsInput | number
+    revision?: IntFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ItemSpecificationRevisionUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    companyId?: IntFieldUpdateOperationsInput | number
+    itemId?: IntFieldUpdateOperationsInput | number
+    revision?: IntFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SupplierSiteApprovalCreateInput = {
+    companyId: number
+    manufacturingSiteId: number
+    supplierSiteId: number
+    status?: $Enums.SupplyApprovalStatus
+    validFrom?: Date | string | null
+    validUntil?: Date | string | null
+    submittedById?: number | null
+    submittedAt?: Date | string | null
+    decidedById?: number | null
+    decidedAt?: Date | string | null
+    decisionReason?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    itemApprovals?: ItemSupplyApprovalCreateNestedManyWithoutSupplierSiteApprovalInput
+    evidenceRequirements?: SupplierSiteEvidenceRequirementCreateNestedManyWithoutApprovalInput
+  }
+
+  export type SupplierSiteApprovalUncheckedCreateInput = {
+    id?: number
+    companyId: number
+    manufacturingSiteId: number
+    supplierSiteId: number
+    status?: $Enums.SupplyApprovalStatus
+    validFrom?: Date | string | null
+    validUntil?: Date | string | null
+    submittedById?: number | null
+    submittedAt?: Date | string | null
+    decidedById?: number | null
+    decidedAt?: Date | string | null
+    decisionReason?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    itemApprovals?: ItemSupplyApprovalUncheckedCreateNestedManyWithoutSupplierSiteApprovalInput
+    evidenceRequirements?: SupplierSiteEvidenceRequirementUncheckedCreateNestedManyWithoutApprovalInput
+  }
+
+  export type SupplierSiteApprovalUpdateInput = {
+    companyId?: IntFieldUpdateOperationsInput | number
+    manufacturingSiteId?: IntFieldUpdateOperationsInput | number
+    supplierSiteId?: IntFieldUpdateOperationsInput | number
+    status?: EnumSupplyApprovalStatusFieldUpdateOperationsInput | $Enums.SupplyApprovalStatus
+    validFrom?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submittedById?: NullableIntFieldUpdateOperationsInput | number | null
+    submittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decidedById?: NullableIntFieldUpdateOperationsInput | number | null
+    decidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decisionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    itemApprovals?: ItemSupplyApprovalUpdateManyWithoutSupplierSiteApprovalNestedInput
+    evidenceRequirements?: SupplierSiteEvidenceRequirementUpdateManyWithoutApprovalNestedInput
+  }
+
+  export type SupplierSiteApprovalUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    companyId?: IntFieldUpdateOperationsInput | number
+    manufacturingSiteId?: IntFieldUpdateOperationsInput | number
+    supplierSiteId?: IntFieldUpdateOperationsInput | number
+    status?: EnumSupplyApprovalStatusFieldUpdateOperationsInput | $Enums.SupplyApprovalStatus
+    validFrom?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submittedById?: NullableIntFieldUpdateOperationsInput | number | null
+    submittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decidedById?: NullableIntFieldUpdateOperationsInput | number | null
+    decidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decisionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    itemApprovals?: ItemSupplyApprovalUncheckedUpdateManyWithoutSupplierSiteApprovalNestedInput
+    evidenceRequirements?: SupplierSiteEvidenceRequirementUncheckedUpdateManyWithoutApprovalNestedInput
+  }
+
+  export type SupplierSiteApprovalCreateManyInput = {
+    id?: number
+    companyId: number
+    manufacturingSiteId: number
+    supplierSiteId: number
+    status?: $Enums.SupplyApprovalStatus
+    validFrom?: Date | string | null
+    validUntil?: Date | string | null
+    submittedById?: number | null
+    submittedAt?: Date | string | null
+    decidedById?: number | null
+    decidedAt?: Date | string | null
+    decisionReason?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SupplierSiteApprovalUpdateManyMutationInput = {
+    companyId?: IntFieldUpdateOperationsInput | number
+    manufacturingSiteId?: IntFieldUpdateOperationsInput | number
+    supplierSiteId?: IntFieldUpdateOperationsInput | number
+    status?: EnumSupplyApprovalStatusFieldUpdateOperationsInput | $Enums.SupplyApprovalStatus
+    validFrom?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submittedById?: NullableIntFieldUpdateOperationsInput | number | null
+    submittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decidedById?: NullableIntFieldUpdateOperationsInput | number | null
+    decidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decisionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SupplierSiteApprovalUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    companyId?: IntFieldUpdateOperationsInput | number
+    manufacturingSiteId?: IntFieldUpdateOperationsInput | number
+    supplierSiteId?: IntFieldUpdateOperationsInput | number
+    status?: EnumSupplyApprovalStatusFieldUpdateOperationsInput | $Enums.SupplyApprovalStatus
+    validFrom?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submittedById?: NullableIntFieldUpdateOperationsInput | number | null
+    submittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decidedById?: NullableIntFieldUpdateOperationsInput | number | null
+    decidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decisionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ItemSupplyApprovalCreateInput = {
+    customerCompanyId?: number | null
+    status?: $Enums.SupplyApprovalStatus
+    validFrom?: Date | string | null
+    validUntil?: Date | string | null
+    submittedById?: number | null
+    submittedAt?: Date | string | null
+    decidedById?: number | null
+    decidedAt?: Date | string | null
+    decisionReason?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    supplierSiteApproval: SupplierSiteApprovalCreateNestedOneWithoutItemApprovalsInput
+    itemSpecificationRevision: ItemSpecificationRevisionCreateNestedOneWithoutApprovalsInput
+    evidenceRequirements?: ItemSupplyEvidenceRequirementCreateNestedManyWithoutApprovalInput
+  }
+
+  export type ItemSupplyApprovalUncheckedCreateInput = {
+    id?: number
+    companyId: number
+    manufacturingSiteId: number
+    supplierSiteId: number
+    supplierSiteApprovalId: number
+    itemSpecificationRevisionId: number
+    customerCompanyId?: number | null
+    status?: $Enums.SupplyApprovalStatus
+    validFrom?: Date | string | null
+    validUntil?: Date | string | null
+    submittedById?: number | null
+    submittedAt?: Date | string | null
+    decidedById?: number | null
+    decidedAt?: Date | string | null
+    decisionReason?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    evidenceRequirements?: ItemSupplyEvidenceRequirementUncheckedCreateNestedManyWithoutApprovalInput
+  }
+
+  export type ItemSupplyApprovalUpdateInput = {
+    customerCompanyId?: NullableIntFieldUpdateOperationsInput | number | null
+    status?: EnumSupplyApprovalStatusFieldUpdateOperationsInput | $Enums.SupplyApprovalStatus
+    validFrom?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submittedById?: NullableIntFieldUpdateOperationsInput | number | null
+    submittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decidedById?: NullableIntFieldUpdateOperationsInput | number | null
+    decidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decisionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    supplierSiteApproval?: SupplierSiteApprovalUpdateOneRequiredWithoutItemApprovalsNestedInput
+    itemSpecificationRevision?: ItemSpecificationRevisionUpdateOneRequiredWithoutApprovalsNestedInput
+    evidenceRequirements?: ItemSupplyEvidenceRequirementUpdateManyWithoutApprovalNestedInput
+  }
+
+  export type ItemSupplyApprovalUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    companyId?: IntFieldUpdateOperationsInput | number
+    manufacturingSiteId?: IntFieldUpdateOperationsInput | number
+    supplierSiteId?: IntFieldUpdateOperationsInput | number
+    supplierSiteApprovalId?: IntFieldUpdateOperationsInput | number
+    itemSpecificationRevisionId?: IntFieldUpdateOperationsInput | number
+    customerCompanyId?: NullableIntFieldUpdateOperationsInput | number | null
+    status?: EnumSupplyApprovalStatusFieldUpdateOperationsInput | $Enums.SupplyApprovalStatus
+    validFrom?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submittedById?: NullableIntFieldUpdateOperationsInput | number | null
+    submittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decidedById?: NullableIntFieldUpdateOperationsInput | number | null
+    decidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decisionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    evidenceRequirements?: ItemSupplyEvidenceRequirementUncheckedUpdateManyWithoutApprovalNestedInput
+  }
+
+  export type ItemSupplyApprovalCreateManyInput = {
+    id?: number
+    companyId: number
+    manufacturingSiteId: number
+    supplierSiteId: number
+    supplierSiteApprovalId: number
+    itemSpecificationRevisionId: number
+    customerCompanyId?: number | null
+    status?: $Enums.SupplyApprovalStatus
+    validFrom?: Date | string | null
+    validUntil?: Date | string | null
+    submittedById?: number | null
+    submittedAt?: Date | string | null
+    decidedById?: number | null
+    decidedAt?: Date | string | null
+    decisionReason?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ItemSupplyApprovalUpdateManyMutationInput = {
+    customerCompanyId?: NullableIntFieldUpdateOperationsInput | number | null
+    status?: EnumSupplyApprovalStatusFieldUpdateOperationsInput | $Enums.SupplyApprovalStatus
+    validFrom?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submittedById?: NullableIntFieldUpdateOperationsInput | number | null
+    submittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decidedById?: NullableIntFieldUpdateOperationsInput | number | null
+    decidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decisionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ItemSupplyApprovalUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    companyId?: IntFieldUpdateOperationsInput | number
+    manufacturingSiteId?: IntFieldUpdateOperationsInput | number
+    supplierSiteId?: IntFieldUpdateOperationsInput | number
+    supplierSiteApprovalId?: IntFieldUpdateOperationsInput | number
+    itemSpecificationRevisionId?: IntFieldUpdateOperationsInput | number
+    customerCompanyId?: NullableIntFieldUpdateOperationsInput | number | null
+    status?: EnumSupplyApprovalStatusFieldUpdateOperationsInput | $Enums.SupplyApprovalStatus
+    validFrom?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submittedById?: NullableIntFieldUpdateOperationsInput | number | null
+    submittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decidedById?: NullableIntFieldUpdateOperationsInput | number | null
+    decidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decisionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SupplyEvidenceVersionCreateInput = {
+    companyId: number
+    supplierSiteId: number
+    documentKey: string
+    version: number
+    evidenceType: string
+    reference?: string | null
+    storageKey: string
+    validFrom?: Date | string | null
+    validUntil?: Date | string | null
+    status?: $Enums.SupplyEvidenceStatus
+    verifiedById?: number | null
+    verifiedAt?: Date | string | null
+    createdAt?: Date | string
+    siteRequirements?: SupplierSiteEvidenceRequirementCreateNestedManyWithoutEvidenceVersionInput
+    itemRequirements?: ItemSupplyEvidenceRequirementCreateNestedManyWithoutEvidenceVersionInput
+  }
+
+  export type SupplyEvidenceVersionUncheckedCreateInput = {
+    id?: number
+    companyId: number
+    supplierSiteId: number
+    documentKey: string
+    version: number
+    evidenceType: string
+    reference?: string | null
+    storageKey: string
+    validFrom?: Date | string | null
+    validUntil?: Date | string | null
+    status?: $Enums.SupplyEvidenceStatus
+    verifiedById?: number | null
+    verifiedAt?: Date | string | null
+    createdAt?: Date | string
+    siteRequirements?: SupplierSiteEvidenceRequirementUncheckedCreateNestedManyWithoutEvidenceVersionInput
+    itemRequirements?: ItemSupplyEvidenceRequirementUncheckedCreateNestedManyWithoutEvidenceVersionInput
+  }
+
+  export type SupplyEvidenceVersionUpdateInput = {
+    companyId?: IntFieldUpdateOperationsInput | number
+    supplierSiteId?: IntFieldUpdateOperationsInput | number
+    documentKey?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    evidenceType?: StringFieldUpdateOperationsInput | string
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    storageKey?: StringFieldUpdateOperationsInput | string
+    validFrom?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumSupplyEvidenceStatusFieldUpdateOperationsInput | $Enums.SupplyEvidenceStatus
+    verifiedById?: NullableIntFieldUpdateOperationsInput | number | null
+    verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    siteRequirements?: SupplierSiteEvidenceRequirementUpdateManyWithoutEvidenceVersionNestedInput
+    itemRequirements?: ItemSupplyEvidenceRequirementUpdateManyWithoutEvidenceVersionNestedInput
+  }
+
+  export type SupplyEvidenceVersionUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    companyId?: IntFieldUpdateOperationsInput | number
+    supplierSiteId?: IntFieldUpdateOperationsInput | number
+    documentKey?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    evidenceType?: StringFieldUpdateOperationsInput | string
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    storageKey?: StringFieldUpdateOperationsInput | string
+    validFrom?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumSupplyEvidenceStatusFieldUpdateOperationsInput | $Enums.SupplyEvidenceStatus
+    verifiedById?: NullableIntFieldUpdateOperationsInput | number | null
+    verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    siteRequirements?: SupplierSiteEvidenceRequirementUncheckedUpdateManyWithoutEvidenceVersionNestedInput
+    itemRequirements?: ItemSupplyEvidenceRequirementUncheckedUpdateManyWithoutEvidenceVersionNestedInput
+  }
+
+  export type SupplyEvidenceVersionCreateManyInput = {
+    id?: number
+    companyId: number
+    supplierSiteId: number
+    documentKey: string
+    version: number
+    evidenceType: string
+    reference?: string | null
+    storageKey: string
+    validFrom?: Date | string | null
+    validUntil?: Date | string | null
+    status?: $Enums.SupplyEvidenceStatus
+    verifiedById?: number | null
+    verifiedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type SupplyEvidenceVersionUpdateManyMutationInput = {
+    companyId?: IntFieldUpdateOperationsInput | number
+    supplierSiteId?: IntFieldUpdateOperationsInput | number
+    documentKey?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    evidenceType?: StringFieldUpdateOperationsInput | string
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    storageKey?: StringFieldUpdateOperationsInput | string
+    validFrom?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumSupplyEvidenceStatusFieldUpdateOperationsInput | $Enums.SupplyEvidenceStatus
+    verifiedById?: NullableIntFieldUpdateOperationsInput | number | null
+    verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SupplyEvidenceVersionUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    companyId?: IntFieldUpdateOperationsInput | number
+    supplierSiteId?: IntFieldUpdateOperationsInput | number
+    documentKey?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    evidenceType?: StringFieldUpdateOperationsInput | string
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    storageKey?: StringFieldUpdateOperationsInput | string
+    validFrom?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumSupplyEvidenceStatusFieldUpdateOperationsInput | $Enums.SupplyEvidenceStatus
+    verifiedById?: NullableIntFieldUpdateOperationsInput | number | null
+    verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SupplierSiteEvidenceRequirementCreateInput = {
+    evidenceType: string
+    approval: SupplierSiteApprovalCreateNestedOneWithoutEvidenceRequirementsInput
+    evidenceVersion?: SupplyEvidenceVersionCreateNestedOneWithoutSiteRequirementsInput
+  }
+
+  export type SupplierSiteEvidenceRequirementUncheckedCreateInput = {
+    id?: number
+    companyId: number
+    manufacturingSiteId: number
+    supplierSiteId: number
+    approvalId: number
+    evidenceType: string
+    evidenceVersionId?: number | null
+  }
+
+  export type SupplierSiteEvidenceRequirementUpdateInput = {
+    evidenceType?: StringFieldUpdateOperationsInput | string
+    approval?: SupplierSiteApprovalUpdateOneRequiredWithoutEvidenceRequirementsNestedInput
+    evidenceVersion?: SupplyEvidenceVersionUpdateOneWithoutSiteRequirementsNestedInput
+  }
+
+  export type SupplierSiteEvidenceRequirementUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    companyId?: IntFieldUpdateOperationsInput | number
+    manufacturingSiteId?: IntFieldUpdateOperationsInput | number
+    supplierSiteId?: IntFieldUpdateOperationsInput | number
+    approvalId?: IntFieldUpdateOperationsInput | number
+    evidenceType?: StringFieldUpdateOperationsInput | string
+    evidenceVersionId?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type SupplierSiteEvidenceRequirementCreateManyInput = {
+    id?: number
+    companyId: number
+    manufacturingSiteId: number
+    supplierSiteId: number
+    approvalId: number
+    evidenceType: string
+    evidenceVersionId?: number | null
+  }
+
+  export type SupplierSiteEvidenceRequirementUpdateManyMutationInput = {
+    evidenceType?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type SupplierSiteEvidenceRequirementUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    companyId?: IntFieldUpdateOperationsInput | number
+    manufacturingSiteId?: IntFieldUpdateOperationsInput | number
+    supplierSiteId?: IntFieldUpdateOperationsInput | number
+    approvalId?: IntFieldUpdateOperationsInput | number
+    evidenceType?: StringFieldUpdateOperationsInput | string
+    evidenceVersionId?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type ItemSupplyEvidenceRequirementCreateInput = {
+    evidenceType: string
+    approval: ItemSupplyApprovalCreateNestedOneWithoutEvidenceRequirementsInput
+    evidenceVersion?: SupplyEvidenceVersionCreateNestedOneWithoutItemRequirementsInput
+  }
+
+  export type ItemSupplyEvidenceRequirementUncheckedCreateInput = {
+    id?: number
+    companyId: number
+    supplierSiteId: number
+    approvalId: number
+    evidenceType: string
+    evidenceVersionId?: number | null
+  }
+
+  export type ItemSupplyEvidenceRequirementUpdateInput = {
+    evidenceType?: StringFieldUpdateOperationsInput | string
+    approval?: ItemSupplyApprovalUpdateOneRequiredWithoutEvidenceRequirementsNestedInput
+    evidenceVersion?: SupplyEvidenceVersionUpdateOneWithoutItemRequirementsNestedInput
+  }
+
+  export type ItemSupplyEvidenceRequirementUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    companyId?: IntFieldUpdateOperationsInput | number
+    supplierSiteId?: IntFieldUpdateOperationsInput | number
+    approvalId?: IntFieldUpdateOperationsInput | number
+    evidenceType?: StringFieldUpdateOperationsInput | string
+    evidenceVersionId?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type ItemSupplyEvidenceRequirementCreateManyInput = {
+    id?: number
+    companyId: number
+    supplierSiteId: number
+    approvalId: number
+    evidenceType: string
+    evidenceVersionId?: number | null
+  }
+
+  export type ItemSupplyEvidenceRequirementUpdateManyMutationInput = {
+    evidenceType?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type ItemSupplyEvidenceRequirementUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    companyId?: IntFieldUpdateOperationsInput | number
+    supplierSiteId?: IntFieldUpdateOperationsInput | number
+    approvalId?: IntFieldUpdateOperationsInput | number
+    evidenceType?: StringFieldUpdateOperationsInput | string
+    evidenceVersionId?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -18291,6 +27612,12 @@ export namespace Prisma {
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
   }
 
+  export type ItemSpecificationRevisionListRelationFilter = {
+    every?: ItemSpecificationRevisionWhereInput
+    some?: ItemSpecificationRevisionWhereInput
+    none?: ItemSpecificationRevisionWhereInput
+  }
+
   export type RecipeLineListRelationFilter = {
     every?: RecipeLineWhereInput
     some?: RecipeLineWhereInput
@@ -18312,6 +27639,10 @@ export namespace Prisma {
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
+  }
+
+  export type ItemSpecificationRevisionOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type RecipeLineOrderByRelationAggregateInput = {
@@ -19218,6 +28549,501 @@ export namespace Prisma {
     salt?: SortOrder
   }
 
+  export type ItemSupplyApprovalListRelationFilter = {
+    every?: ItemSupplyApprovalWhereInput
+    some?: ItemSupplyApprovalWhereInput
+    none?: ItemSupplyApprovalWhereInput
+  }
+
+  export type ItemSupplyApprovalOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ItemSpecificationRevisionCompanyIdItemIdRevisionCompoundUniqueInput = {
+    companyId: number
+    itemId: number
+    revision: number
+  }
+
+  export type ItemSpecificationRevisionCompanyIdIdCompoundUniqueInput = {
+    companyId: number
+    id: number
+  }
+
+  export type ItemSpecificationRevisionCountOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    itemId?: SortOrder
+    revision?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ItemSpecificationRevisionAvgOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    itemId?: SortOrder
+    revision?: SortOrder
+  }
+
+  export type ItemSpecificationRevisionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    itemId?: SortOrder
+    revision?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ItemSpecificationRevisionMinOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    itemId?: SortOrder
+    revision?: SortOrder
+    notes?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type ItemSpecificationRevisionSumOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    itemId?: SortOrder
+    revision?: SortOrder
+  }
+
+  export type EnumSupplyApprovalStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.SupplyApprovalStatus | EnumSupplyApprovalStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.SupplyApprovalStatus[] | ListEnumSupplyApprovalStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SupplyApprovalStatus[] | ListEnumSupplyApprovalStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumSupplyApprovalStatusFilter<$PrismaModel> | $Enums.SupplyApprovalStatus
+  }
+
+  export type SupplierSiteEvidenceRequirementListRelationFilter = {
+    every?: SupplierSiteEvidenceRequirementWhereInput
+    some?: SupplierSiteEvidenceRequirementWhereInput
+    none?: SupplierSiteEvidenceRequirementWhereInput
+  }
+
+  export type SupplierSiteEvidenceRequirementOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type SupplierSiteApprovalCompanyIdManufacturingSiteIdSupplierSiteIdIdCompoundUniqueInput = {
+    companyId: number
+    manufacturingSiteId: number
+    supplierSiteId: number
+    id: number
+  }
+
+  export type SupplierSiteApprovalCountOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    manufacturingSiteId?: SortOrder
+    supplierSiteId?: SortOrder
+    status?: SortOrder
+    validFrom?: SortOrder
+    validUntil?: SortOrder
+    submittedById?: SortOrder
+    submittedAt?: SortOrder
+    decidedById?: SortOrder
+    decidedAt?: SortOrder
+    decisionReason?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SupplierSiteApprovalAvgOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    manufacturingSiteId?: SortOrder
+    supplierSiteId?: SortOrder
+    submittedById?: SortOrder
+    decidedById?: SortOrder
+  }
+
+  export type SupplierSiteApprovalMaxOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    manufacturingSiteId?: SortOrder
+    supplierSiteId?: SortOrder
+    status?: SortOrder
+    validFrom?: SortOrder
+    validUntil?: SortOrder
+    submittedById?: SortOrder
+    submittedAt?: SortOrder
+    decidedById?: SortOrder
+    decidedAt?: SortOrder
+    decisionReason?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SupplierSiteApprovalMinOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    manufacturingSiteId?: SortOrder
+    supplierSiteId?: SortOrder
+    status?: SortOrder
+    validFrom?: SortOrder
+    validUntil?: SortOrder
+    submittedById?: SortOrder
+    submittedAt?: SortOrder
+    decidedById?: SortOrder
+    decidedAt?: SortOrder
+    decisionReason?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type SupplierSiteApprovalSumOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    manufacturingSiteId?: SortOrder
+    supplierSiteId?: SortOrder
+    submittedById?: SortOrder
+    decidedById?: SortOrder
+  }
+
+  export type EnumSupplyApprovalStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SupplyApprovalStatus | EnumSupplyApprovalStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.SupplyApprovalStatus[] | ListEnumSupplyApprovalStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SupplyApprovalStatus[] | ListEnumSupplyApprovalStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumSupplyApprovalStatusWithAggregatesFilter<$PrismaModel> | $Enums.SupplyApprovalStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSupplyApprovalStatusFilter<$PrismaModel>
+    _max?: NestedEnumSupplyApprovalStatusFilter<$PrismaModel>
+  }
+
+  export type SupplierSiteApprovalScalarRelationFilter = {
+    is?: SupplierSiteApprovalWhereInput
+    isNot?: SupplierSiteApprovalWhereInput
+  }
+
+  export type ItemSpecificationRevisionScalarRelationFilter = {
+    is?: ItemSpecificationRevisionWhereInput
+    isNot?: ItemSpecificationRevisionWhereInput
+  }
+
+  export type ItemSupplyEvidenceRequirementListRelationFilter = {
+    every?: ItemSupplyEvidenceRequirementWhereInput
+    some?: ItemSupplyEvidenceRequirementWhereInput
+    none?: ItemSupplyEvidenceRequirementWhereInput
+  }
+
+  export type ItemSupplyEvidenceRequirementOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ItemSupplyApprovalCompanyIdSupplierSiteIdIdCompoundUniqueInput = {
+    companyId: number
+    supplierSiteId: number
+    id: number
+  }
+
+  export type ItemSupplyApprovalCountOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    manufacturingSiteId?: SortOrder
+    supplierSiteId?: SortOrder
+    supplierSiteApprovalId?: SortOrder
+    itemSpecificationRevisionId?: SortOrder
+    customerCompanyId?: SortOrder
+    status?: SortOrder
+    validFrom?: SortOrder
+    validUntil?: SortOrder
+    submittedById?: SortOrder
+    submittedAt?: SortOrder
+    decidedById?: SortOrder
+    decidedAt?: SortOrder
+    decisionReason?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ItemSupplyApprovalAvgOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    manufacturingSiteId?: SortOrder
+    supplierSiteId?: SortOrder
+    supplierSiteApprovalId?: SortOrder
+    itemSpecificationRevisionId?: SortOrder
+    customerCompanyId?: SortOrder
+    submittedById?: SortOrder
+    decidedById?: SortOrder
+  }
+
+  export type ItemSupplyApprovalMaxOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    manufacturingSiteId?: SortOrder
+    supplierSiteId?: SortOrder
+    supplierSiteApprovalId?: SortOrder
+    itemSpecificationRevisionId?: SortOrder
+    customerCompanyId?: SortOrder
+    status?: SortOrder
+    validFrom?: SortOrder
+    validUntil?: SortOrder
+    submittedById?: SortOrder
+    submittedAt?: SortOrder
+    decidedById?: SortOrder
+    decidedAt?: SortOrder
+    decisionReason?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ItemSupplyApprovalMinOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    manufacturingSiteId?: SortOrder
+    supplierSiteId?: SortOrder
+    supplierSiteApprovalId?: SortOrder
+    itemSpecificationRevisionId?: SortOrder
+    customerCompanyId?: SortOrder
+    status?: SortOrder
+    validFrom?: SortOrder
+    validUntil?: SortOrder
+    submittedById?: SortOrder
+    submittedAt?: SortOrder
+    decidedById?: SortOrder
+    decidedAt?: SortOrder
+    decisionReason?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type ItemSupplyApprovalSumOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    manufacturingSiteId?: SortOrder
+    supplierSiteId?: SortOrder
+    supplierSiteApprovalId?: SortOrder
+    itemSpecificationRevisionId?: SortOrder
+    customerCompanyId?: SortOrder
+    submittedById?: SortOrder
+    decidedById?: SortOrder
+  }
+
+  export type EnumSupplyEvidenceStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.SupplyEvidenceStatus | EnumSupplyEvidenceStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.SupplyEvidenceStatus[] | ListEnumSupplyEvidenceStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SupplyEvidenceStatus[] | ListEnumSupplyEvidenceStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumSupplyEvidenceStatusFilter<$PrismaModel> | $Enums.SupplyEvidenceStatus
+  }
+
+  export type SupplyEvidenceVersionCompanyIdSupplierSiteIdDocumentKeyVersionCompoundUniqueInput = {
+    companyId: number
+    supplierSiteId: number
+    documentKey: string
+    version: number
+  }
+
+  export type SupplyEvidenceVersionCompanyIdSupplierSiteIdIdCompoundUniqueInput = {
+    companyId: number
+    supplierSiteId: number
+    id: number
+  }
+
+  export type SupplyEvidenceVersionCountOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    supplierSiteId?: SortOrder
+    documentKey?: SortOrder
+    version?: SortOrder
+    evidenceType?: SortOrder
+    reference?: SortOrder
+    storageKey?: SortOrder
+    validFrom?: SortOrder
+    validUntil?: SortOrder
+    status?: SortOrder
+    verifiedById?: SortOrder
+    verifiedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type SupplyEvidenceVersionAvgOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    supplierSiteId?: SortOrder
+    version?: SortOrder
+    verifiedById?: SortOrder
+  }
+
+  export type SupplyEvidenceVersionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    supplierSiteId?: SortOrder
+    documentKey?: SortOrder
+    version?: SortOrder
+    evidenceType?: SortOrder
+    reference?: SortOrder
+    storageKey?: SortOrder
+    validFrom?: SortOrder
+    validUntil?: SortOrder
+    status?: SortOrder
+    verifiedById?: SortOrder
+    verifiedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type SupplyEvidenceVersionMinOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    supplierSiteId?: SortOrder
+    documentKey?: SortOrder
+    version?: SortOrder
+    evidenceType?: SortOrder
+    reference?: SortOrder
+    storageKey?: SortOrder
+    validFrom?: SortOrder
+    validUntil?: SortOrder
+    status?: SortOrder
+    verifiedById?: SortOrder
+    verifiedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type SupplyEvidenceVersionSumOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    supplierSiteId?: SortOrder
+    version?: SortOrder
+    verifiedById?: SortOrder
+  }
+
+  export type EnumSupplyEvidenceStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SupplyEvidenceStatus | EnumSupplyEvidenceStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.SupplyEvidenceStatus[] | ListEnumSupplyEvidenceStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SupplyEvidenceStatus[] | ListEnumSupplyEvidenceStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumSupplyEvidenceStatusWithAggregatesFilter<$PrismaModel> | $Enums.SupplyEvidenceStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSupplyEvidenceStatusFilter<$PrismaModel>
+    _max?: NestedEnumSupplyEvidenceStatusFilter<$PrismaModel>
+  }
+
+  export type SupplyEvidenceVersionNullableScalarRelationFilter = {
+    is?: SupplyEvidenceVersionWhereInput | null
+    isNot?: SupplyEvidenceVersionWhereInput | null
+  }
+
+  export type SupplierSiteEvidenceRequirementCompanyIdManufacturingSiteIdSupplierSiteIdApprovalIdEvidenceTypeCompoundUniqueInput = {
+    companyId: number
+    manufacturingSiteId: number
+    supplierSiteId: number
+    approvalId: number
+    evidenceType: string
+  }
+
+  export type SupplierSiteEvidenceRequirementCountOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    manufacturingSiteId?: SortOrder
+    supplierSiteId?: SortOrder
+    approvalId?: SortOrder
+    evidenceType?: SortOrder
+    evidenceVersionId?: SortOrder
+  }
+
+  export type SupplierSiteEvidenceRequirementAvgOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    manufacturingSiteId?: SortOrder
+    supplierSiteId?: SortOrder
+    approvalId?: SortOrder
+    evidenceVersionId?: SortOrder
+  }
+
+  export type SupplierSiteEvidenceRequirementMaxOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    manufacturingSiteId?: SortOrder
+    supplierSiteId?: SortOrder
+    approvalId?: SortOrder
+    evidenceType?: SortOrder
+    evidenceVersionId?: SortOrder
+  }
+
+  export type SupplierSiteEvidenceRequirementMinOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    manufacturingSiteId?: SortOrder
+    supplierSiteId?: SortOrder
+    approvalId?: SortOrder
+    evidenceType?: SortOrder
+    evidenceVersionId?: SortOrder
+  }
+
+  export type SupplierSiteEvidenceRequirementSumOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    manufacturingSiteId?: SortOrder
+    supplierSiteId?: SortOrder
+    approvalId?: SortOrder
+    evidenceVersionId?: SortOrder
+  }
+
+  export type ItemSupplyApprovalScalarRelationFilter = {
+    is?: ItemSupplyApprovalWhereInput
+    isNot?: ItemSupplyApprovalWhereInput
+  }
+
+  export type ItemSupplyEvidenceRequirementCompanyIdSupplierSiteIdApprovalIdEvidenceTypeCompoundUniqueInput = {
+    companyId: number
+    supplierSiteId: number
+    approvalId: number
+    evidenceType: string
+  }
+
+  export type ItemSupplyEvidenceRequirementCountOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    supplierSiteId?: SortOrder
+    approvalId?: SortOrder
+    evidenceType?: SortOrder
+    evidenceVersionId?: SortOrder
+  }
+
+  export type ItemSupplyEvidenceRequirementAvgOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    supplierSiteId?: SortOrder
+    approvalId?: SortOrder
+    evidenceVersionId?: SortOrder
+  }
+
+  export type ItemSupplyEvidenceRequirementMaxOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    supplierSiteId?: SortOrder
+    approvalId?: SortOrder
+    evidenceType?: SortOrder
+    evidenceVersionId?: SortOrder
+  }
+
+  export type ItemSupplyEvidenceRequirementMinOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    supplierSiteId?: SortOrder
+    approvalId?: SortOrder
+    evidenceType?: SortOrder
+    evidenceVersionId?: SortOrder
+  }
+
+  export type ItemSupplyEvidenceRequirementSumOrderByAggregateInput = {
+    id?: SortOrder
+    companyId?: SortOrder
+    supplierSiteId?: SortOrder
+    approvalId?: SortOrder
+    evidenceVersionId?: SortOrder
+  }
+
+  export type ItemSpecificationRevisionCreateNestedManyWithoutItemInput = {
+    create?: XOR<ItemSpecificationRevisionCreateWithoutItemInput, ItemSpecificationRevisionUncheckedCreateWithoutItemInput> | ItemSpecificationRevisionCreateWithoutItemInput[] | ItemSpecificationRevisionUncheckedCreateWithoutItemInput[]
+    connectOrCreate?: ItemSpecificationRevisionCreateOrConnectWithoutItemInput | ItemSpecificationRevisionCreateOrConnectWithoutItemInput[]
+    createMany?: ItemSpecificationRevisionCreateManyItemInputEnvelope
+    connect?: ItemSpecificationRevisionWhereUniqueInput | ItemSpecificationRevisionWhereUniqueInput[]
+  }
+
   export type RecipeLineCreateNestedManyWithoutComponentItemInput = {
     create?: XOR<RecipeLineCreateWithoutComponentItemInput, RecipeLineUncheckedCreateWithoutComponentItemInput> | RecipeLineCreateWithoutComponentItemInput[] | RecipeLineUncheckedCreateWithoutComponentItemInput[]
     connectOrCreate?: RecipeLineCreateOrConnectWithoutComponentItemInput | RecipeLineCreateOrConnectWithoutComponentItemInput[]
@@ -19237,6 +29063,13 @@ export namespace Prisma {
     connectOrCreate?: ProductPackagingLineCreateOrConnectWithoutItemInput | ProductPackagingLineCreateOrConnectWithoutItemInput[]
     createMany?: ProductPackagingLineCreateManyItemInputEnvelope
     connect?: ProductPackagingLineWhereUniqueInput | ProductPackagingLineWhereUniqueInput[]
+  }
+
+  export type ItemSpecificationRevisionUncheckedCreateNestedManyWithoutItemInput = {
+    create?: XOR<ItemSpecificationRevisionCreateWithoutItemInput, ItemSpecificationRevisionUncheckedCreateWithoutItemInput> | ItemSpecificationRevisionCreateWithoutItemInput[] | ItemSpecificationRevisionUncheckedCreateWithoutItemInput[]
+    connectOrCreate?: ItemSpecificationRevisionCreateOrConnectWithoutItemInput | ItemSpecificationRevisionCreateOrConnectWithoutItemInput[]
+    createMany?: ItemSpecificationRevisionCreateManyItemInputEnvelope
+    connect?: ItemSpecificationRevisionWhereUniqueInput | ItemSpecificationRevisionWhereUniqueInput[]
   }
 
   export type RecipeLineUncheckedCreateNestedManyWithoutComponentItemInput = {
@@ -19300,6 +29133,20 @@ export namespace Prisma {
     set?: Date | string
   }
 
+  export type ItemSpecificationRevisionUpdateManyWithoutItemNestedInput = {
+    create?: XOR<ItemSpecificationRevisionCreateWithoutItemInput, ItemSpecificationRevisionUncheckedCreateWithoutItemInput> | ItemSpecificationRevisionCreateWithoutItemInput[] | ItemSpecificationRevisionUncheckedCreateWithoutItemInput[]
+    connectOrCreate?: ItemSpecificationRevisionCreateOrConnectWithoutItemInput | ItemSpecificationRevisionCreateOrConnectWithoutItemInput[]
+    upsert?: ItemSpecificationRevisionUpsertWithWhereUniqueWithoutItemInput | ItemSpecificationRevisionUpsertWithWhereUniqueWithoutItemInput[]
+    createMany?: ItemSpecificationRevisionCreateManyItemInputEnvelope
+    set?: ItemSpecificationRevisionWhereUniqueInput | ItemSpecificationRevisionWhereUniqueInput[]
+    disconnect?: ItemSpecificationRevisionWhereUniqueInput | ItemSpecificationRevisionWhereUniqueInput[]
+    delete?: ItemSpecificationRevisionWhereUniqueInput | ItemSpecificationRevisionWhereUniqueInput[]
+    connect?: ItemSpecificationRevisionWhereUniqueInput | ItemSpecificationRevisionWhereUniqueInput[]
+    update?: ItemSpecificationRevisionUpdateWithWhereUniqueWithoutItemInput | ItemSpecificationRevisionUpdateWithWhereUniqueWithoutItemInput[]
+    updateMany?: ItemSpecificationRevisionUpdateManyWithWhereWithoutItemInput | ItemSpecificationRevisionUpdateManyWithWhereWithoutItemInput[]
+    deleteMany?: ItemSpecificationRevisionScalarWhereInput | ItemSpecificationRevisionScalarWhereInput[]
+  }
+
   export type RecipeLineUpdateManyWithoutComponentItemNestedInput = {
     create?: XOR<RecipeLineCreateWithoutComponentItemInput, RecipeLineUncheckedCreateWithoutComponentItemInput> | RecipeLineCreateWithoutComponentItemInput[] | RecipeLineUncheckedCreateWithoutComponentItemInput[]
     connectOrCreate?: RecipeLineCreateOrConnectWithoutComponentItemInput | RecipeLineCreateOrConnectWithoutComponentItemInput[]
@@ -19348,6 +29195,20 @@ export namespace Prisma {
     decrement?: number
     multiply?: number
     divide?: number
+  }
+
+  export type ItemSpecificationRevisionUncheckedUpdateManyWithoutItemNestedInput = {
+    create?: XOR<ItemSpecificationRevisionCreateWithoutItemInput, ItemSpecificationRevisionUncheckedCreateWithoutItemInput> | ItemSpecificationRevisionCreateWithoutItemInput[] | ItemSpecificationRevisionUncheckedCreateWithoutItemInput[]
+    connectOrCreate?: ItemSpecificationRevisionCreateOrConnectWithoutItemInput | ItemSpecificationRevisionCreateOrConnectWithoutItemInput[]
+    upsert?: ItemSpecificationRevisionUpsertWithWhereUniqueWithoutItemInput | ItemSpecificationRevisionUpsertWithWhereUniqueWithoutItemInput[]
+    createMany?: ItemSpecificationRevisionCreateManyItemInputEnvelope
+    set?: ItemSpecificationRevisionWhereUniqueInput | ItemSpecificationRevisionWhereUniqueInput[]
+    disconnect?: ItemSpecificationRevisionWhereUniqueInput | ItemSpecificationRevisionWhereUniqueInput[]
+    delete?: ItemSpecificationRevisionWhereUniqueInput | ItemSpecificationRevisionWhereUniqueInput[]
+    connect?: ItemSpecificationRevisionWhereUniqueInput | ItemSpecificationRevisionWhereUniqueInput[]
+    update?: ItemSpecificationRevisionUpdateWithWhereUniqueWithoutItemInput | ItemSpecificationRevisionUpdateWithWhereUniqueWithoutItemInput[]
+    updateMany?: ItemSpecificationRevisionUpdateManyWithWhereWithoutItemInput | ItemSpecificationRevisionUpdateManyWithWhereWithoutItemInput[]
+    deleteMany?: ItemSpecificationRevisionScalarWhereInput | ItemSpecificationRevisionScalarWhereInput[]
   }
 
   export type RecipeLineUncheckedUpdateManyWithoutComponentItemNestedInput = {
@@ -19798,6 +29659,368 @@ export namespace Prisma {
     update?: XOR<XOR<ProductUpdateToOneWithWhereWithoutNutritionalInfoInput, ProductUpdateWithoutNutritionalInfoInput>, ProductUncheckedUpdateWithoutNutritionalInfoInput>
   }
 
+  export type ItemCreateNestedOneWithoutSpecificationRevisionsInput = {
+    create?: XOR<ItemCreateWithoutSpecificationRevisionsInput, ItemUncheckedCreateWithoutSpecificationRevisionsInput>
+    connectOrCreate?: ItemCreateOrConnectWithoutSpecificationRevisionsInput
+    connect?: ItemWhereUniqueInput
+  }
+
+  export type ItemSupplyApprovalCreateNestedManyWithoutItemSpecificationRevisionInput = {
+    create?: XOR<ItemSupplyApprovalCreateWithoutItemSpecificationRevisionInput, ItemSupplyApprovalUncheckedCreateWithoutItemSpecificationRevisionInput> | ItemSupplyApprovalCreateWithoutItemSpecificationRevisionInput[] | ItemSupplyApprovalUncheckedCreateWithoutItemSpecificationRevisionInput[]
+    connectOrCreate?: ItemSupplyApprovalCreateOrConnectWithoutItemSpecificationRevisionInput | ItemSupplyApprovalCreateOrConnectWithoutItemSpecificationRevisionInput[]
+    createMany?: ItemSupplyApprovalCreateManyItemSpecificationRevisionInputEnvelope
+    connect?: ItemSupplyApprovalWhereUniqueInput | ItemSupplyApprovalWhereUniqueInput[]
+  }
+
+  export type ItemSupplyApprovalUncheckedCreateNestedManyWithoutItemSpecificationRevisionInput = {
+    create?: XOR<ItemSupplyApprovalCreateWithoutItemSpecificationRevisionInput, ItemSupplyApprovalUncheckedCreateWithoutItemSpecificationRevisionInput> | ItemSupplyApprovalCreateWithoutItemSpecificationRevisionInput[] | ItemSupplyApprovalUncheckedCreateWithoutItemSpecificationRevisionInput[]
+    connectOrCreate?: ItemSupplyApprovalCreateOrConnectWithoutItemSpecificationRevisionInput | ItemSupplyApprovalCreateOrConnectWithoutItemSpecificationRevisionInput[]
+    createMany?: ItemSupplyApprovalCreateManyItemSpecificationRevisionInputEnvelope
+    connect?: ItemSupplyApprovalWhereUniqueInput | ItemSupplyApprovalWhereUniqueInput[]
+  }
+
+  export type ItemUpdateOneRequiredWithoutSpecificationRevisionsNestedInput = {
+    create?: XOR<ItemCreateWithoutSpecificationRevisionsInput, ItemUncheckedCreateWithoutSpecificationRevisionsInput>
+    connectOrCreate?: ItemCreateOrConnectWithoutSpecificationRevisionsInput
+    upsert?: ItemUpsertWithoutSpecificationRevisionsInput
+    connect?: ItemWhereUniqueInput
+    update?: XOR<XOR<ItemUpdateToOneWithWhereWithoutSpecificationRevisionsInput, ItemUpdateWithoutSpecificationRevisionsInput>, ItemUncheckedUpdateWithoutSpecificationRevisionsInput>
+  }
+
+  export type ItemSupplyApprovalUpdateManyWithoutItemSpecificationRevisionNestedInput = {
+    create?: XOR<ItemSupplyApprovalCreateWithoutItemSpecificationRevisionInput, ItemSupplyApprovalUncheckedCreateWithoutItemSpecificationRevisionInput> | ItemSupplyApprovalCreateWithoutItemSpecificationRevisionInput[] | ItemSupplyApprovalUncheckedCreateWithoutItemSpecificationRevisionInput[]
+    connectOrCreate?: ItemSupplyApprovalCreateOrConnectWithoutItemSpecificationRevisionInput | ItemSupplyApprovalCreateOrConnectWithoutItemSpecificationRevisionInput[]
+    upsert?: ItemSupplyApprovalUpsertWithWhereUniqueWithoutItemSpecificationRevisionInput | ItemSupplyApprovalUpsertWithWhereUniqueWithoutItemSpecificationRevisionInput[]
+    createMany?: ItemSupplyApprovalCreateManyItemSpecificationRevisionInputEnvelope
+    set?: ItemSupplyApprovalWhereUniqueInput | ItemSupplyApprovalWhereUniqueInput[]
+    disconnect?: ItemSupplyApprovalWhereUniqueInput | ItemSupplyApprovalWhereUniqueInput[]
+    delete?: ItemSupplyApprovalWhereUniqueInput | ItemSupplyApprovalWhereUniqueInput[]
+    connect?: ItemSupplyApprovalWhereUniqueInput | ItemSupplyApprovalWhereUniqueInput[]
+    update?: ItemSupplyApprovalUpdateWithWhereUniqueWithoutItemSpecificationRevisionInput | ItemSupplyApprovalUpdateWithWhereUniqueWithoutItemSpecificationRevisionInput[]
+    updateMany?: ItemSupplyApprovalUpdateManyWithWhereWithoutItemSpecificationRevisionInput | ItemSupplyApprovalUpdateManyWithWhereWithoutItemSpecificationRevisionInput[]
+    deleteMany?: ItemSupplyApprovalScalarWhereInput | ItemSupplyApprovalScalarWhereInput[]
+  }
+
+  export type ItemSupplyApprovalUncheckedUpdateManyWithoutItemSpecificationRevisionNestedInput = {
+    create?: XOR<ItemSupplyApprovalCreateWithoutItemSpecificationRevisionInput, ItemSupplyApprovalUncheckedCreateWithoutItemSpecificationRevisionInput> | ItemSupplyApprovalCreateWithoutItemSpecificationRevisionInput[] | ItemSupplyApprovalUncheckedCreateWithoutItemSpecificationRevisionInput[]
+    connectOrCreate?: ItemSupplyApprovalCreateOrConnectWithoutItemSpecificationRevisionInput | ItemSupplyApprovalCreateOrConnectWithoutItemSpecificationRevisionInput[]
+    upsert?: ItemSupplyApprovalUpsertWithWhereUniqueWithoutItemSpecificationRevisionInput | ItemSupplyApprovalUpsertWithWhereUniqueWithoutItemSpecificationRevisionInput[]
+    createMany?: ItemSupplyApprovalCreateManyItemSpecificationRevisionInputEnvelope
+    set?: ItemSupplyApprovalWhereUniqueInput | ItemSupplyApprovalWhereUniqueInput[]
+    disconnect?: ItemSupplyApprovalWhereUniqueInput | ItemSupplyApprovalWhereUniqueInput[]
+    delete?: ItemSupplyApprovalWhereUniqueInput | ItemSupplyApprovalWhereUniqueInput[]
+    connect?: ItemSupplyApprovalWhereUniqueInput | ItemSupplyApprovalWhereUniqueInput[]
+    update?: ItemSupplyApprovalUpdateWithWhereUniqueWithoutItemSpecificationRevisionInput | ItemSupplyApprovalUpdateWithWhereUniqueWithoutItemSpecificationRevisionInput[]
+    updateMany?: ItemSupplyApprovalUpdateManyWithWhereWithoutItemSpecificationRevisionInput | ItemSupplyApprovalUpdateManyWithWhereWithoutItemSpecificationRevisionInput[]
+    deleteMany?: ItemSupplyApprovalScalarWhereInput | ItemSupplyApprovalScalarWhereInput[]
+  }
+
+  export type ItemSupplyApprovalCreateNestedManyWithoutSupplierSiteApprovalInput = {
+    create?: XOR<ItemSupplyApprovalCreateWithoutSupplierSiteApprovalInput, ItemSupplyApprovalUncheckedCreateWithoutSupplierSiteApprovalInput> | ItemSupplyApprovalCreateWithoutSupplierSiteApprovalInput[] | ItemSupplyApprovalUncheckedCreateWithoutSupplierSiteApprovalInput[]
+    connectOrCreate?: ItemSupplyApprovalCreateOrConnectWithoutSupplierSiteApprovalInput | ItemSupplyApprovalCreateOrConnectWithoutSupplierSiteApprovalInput[]
+    createMany?: ItemSupplyApprovalCreateManySupplierSiteApprovalInputEnvelope
+    connect?: ItemSupplyApprovalWhereUniqueInput | ItemSupplyApprovalWhereUniqueInput[]
+  }
+
+  export type SupplierSiteEvidenceRequirementCreateNestedManyWithoutApprovalInput = {
+    create?: XOR<SupplierSiteEvidenceRequirementCreateWithoutApprovalInput, SupplierSiteEvidenceRequirementUncheckedCreateWithoutApprovalInput> | SupplierSiteEvidenceRequirementCreateWithoutApprovalInput[] | SupplierSiteEvidenceRequirementUncheckedCreateWithoutApprovalInput[]
+    connectOrCreate?: SupplierSiteEvidenceRequirementCreateOrConnectWithoutApprovalInput | SupplierSiteEvidenceRequirementCreateOrConnectWithoutApprovalInput[]
+    createMany?: SupplierSiteEvidenceRequirementCreateManyApprovalInputEnvelope
+    connect?: SupplierSiteEvidenceRequirementWhereUniqueInput | SupplierSiteEvidenceRequirementWhereUniqueInput[]
+  }
+
+  export type ItemSupplyApprovalUncheckedCreateNestedManyWithoutSupplierSiteApprovalInput = {
+    create?: XOR<ItemSupplyApprovalCreateWithoutSupplierSiteApprovalInput, ItemSupplyApprovalUncheckedCreateWithoutSupplierSiteApprovalInput> | ItemSupplyApprovalCreateWithoutSupplierSiteApprovalInput[] | ItemSupplyApprovalUncheckedCreateWithoutSupplierSiteApprovalInput[]
+    connectOrCreate?: ItemSupplyApprovalCreateOrConnectWithoutSupplierSiteApprovalInput | ItemSupplyApprovalCreateOrConnectWithoutSupplierSiteApprovalInput[]
+    createMany?: ItemSupplyApprovalCreateManySupplierSiteApprovalInputEnvelope
+    connect?: ItemSupplyApprovalWhereUniqueInput | ItemSupplyApprovalWhereUniqueInput[]
+  }
+
+  export type SupplierSiteEvidenceRequirementUncheckedCreateNestedManyWithoutApprovalInput = {
+    create?: XOR<SupplierSiteEvidenceRequirementCreateWithoutApprovalInput, SupplierSiteEvidenceRequirementUncheckedCreateWithoutApprovalInput> | SupplierSiteEvidenceRequirementCreateWithoutApprovalInput[] | SupplierSiteEvidenceRequirementUncheckedCreateWithoutApprovalInput[]
+    connectOrCreate?: SupplierSiteEvidenceRequirementCreateOrConnectWithoutApprovalInput | SupplierSiteEvidenceRequirementCreateOrConnectWithoutApprovalInput[]
+    createMany?: SupplierSiteEvidenceRequirementCreateManyApprovalInputEnvelope
+    connect?: SupplierSiteEvidenceRequirementWhereUniqueInput | SupplierSiteEvidenceRequirementWhereUniqueInput[]
+  }
+
+  export type EnumSupplyApprovalStatusFieldUpdateOperationsInput = {
+    set?: $Enums.SupplyApprovalStatus
+  }
+
+  export type ItemSupplyApprovalUpdateManyWithoutSupplierSiteApprovalNestedInput = {
+    create?: XOR<ItemSupplyApprovalCreateWithoutSupplierSiteApprovalInput, ItemSupplyApprovalUncheckedCreateWithoutSupplierSiteApprovalInput> | ItemSupplyApprovalCreateWithoutSupplierSiteApprovalInput[] | ItemSupplyApprovalUncheckedCreateWithoutSupplierSiteApprovalInput[]
+    connectOrCreate?: ItemSupplyApprovalCreateOrConnectWithoutSupplierSiteApprovalInput | ItemSupplyApprovalCreateOrConnectWithoutSupplierSiteApprovalInput[]
+    upsert?: ItemSupplyApprovalUpsertWithWhereUniqueWithoutSupplierSiteApprovalInput | ItemSupplyApprovalUpsertWithWhereUniqueWithoutSupplierSiteApprovalInput[]
+    createMany?: ItemSupplyApprovalCreateManySupplierSiteApprovalInputEnvelope
+    set?: ItemSupplyApprovalWhereUniqueInput | ItemSupplyApprovalWhereUniqueInput[]
+    disconnect?: ItemSupplyApprovalWhereUniqueInput | ItemSupplyApprovalWhereUniqueInput[]
+    delete?: ItemSupplyApprovalWhereUniqueInput | ItemSupplyApprovalWhereUniqueInput[]
+    connect?: ItemSupplyApprovalWhereUniqueInput | ItemSupplyApprovalWhereUniqueInput[]
+    update?: ItemSupplyApprovalUpdateWithWhereUniqueWithoutSupplierSiteApprovalInput | ItemSupplyApprovalUpdateWithWhereUniqueWithoutSupplierSiteApprovalInput[]
+    updateMany?: ItemSupplyApprovalUpdateManyWithWhereWithoutSupplierSiteApprovalInput | ItemSupplyApprovalUpdateManyWithWhereWithoutSupplierSiteApprovalInput[]
+    deleteMany?: ItemSupplyApprovalScalarWhereInput | ItemSupplyApprovalScalarWhereInput[]
+  }
+
+  export type SupplierSiteEvidenceRequirementUpdateManyWithoutApprovalNestedInput = {
+    create?: XOR<SupplierSiteEvidenceRequirementCreateWithoutApprovalInput, SupplierSiteEvidenceRequirementUncheckedCreateWithoutApprovalInput> | SupplierSiteEvidenceRequirementCreateWithoutApprovalInput[] | SupplierSiteEvidenceRequirementUncheckedCreateWithoutApprovalInput[]
+    connectOrCreate?: SupplierSiteEvidenceRequirementCreateOrConnectWithoutApprovalInput | SupplierSiteEvidenceRequirementCreateOrConnectWithoutApprovalInput[]
+    upsert?: SupplierSiteEvidenceRequirementUpsertWithWhereUniqueWithoutApprovalInput | SupplierSiteEvidenceRequirementUpsertWithWhereUniqueWithoutApprovalInput[]
+    createMany?: SupplierSiteEvidenceRequirementCreateManyApprovalInputEnvelope
+    set?: SupplierSiteEvidenceRequirementWhereUniqueInput | SupplierSiteEvidenceRequirementWhereUniqueInput[]
+    disconnect?: SupplierSiteEvidenceRequirementWhereUniqueInput | SupplierSiteEvidenceRequirementWhereUniqueInput[]
+    delete?: SupplierSiteEvidenceRequirementWhereUniqueInput | SupplierSiteEvidenceRequirementWhereUniqueInput[]
+    connect?: SupplierSiteEvidenceRequirementWhereUniqueInput | SupplierSiteEvidenceRequirementWhereUniqueInput[]
+    update?: SupplierSiteEvidenceRequirementUpdateWithWhereUniqueWithoutApprovalInput | SupplierSiteEvidenceRequirementUpdateWithWhereUniqueWithoutApprovalInput[]
+    updateMany?: SupplierSiteEvidenceRequirementUpdateManyWithWhereWithoutApprovalInput | SupplierSiteEvidenceRequirementUpdateManyWithWhereWithoutApprovalInput[]
+    deleteMany?: SupplierSiteEvidenceRequirementScalarWhereInput | SupplierSiteEvidenceRequirementScalarWhereInput[]
+  }
+
+  export type ItemSupplyApprovalUncheckedUpdateManyWithoutSupplierSiteApprovalNestedInput = {
+    create?: XOR<ItemSupplyApprovalCreateWithoutSupplierSiteApprovalInput, ItemSupplyApprovalUncheckedCreateWithoutSupplierSiteApprovalInput> | ItemSupplyApprovalCreateWithoutSupplierSiteApprovalInput[] | ItemSupplyApprovalUncheckedCreateWithoutSupplierSiteApprovalInput[]
+    connectOrCreate?: ItemSupplyApprovalCreateOrConnectWithoutSupplierSiteApprovalInput | ItemSupplyApprovalCreateOrConnectWithoutSupplierSiteApprovalInput[]
+    upsert?: ItemSupplyApprovalUpsertWithWhereUniqueWithoutSupplierSiteApprovalInput | ItemSupplyApprovalUpsertWithWhereUniqueWithoutSupplierSiteApprovalInput[]
+    createMany?: ItemSupplyApprovalCreateManySupplierSiteApprovalInputEnvelope
+    set?: ItemSupplyApprovalWhereUniqueInput | ItemSupplyApprovalWhereUniqueInput[]
+    disconnect?: ItemSupplyApprovalWhereUniqueInput | ItemSupplyApprovalWhereUniqueInput[]
+    delete?: ItemSupplyApprovalWhereUniqueInput | ItemSupplyApprovalWhereUniqueInput[]
+    connect?: ItemSupplyApprovalWhereUniqueInput | ItemSupplyApprovalWhereUniqueInput[]
+    update?: ItemSupplyApprovalUpdateWithWhereUniqueWithoutSupplierSiteApprovalInput | ItemSupplyApprovalUpdateWithWhereUniqueWithoutSupplierSiteApprovalInput[]
+    updateMany?: ItemSupplyApprovalUpdateManyWithWhereWithoutSupplierSiteApprovalInput | ItemSupplyApprovalUpdateManyWithWhereWithoutSupplierSiteApprovalInput[]
+    deleteMany?: ItemSupplyApprovalScalarWhereInput | ItemSupplyApprovalScalarWhereInput[]
+  }
+
+  export type SupplierSiteEvidenceRequirementUncheckedUpdateManyWithoutApprovalNestedInput = {
+    create?: XOR<SupplierSiteEvidenceRequirementCreateWithoutApprovalInput, SupplierSiteEvidenceRequirementUncheckedCreateWithoutApprovalInput> | SupplierSiteEvidenceRequirementCreateWithoutApprovalInput[] | SupplierSiteEvidenceRequirementUncheckedCreateWithoutApprovalInput[]
+    connectOrCreate?: SupplierSiteEvidenceRequirementCreateOrConnectWithoutApprovalInput | SupplierSiteEvidenceRequirementCreateOrConnectWithoutApprovalInput[]
+    upsert?: SupplierSiteEvidenceRequirementUpsertWithWhereUniqueWithoutApprovalInput | SupplierSiteEvidenceRequirementUpsertWithWhereUniqueWithoutApprovalInput[]
+    createMany?: SupplierSiteEvidenceRequirementCreateManyApprovalInputEnvelope
+    set?: SupplierSiteEvidenceRequirementWhereUniqueInput | SupplierSiteEvidenceRequirementWhereUniqueInput[]
+    disconnect?: SupplierSiteEvidenceRequirementWhereUniqueInput | SupplierSiteEvidenceRequirementWhereUniqueInput[]
+    delete?: SupplierSiteEvidenceRequirementWhereUniqueInput | SupplierSiteEvidenceRequirementWhereUniqueInput[]
+    connect?: SupplierSiteEvidenceRequirementWhereUniqueInput | SupplierSiteEvidenceRequirementWhereUniqueInput[]
+    update?: SupplierSiteEvidenceRequirementUpdateWithWhereUniqueWithoutApprovalInput | SupplierSiteEvidenceRequirementUpdateWithWhereUniqueWithoutApprovalInput[]
+    updateMany?: SupplierSiteEvidenceRequirementUpdateManyWithWhereWithoutApprovalInput | SupplierSiteEvidenceRequirementUpdateManyWithWhereWithoutApprovalInput[]
+    deleteMany?: SupplierSiteEvidenceRequirementScalarWhereInput | SupplierSiteEvidenceRequirementScalarWhereInput[]
+  }
+
+  export type SupplierSiteApprovalCreateNestedOneWithoutItemApprovalsInput = {
+    create?: XOR<SupplierSiteApprovalCreateWithoutItemApprovalsInput, SupplierSiteApprovalUncheckedCreateWithoutItemApprovalsInput>
+    connectOrCreate?: SupplierSiteApprovalCreateOrConnectWithoutItemApprovalsInput
+    connect?: SupplierSiteApprovalWhereUniqueInput
+  }
+
+  export type ItemSpecificationRevisionCreateNestedOneWithoutApprovalsInput = {
+    create?: XOR<ItemSpecificationRevisionCreateWithoutApprovalsInput, ItemSpecificationRevisionUncheckedCreateWithoutApprovalsInput>
+    connectOrCreate?: ItemSpecificationRevisionCreateOrConnectWithoutApprovalsInput
+    connect?: ItemSpecificationRevisionWhereUniqueInput
+  }
+
+  export type ItemSupplyEvidenceRequirementCreateNestedManyWithoutApprovalInput = {
+    create?: XOR<ItemSupplyEvidenceRequirementCreateWithoutApprovalInput, ItemSupplyEvidenceRequirementUncheckedCreateWithoutApprovalInput> | ItemSupplyEvidenceRequirementCreateWithoutApprovalInput[] | ItemSupplyEvidenceRequirementUncheckedCreateWithoutApprovalInput[]
+    connectOrCreate?: ItemSupplyEvidenceRequirementCreateOrConnectWithoutApprovalInput | ItemSupplyEvidenceRequirementCreateOrConnectWithoutApprovalInput[]
+    createMany?: ItemSupplyEvidenceRequirementCreateManyApprovalInputEnvelope
+    connect?: ItemSupplyEvidenceRequirementWhereUniqueInput | ItemSupplyEvidenceRequirementWhereUniqueInput[]
+  }
+
+  export type ItemSupplyEvidenceRequirementUncheckedCreateNestedManyWithoutApprovalInput = {
+    create?: XOR<ItemSupplyEvidenceRequirementCreateWithoutApprovalInput, ItemSupplyEvidenceRequirementUncheckedCreateWithoutApprovalInput> | ItemSupplyEvidenceRequirementCreateWithoutApprovalInput[] | ItemSupplyEvidenceRequirementUncheckedCreateWithoutApprovalInput[]
+    connectOrCreate?: ItemSupplyEvidenceRequirementCreateOrConnectWithoutApprovalInput | ItemSupplyEvidenceRequirementCreateOrConnectWithoutApprovalInput[]
+    createMany?: ItemSupplyEvidenceRequirementCreateManyApprovalInputEnvelope
+    connect?: ItemSupplyEvidenceRequirementWhereUniqueInput | ItemSupplyEvidenceRequirementWhereUniqueInput[]
+  }
+
+  export type SupplierSiteApprovalUpdateOneRequiredWithoutItemApprovalsNestedInput = {
+    create?: XOR<SupplierSiteApprovalCreateWithoutItemApprovalsInput, SupplierSiteApprovalUncheckedCreateWithoutItemApprovalsInput>
+    connectOrCreate?: SupplierSiteApprovalCreateOrConnectWithoutItemApprovalsInput
+    upsert?: SupplierSiteApprovalUpsertWithoutItemApprovalsInput
+    connect?: SupplierSiteApprovalWhereUniqueInput
+    update?: XOR<XOR<SupplierSiteApprovalUpdateToOneWithWhereWithoutItemApprovalsInput, SupplierSiteApprovalUpdateWithoutItemApprovalsInput>, SupplierSiteApprovalUncheckedUpdateWithoutItemApprovalsInput>
+  }
+
+  export type ItemSpecificationRevisionUpdateOneRequiredWithoutApprovalsNestedInput = {
+    create?: XOR<ItemSpecificationRevisionCreateWithoutApprovalsInput, ItemSpecificationRevisionUncheckedCreateWithoutApprovalsInput>
+    connectOrCreate?: ItemSpecificationRevisionCreateOrConnectWithoutApprovalsInput
+    upsert?: ItemSpecificationRevisionUpsertWithoutApprovalsInput
+    connect?: ItemSpecificationRevisionWhereUniqueInput
+    update?: XOR<XOR<ItemSpecificationRevisionUpdateToOneWithWhereWithoutApprovalsInput, ItemSpecificationRevisionUpdateWithoutApprovalsInput>, ItemSpecificationRevisionUncheckedUpdateWithoutApprovalsInput>
+  }
+
+  export type ItemSupplyEvidenceRequirementUpdateManyWithoutApprovalNestedInput = {
+    create?: XOR<ItemSupplyEvidenceRequirementCreateWithoutApprovalInput, ItemSupplyEvidenceRequirementUncheckedCreateWithoutApprovalInput> | ItemSupplyEvidenceRequirementCreateWithoutApprovalInput[] | ItemSupplyEvidenceRequirementUncheckedCreateWithoutApprovalInput[]
+    connectOrCreate?: ItemSupplyEvidenceRequirementCreateOrConnectWithoutApprovalInput | ItemSupplyEvidenceRequirementCreateOrConnectWithoutApprovalInput[]
+    upsert?: ItemSupplyEvidenceRequirementUpsertWithWhereUniqueWithoutApprovalInput | ItemSupplyEvidenceRequirementUpsertWithWhereUniqueWithoutApprovalInput[]
+    createMany?: ItemSupplyEvidenceRequirementCreateManyApprovalInputEnvelope
+    set?: ItemSupplyEvidenceRequirementWhereUniqueInput | ItemSupplyEvidenceRequirementWhereUniqueInput[]
+    disconnect?: ItemSupplyEvidenceRequirementWhereUniqueInput | ItemSupplyEvidenceRequirementWhereUniqueInput[]
+    delete?: ItemSupplyEvidenceRequirementWhereUniqueInput | ItemSupplyEvidenceRequirementWhereUniqueInput[]
+    connect?: ItemSupplyEvidenceRequirementWhereUniqueInput | ItemSupplyEvidenceRequirementWhereUniqueInput[]
+    update?: ItemSupplyEvidenceRequirementUpdateWithWhereUniqueWithoutApprovalInput | ItemSupplyEvidenceRequirementUpdateWithWhereUniqueWithoutApprovalInput[]
+    updateMany?: ItemSupplyEvidenceRequirementUpdateManyWithWhereWithoutApprovalInput | ItemSupplyEvidenceRequirementUpdateManyWithWhereWithoutApprovalInput[]
+    deleteMany?: ItemSupplyEvidenceRequirementScalarWhereInput | ItemSupplyEvidenceRequirementScalarWhereInput[]
+  }
+
+  export type ItemSupplyEvidenceRequirementUncheckedUpdateManyWithoutApprovalNestedInput = {
+    create?: XOR<ItemSupplyEvidenceRequirementCreateWithoutApprovalInput, ItemSupplyEvidenceRequirementUncheckedCreateWithoutApprovalInput> | ItemSupplyEvidenceRequirementCreateWithoutApprovalInput[] | ItemSupplyEvidenceRequirementUncheckedCreateWithoutApprovalInput[]
+    connectOrCreate?: ItemSupplyEvidenceRequirementCreateOrConnectWithoutApprovalInput | ItemSupplyEvidenceRequirementCreateOrConnectWithoutApprovalInput[]
+    upsert?: ItemSupplyEvidenceRequirementUpsertWithWhereUniqueWithoutApprovalInput | ItemSupplyEvidenceRequirementUpsertWithWhereUniqueWithoutApprovalInput[]
+    createMany?: ItemSupplyEvidenceRequirementCreateManyApprovalInputEnvelope
+    set?: ItemSupplyEvidenceRequirementWhereUniqueInput | ItemSupplyEvidenceRequirementWhereUniqueInput[]
+    disconnect?: ItemSupplyEvidenceRequirementWhereUniqueInput | ItemSupplyEvidenceRequirementWhereUniqueInput[]
+    delete?: ItemSupplyEvidenceRequirementWhereUniqueInput | ItemSupplyEvidenceRequirementWhereUniqueInput[]
+    connect?: ItemSupplyEvidenceRequirementWhereUniqueInput | ItemSupplyEvidenceRequirementWhereUniqueInput[]
+    update?: ItemSupplyEvidenceRequirementUpdateWithWhereUniqueWithoutApprovalInput | ItemSupplyEvidenceRequirementUpdateWithWhereUniqueWithoutApprovalInput[]
+    updateMany?: ItemSupplyEvidenceRequirementUpdateManyWithWhereWithoutApprovalInput | ItemSupplyEvidenceRequirementUpdateManyWithWhereWithoutApprovalInput[]
+    deleteMany?: ItemSupplyEvidenceRequirementScalarWhereInput | ItemSupplyEvidenceRequirementScalarWhereInput[]
+  }
+
+  export type SupplierSiteEvidenceRequirementCreateNestedManyWithoutEvidenceVersionInput = {
+    create?: XOR<SupplierSiteEvidenceRequirementCreateWithoutEvidenceVersionInput, SupplierSiteEvidenceRequirementUncheckedCreateWithoutEvidenceVersionInput> | SupplierSiteEvidenceRequirementCreateWithoutEvidenceVersionInput[] | SupplierSiteEvidenceRequirementUncheckedCreateWithoutEvidenceVersionInput[]
+    connectOrCreate?: SupplierSiteEvidenceRequirementCreateOrConnectWithoutEvidenceVersionInput | SupplierSiteEvidenceRequirementCreateOrConnectWithoutEvidenceVersionInput[]
+    createMany?: SupplierSiteEvidenceRequirementCreateManyEvidenceVersionInputEnvelope
+    connect?: SupplierSiteEvidenceRequirementWhereUniqueInput | SupplierSiteEvidenceRequirementWhereUniqueInput[]
+  }
+
+  export type ItemSupplyEvidenceRequirementCreateNestedManyWithoutEvidenceVersionInput = {
+    create?: XOR<ItemSupplyEvidenceRequirementCreateWithoutEvidenceVersionInput, ItemSupplyEvidenceRequirementUncheckedCreateWithoutEvidenceVersionInput> | ItemSupplyEvidenceRequirementCreateWithoutEvidenceVersionInput[] | ItemSupplyEvidenceRequirementUncheckedCreateWithoutEvidenceVersionInput[]
+    connectOrCreate?: ItemSupplyEvidenceRequirementCreateOrConnectWithoutEvidenceVersionInput | ItemSupplyEvidenceRequirementCreateOrConnectWithoutEvidenceVersionInput[]
+    createMany?: ItemSupplyEvidenceRequirementCreateManyEvidenceVersionInputEnvelope
+    connect?: ItemSupplyEvidenceRequirementWhereUniqueInput | ItemSupplyEvidenceRequirementWhereUniqueInput[]
+  }
+
+  export type SupplierSiteEvidenceRequirementUncheckedCreateNestedManyWithoutEvidenceVersionInput = {
+    create?: XOR<SupplierSiteEvidenceRequirementCreateWithoutEvidenceVersionInput, SupplierSiteEvidenceRequirementUncheckedCreateWithoutEvidenceVersionInput> | SupplierSiteEvidenceRequirementCreateWithoutEvidenceVersionInput[] | SupplierSiteEvidenceRequirementUncheckedCreateWithoutEvidenceVersionInput[]
+    connectOrCreate?: SupplierSiteEvidenceRequirementCreateOrConnectWithoutEvidenceVersionInput | SupplierSiteEvidenceRequirementCreateOrConnectWithoutEvidenceVersionInput[]
+    createMany?: SupplierSiteEvidenceRequirementCreateManyEvidenceVersionInputEnvelope
+    connect?: SupplierSiteEvidenceRequirementWhereUniqueInput | SupplierSiteEvidenceRequirementWhereUniqueInput[]
+  }
+
+  export type ItemSupplyEvidenceRequirementUncheckedCreateNestedManyWithoutEvidenceVersionInput = {
+    create?: XOR<ItemSupplyEvidenceRequirementCreateWithoutEvidenceVersionInput, ItemSupplyEvidenceRequirementUncheckedCreateWithoutEvidenceVersionInput> | ItemSupplyEvidenceRequirementCreateWithoutEvidenceVersionInput[] | ItemSupplyEvidenceRequirementUncheckedCreateWithoutEvidenceVersionInput[]
+    connectOrCreate?: ItemSupplyEvidenceRequirementCreateOrConnectWithoutEvidenceVersionInput | ItemSupplyEvidenceRequirementCreateOrConnectWithoutEvidenceVersionInput[]
+    createMany?: ItemSupplyEvidenceRequirementCreateManyEvidenceVersionInputEnvelope
+    connect?: ItemSupplyEvidenceRequirementWhereUniqueInput | ItemSupplyEvidenceRequirementWhereUniqueInput[]
+  }
+
+  export type EnumSupplyEvidenceStatusFieldUpdateOperationsInput = {
+    set?: $Enums.SupplyEvidenceStatus
+  }
+
+  export type SupplierSiteEvidenceRequirementUpdateManyWithoutEvidenceVersionNestedInput = {
+    create?: XOR<SupplierSiteEvidenceRequirementCreateWithoutEvidenceVersionInput, SupplierSiteEvidenceRequirementUncheckedCreateWithoutEvidenceVersionInput> | SupplierSiteEvidenceRequirementCreateWithoutEvidenceVersionInput[] | SupplierSiteEvidenceRequirementUncheckedCreateWithoutEvidenceVersionInput[]
+    connectOrCreate?: SupplierSiteEvidenceRequirementCreateOrConnectWithoutEvidenceVersionInput | SupplierSiteEvidenceRequirementCreateOrConnectWithoutEvidenceVersionInput[]
+    upsert?: SupplierSiteEvidenceRequirementUpsertWithWhereUniqueWithoutEvidenceVersionInput | SupplierSiteEvidenceRequirementUpsertWithWhereUniqueWithoutEvidenceVersionInput[]
+    createMany?: SupplierSiteEvidenceRequirementCreateManyEvidenceVersionInputEnvelope
+    set?: SupplierSiteEvidenceRequirementWhereUniqueInput | SupplierSiteEvidenceRequirementWhereUniqueInput[]
+    disconnect?: SupplierSiteEvidenceRequirementWhereUniqueInput | SupplierSiteEvidenceRequirementWhereUniqueInput[]
+    delete?: SupplierSiteEvidenceRequirementWhereUniqueInput | SupplierSiteEvidenceRequirementWhereUniqueInput[]
+    connect?: SupplierSiteEvidenceRequirementWhereUniqueInput | SupplierSiteEvidenceRequirementWhereUniqueInput[]
+    update?: SupplierSiteEvidenceRequirementUpdateWithWhereUniqueWithoutEvidenceVersionInput | SupplierSiteEvidenceRequirementUpdateWithWhereUniqueWithoutEvidenceVersionInput[]
+    updateMany?: SupplierSiteEvidenceRequirementUpdateManyWithWhereWithoutEvidenceVersionInput | SupplierSiteEvidenceRequirementUpdateManyWithWhereWithoutEvidenceVersionInput[]
+    deleteMany?: SupplierSiteEvidenceRequirementScalarWhereInput | SupplierSiteEvidenceRequirementScalarWhereInput[]
+  }
+
+  export type ItemSupplyEvidenceRequirementUpdateManyWithoutEvidenceVersionNestedInput = {
+    create?: XOR<ItemSupplyEvidenceRequirementCreateWithoutEvidenceVersionInput, ItemSupplyEvidenceRequirementUncheckedCreateWithoutEvidenceVersionInput> | ItemSupplyEvidenceRequirementCreateWithoutEvidenceVersionInput[] | ItemSupplyEvidenceRequirementUncheckedCreateWithoutEvidenceVersionInput[]
+    connectOrCreate?: ItemSupplyEvidenceRequirementCreateOrConnectWithoutEvidenceVersionInput | ItemSupplyEvidenceRequirementCreateOrConnectWithoutEvidenceVersionInput[]
+    upsert?: ItemSupplyEvidenceRequirementUpsertWithWhereUniqueWithoutEvidenceVersionInput | ItemSupplyEvidenceRequirementUpsertWithWhereUniqueWithoutEvidenceVersionInput[]
+    createMany?: ItemSupplyEvidenceRequirementCreateManyEvidenceVersionInputEnvelope
+    set?: ItemSupplyEvidenceRequirementWhereUniqueInput | ItemSupplyEvidenceRequirementWhereUniqueInput[]
+    disconnect?: ItemSupplyEvidenceRequirementWhereUniqueInput | ItemSupplyEvidenceRequirementWhereUniqueInput[]
+    delete?: ItemSupplyEvidenceRequirementWhereUniqueInput | ItemSupplyEvidenceRequirementWhereUniqueInput[]
+    connect?: ItemSupplyEvidenceRequirementWhereUniqueInput | ItemSupplyEvidenceRequirementWhereUniqueInput[]
+    update?: ItemSupplyEvidenceRequirementUpdateWithWhereUniqueWithoutEvidenceVersionInput | ItemSupplyEvidenceRequirementUpdateWithWhereUniqueWithoutEvidenceVersionInput[]
+    updateMany?: ItemSupplyEvidenceRequirementUpdateManyWithWhereWithoutEvidenceVersionInput | ItemSupplyEvidenceRequirementUpdateManyWithWhereWithoutEvidenceVersionInput[]
+    deleteMany?: ItemSupplyEvidenceRequirementScalarWhereInput | ItemSupplyEvidenceRequirementScalarWhereInput[]
+  }
+
+  export type SupplierSiteEvidenceRequirementUncheckedUpdateManyWithoutEvidenceVersionNestedInput = {
+    create?: XOR<SupplierSiteEvidenceRequirementCreateWithoutEvidenceVersionInput, SupplierSiteEvidenceRequirementUncheckedCreateWithoutEvidenceVersionInput> | SupplierSiteEvidenceRequirementCreateWithoutEvidenceVersionInput[] | SupplierSiteEvidenceRequirementUncheckedCreateWithoutEvidenceVersionInput[]
+    connectOrCreate?: SupplierSiteEvidenceRequirementCreateOrConnectWithoutEvidenceVersionInput | SupplierSiteEvidenceRequirementCreateOrConnectWithoutEvidenceVersionInput[]
+    upsert?: SupplierSiteEvidenceRequirementUpsertWithWhereUniqueWithoutEvidenceVersionInput | SupplierSiteEvidenceRequirementUpsertWithWhereUniqueWithoutEvidenceVersionInput[]
+    createMany?: SupplierSiteEvidenceRequirementCreateManyEvidenceVersionInputEnvelope
+    set?: SupplierSiteEvidenceRequirementWhereUniqueInput | SupplierSiteEvidenceRequirementWhereUniqueInput[]
+    disconnect?: SupplierSiteEvidenceRequirementWhereUniqueInput | SupplierSiteEvidenceRequirementWhereUniqueInput[]
+    delete?: SupplierSiteEvidenceRequirementWhereUniqueInput | SupplierSiteEvidenceRequirementWhereUniqueInput[]
+    connect?: SupplierSiteEvidenceRequirementWhereUniqueInput | SupplierSiteEvidenceRequirementWhereUniqueInput[]
+    update?: SupplierSiteEvidenceRequirementUpdateWithWhereUniqueWithoutEvidenceVersionInput | SupplierSiteEvidenceRequirementUpdateWithWhereUniqueWithoutEvidenceVersionInput[]
+    updateMany?: SupplierSiteEvidenceRequirementUpdateManyWithWhereWithoutEvidenceVersionInput | SupplierSiteEvidenceRequirementUpdateManyWithWhereWithoutEvidenceVersionInput[]
+    deleteMany?: SupplierSiteEvidenceRequirementScalarWhereInput | SupplierSiteEvidenceRequirementScalarWhereInput[]
+  }
+
+  export type ItemSupplyEvidenceRequirementUncheckedUpdateManyWithoutEvidenceVersionNestedInput = {
+    create?: XOR<ItemSupplyEvidenceRequirementCreateWithoutEvidenceVersionInput, ItemSupplyEvidenceRequirementUncheckedCreateWithoutEvidenceVersionInput> | ItemSupplyEvidenceRequirementCreateWithoutEvidenceVersionInput[] | ItemSupplyEvidenceRequirementUncheckedCreateWithoutEvidenceVersionInput[]
+    connectOrCreate?: ItemSupplyEvidenceRequirementCreateOrConnectWithoutEvidenceVersionInput | ItemSupplyEvidenceRequirementCreateOrConnectWithoutEvidenceVersionInput[]
+    upsert?: ItemSupplyEvidenceRequirementUpsertWithWhereUniqueWithoutEvidenceVersionInput | ItemSupplyEvidenceRequirementUpsertWithWhereUniqueWithoutEvidenceVersionInput[]
+    createMany?: ItemSupplyEvidenceRequirementCreateManyEvidenceVersionInputEnvelope
+    set?: ItemSupplyEvidenceRequirementWhereUniqueInput | ItemSupplyEvidenceRequirementWhereUniqueInput[]
+    disconnect?: ItemSupplyEvidenceRequirementWhereUniqueInput | ItemSupplyEvidenceRequirementWhereUniqueInput[]
+    delete?: ItemSupplyEvidenceRequirementWhereUniqueInput | ItemSupplyEvidenceRequirementWhereUniqueInput[]
+    connect?: ItemSupplyEvidenceRequirementWhereUniqueInput | ItemSupplyEvidenceRequirementWhereUniqueInput[]
+    update?: ItemSupplyEvidenceRequirementUpdateWithWhereUniqueWithoutEvidenceVersionInput | ItemSupplyEvidenceRequirementUpdateWithWhereUniqueWithoutEvidenceVersionInput[]
+    updateMany?: ItemSupplyEvidenceRequirementUpdateManyWithWhereWithoutEvidenceVersionInput | ItemSupplyEvidenceRequirementUpdateManyWithWhereWithoutEvidenceVersionInput[]
+    deleteMany?: ItemSupplyEvidenceRequirementScalarWhereInput | ItemSupplyEvidenceRequirementScalarWhereInput[]
+  }
+
+  export type SupplierSiteApprovalCreateNestedOneWithoutEvidenceRequirementsInput = {
+    create?: XOR<SupplierSiteApprovalCreateWithoutEvidenceRequirementsInput, SupplierSiteApprovalUncheckedCreateWithoutEvidenceRequirementsInput>
+    connectOrCreate?: SupplierSiteApprovalCreateOrConnectWithoutEvidenceRequirementsInput
+    connect?: SupplierSiteApprovalWhereUniqueInput
+  }
+
+  export type SupplyEvidenceVersionCreateNestedOneWithoutSiteRequirementsInput = {
+    create?: XOR<SupplyEvidenceVersionCreateWithoutSiteRequirementsInput, SupplyEvidenceVersionUncheckedCreateWithoutSiteRequirementsInput>
+    connectOrCreate?: SupplyEvidenceVersionCreateOrConnectWithoutSiteRequirementsInput
+    connect?: SupplyEvidenceVersionWhereUniqueInput
+  }
+
+  export type SupplierSiteApprovalUpdateOneRequiredWithoutEvidenceRequirementsNestedInput = {
+    create?: XOR<SupplierSiteApprovalCreateWithoutEvidenceRequirementsInput, SupplierSiteApprovalUncheckedCreateWithoutEvidenceRequirementsInput>
+    connectOrCreate?: SupplierSiteApprovalCreateOrConnectWithoutEvidenceRequirementsInput
+    upsert?: SupplierSiteApprovalUpsertWithoutEvidenceRequirementsInput
+    connect?: SupplierSiteApprovalWhereUniqueInput
+    update?: XOR<XOR<SupplierSiteApprovalUpdateToOneWithWhereWithoutEvidenceRequirementsInput, SupplierSiteApprovalUpdateWithoutEvidenceRequirementsInput>, SupplierSiteApprovalUncheckedUpdateWithoutEvidenceRequirementsInput>
+  }
+
+  export type SupplyEvidenceVersionUpdateOneWithoutSiteRequirementsNestedInput = {
+    create?: XOR<SupplyEvidenceVersionCreateWithoutSiteRequirementsInput, SupplyEvidenceVersionUncheckedCreateWithoutSiteRequirementsInput>
+    connectOrCreate?: SupplyEvidenceVersionCreateOrConnectWithoutSiteRequirementsInput
+    upsert?: SupplyEvidenceVersionUpsertWithoutSiteRequirementsInput
+    disconnect?: SupplyEvidenceVersionWhereInput | boolean
+    delete?: SupplyEvidenceVersionWhereInput | boolean
+    connect?: SupplyEvidenceVersionWhereUniqueInput
+    update?: XOR<XOR<SupplyEvidenceVersionUpdateToOneWithWhereWithoutSiteRequirementsInput, SupplyEvidenceVersionUpdateWithoutSiteRequirementsInput>, SupplyEvidenceVersionUncheckedUpdateWithoutSiteRequirementsInput>
+  }
+
+  export type ItemSupplyApprovalCreateNestedOneWithoutEvidenceRequirementsInput = {
+    create?: XOR<ItemSupplyApprovalCreateWithoutEvidenceRequirementsInput, ItemSupplyApprovalUncheckedCreateWithoutEvidenceRequirementsInput>
+    connectOrCreate?: ItemSupplyApprovalCreateOrConnectWithoutEvidenceRequirementsInput
+    connect?: ItemSupplyApprovalWhereUniqueInput
+  }
+
+  export type SupplyEvidenceVersionCreateNestedOneWithoutItemRequirementsInput = {
+    create?: XOR<SupplyEvidenceVersionCreateWithoutItemRequirementsInput, SupplyEvidenceVersionUncheckedCreateWithoutItemRequirementsInput>
+    connectOrCreate?: SupplyEvidenceVersionCreateOrConnectWithoutItemRequirementsInput
+    connect?: SupplyEvidenceVersionWhereUniqueInput
+  }
+
+  export type ItemSupplyApprovalUpdateOneRequiredWithoutEvidenceRequirementsNestedInput = {
+    create?: XOR<ItemSupplyApprovalCreateWithoutEvidenceRequirementsInput, ItemSupplyApprovalUncheckedCreateWithoutEvidenceRequirementsInput>
+    connectOrCreate?: ItemSupplyApprovalCreateOrConnectWithoutEvidenceRequirementsInput
+    upsert?: ItemSupplyApprovalUpsertWithoutEvidenceRequirementsInput
+    connect?: ItemSupplyApprovalWhereUniqueInput
+    update?: XOR<XOR<ItemSupplyApprovalUpdateToOneWithWhereWithoutEvidenceRequirementsInput, ItemSupplyApprovalUpdateWithoutEvidenceRequirementsInput>, ItemSupplyApprovalUncheckedUpdateWithoutEvidenceRequirementsInput>
+  }
+
+  export type SupplyEvidenceVersionUpdateOneWithoutItemRequirementsNestedInput = {
+    create?: XOR<SupplyEvidenceVersionCreateWithoutItemRequirementsInput, SupplyEvidenceVersionUncheckedCreateWithoutItemRequirementsInput>
+    connectOrCreate?: SupplyEvidenceVersionCreateOrConnectWithoutItemRequirementsInput
+    upsert?: SupplyEvidenceVersionUpsertWithoutItemRequirementsInput
+    disconnect?: SupplyEvidenceVersionWhereInput | boolean
+    delete?: SupplyEvidenceVersionWhereInput | boolean
+    connect?: SupplyEvidenceVersionWhereUniqueInput
+    update?: XOR<XOR<SupplyEvidenceVersionUpdateToOneWithWhereWithoutItemRequirementsInput, SupplyEvidenceVersionUpdateWithoutItemRequirementsInput>, SupplyEvidenceVersionUncheckedUpdateWithoutItemRequirementsInput>
+  }
+
   export type NestedIntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -20171,6 +30394,67 @@ export namespace Prisma {
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
+  export type NestedEnumSupplyApprovalStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.SupplyApprovalStatus | EnumSupplyApprovalStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.SupplyApprovalStatus[] | ListEnumSupplyApprovalStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SupplyApprovalStatus[] | ListEnumSupplyApprovalStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumSupplyApprovalStatusFilter<$PrismaModel> | $Enums.SupplyApprovalStatus
+  }
+
+  export type NestedEnumSupplyApprovalStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SupplyApprovalStatus | EnumSupplyApprovalStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.SupplyApprovalStatus[] | ListEnumSupplyApprovalStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SupplyApprovalStatus[] | ListEnumSupplyApprovalStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumSupplyApprovalStatusWithAggregatesFilter<$PrismaModel> | $Enums.SupplyApprovalStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSupplyApprovalStatusFilter<$PrismaModel>
+    _max?: NestedEnumSupplyApprovalStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumSupplyEvidenceStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.SupplyEvidenceStatus | EnumSupplyEvidenceStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.SupplyEvidenceStatus[] | ListEnumSupplyEvidenceStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SupplyEvidenceStatus[] | ListEnumSupplyEvidenceStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumSupplyEvidenceStatusFilter<$PrismaModel> | $Enums.SupplyEvidenceStatus
+  }
+
+  export type NestedEnumSupplyEvidenceStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SupplyEvidenceStatus | EnumSupplyEvidenceStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.SupplyEvidenceStatus[] | ListEnumSupplyEvidenceStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SupplyEvidenceStatus[] | ListEnumSupplyEvidenceStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumSupplyEvidenceStatusWithAggregatesFilter<$PrismaModel> | $Enums.SupplyEvidenceStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSupplyEvidenceStatusFilter<$PrismaModel>
+    _max?: NestedEnumSupplyEvidenceStatusFilter<$PrismaModel>
+  }
+
+  export type ItemSpecificationRevisionCreateWithoutItemInput = {
+    companyId: number
+    revision: number
+    notes?: string | null
+    createdAt?: Date | string
+    approvals?: ItemSupplyApprovalCreateNestedManyWithoutItemSpecificationRevisionInput
+  }
+
+  export type ItemSpecificationRevisionUncheckedCreateWithoutItemInput = {
+    id?: number
+    companyId: number
+    revision: number
+    notes?: string | null
+    createdAt?: Date | string
+    approvals?: ItemSupplyApprovalUncheckedCreateNestedManyWithoutItemSpecificationRevisionInput
+  }
+
+  export type ItemSpecificationRevisionCreateOrConnectWithoutItemInput = {
+    where: ItemSpecificationRevisionWhereUniqueInput
+    create: XOR<ItemSpecificationRevisionCreateWithoutItemInput, ItemSpecificationRevisionUncheckedCreateWithoutItemInput>
+  }
+
+  export type ItemSpecificationRevisionCreateManyItemInputEnvelope = {
+    data: ItemSpecificationRevisionCreateManyItemInput | ItemSpecificationRevisionCreateManyItemInput[]
+    skipDuplicates?: boolean
+  }
+
   export type RecipeLineCreateWithoutComponentItemInput = {
     lineNumber: number
     quantity: Decimal | DecimalJsLike | number | string
@@ -20272,6 +30556,34 @@ export namespace Prisma {
   export type ProductPackagingLineCreateManyItemInputEnvelope = {
     data: ProductPackagingLineCreateManyItemInput | ProductPackagingLineCreateManyItemInput[]
     skipDuplicates?: boolean
+  }
+
+  export type ItemSpecificationRevisionUpsertWithWhereUniqueWithoutItemInput = {
+    where: ItemSpecificationRevisionWhereUniqueInput
+    update: XOR<ItemSpecificationRevisionUpdateWithoutItemInput, ItemSpecificationRevisionUncheckedUpdateWithoutItemInput>
+    create: XOR<ItemSpecificationRevisionCreateWithoutItemInput, ItemSpecificationRevisionUncheckedCreateWithoutItemInput>
+  }
+
+  export type ItemSpecificationRevisionUpdateWithWhereUniqueWithoutItemInput = {
+    where: ItemSpecificationRevisionWhereUniqueInput
+    data: XOR<ItemSpecificationRevisionUpdateWithoutItemInput, ItemSpecificationRevisionUncheckedUpdateWithoutItemInput>
+  }
+
+  export type ItemSpecificationRevisionUpdateManyWithWhereWithoutItemInput = {
+    where: ItemSpecificationRevisionScalarWhereInput
+    data: XOR<ItemSpecificationRevisionUpdateManyMutationInput, ItemSpecificationRevisionUncheckedUpdateManyWithoutItemInput>
+  }
+
+  export type ItemSpecificationRevisionScalarWhereInput = {
+    AND?: ItemSpecificationRevisionScalarWhereInput | ItemSpecificationRevisionScalarWhereInput[]
+    OR?: ItemSpecificationRevisionScalarWhereInput[]
+    NOT?: ItemSpecificationRevisionScalarWhereInput | ItemSpecificationRevisionScalarWhereInput[]
+    id?: IntFilter<"ItemSpecificationRevision"> | number
+    companyId?: IntFilter<"ItemSpecificationRevision"> | number
+    itemId?: IntFilter<"ItemSpecificationRevision"> | number
+    revision?: IntFilter<"ItemSpecificationRevision"> | number
+    notes?: StringNullableFilter<"ItemSpecificationRevision"> | string | null
+    createdAt?: DateTimeFilter<"ItemSpecificationRevision"> | Date | string
   }
 
   export type RecipeLineUpsertWithWhereUniqueWithoutComponentItemInput = {
@@ -20632,6 +30944,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    specificationRevisions?: ItemSpecificationRevisionCreateNestedManyWithoutItemInput
     componentLines?: RecipeLineCreateNestedManyWithoutComponentItemInput
     packagingLines?: ProductPackagingLineCreateNestedManyWithoutItemInput
   }
@@ -20654,6 +30967,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    specificationRevisions?: ItemSpecificationRevisionUncheckedCreateNestedManyWithoutItemInput
     componentLines?: RecipeLineUncheckedCreateNestedManyWithoutComponentItemInput
     packagingLines?: ProductPackagingLineUncheckedCreateNestedManyWithoutItemInput
   }
@@ -20781,6 +31095,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    specificationRevisions?: ItemSpecificationRevisionUpdateManyWithoutItemNestedInput
     componentLines?: RecipeLineUpdateManyWithoutComponentItemNestedInput
     packagingLines?: ProductPackagingLineUpdateManyWithoutItemNestedInput
   }
@@ -20803,6 +31118,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    specificationRevisions?: ItemSpecificationRevisionUncheckedUpdateManyWithoutItemNestedInput
     componentLines?: RecipeLineUncheckedUpdateManyWithoutComponentItemNestedInput
     packagingLines?: ProductPackagingLineUncheckedUpdateManyWithoutItemNestedInput
   }
@@ -20898,6 +31214,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    specificationRevisions?: ItemSpecificationRevisionCreateNestedManyWithoutItemInput
     outputRevisions?: RecipeRevisionCreateNestedManyWithoutOutputItemInput
     packagingLines?: ProductPackagingLineCreateNestedManyWithoutItemInput
   }
@@ -20920,6 +31237,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    specificationRevisions?: ItemSpecificationRevisionUncheckedCreateNestedManyWithoutItemInput
     outputRevisions?: RecipeRevisionUncheckedCreateNestedManyWithoutOutputItemInput
     packagingLines?: ProductPackagingLineUncheckedCreateNestedManyWithoutItemInput
   }
@@ -21005,6 +31323,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    specificationRevisions?: ItemSpecificationRevisionUpdateManyWithoutItemNestedInput
     outputRevisions?: RecipeRevisionUpdateManyWithoutOutputItemNestedInput
     packagingLines?: ProductPackagingLineUpdateManyWithoutItemNestedInput
   }
@@ -21027,6 +31346,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    specificationRevisions?: ItemSpecificationRevisionUncheckedUpdateManyWithoutItemNestedInput
     outputRevisions?: RecipeRevisionUncheckedUpdateManyWithoutOutputItemNestedInput
     packagingLines?: ProductPackagingLineUncheckedUpdateManyWithoutItemNestedInput
   }
@@ -21258,6 +31578,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    specificationRevisions?: ItemSpecificationRevisionCreateNestedManyWithoutItemInput
     componentLines?: RecipeLineCreateNestedManyWithoutComponentItemInput
     outputRevisions?: RecipeRevisionCreateNestedManyWithoutOutputItemInput
   }
@@ -21280,6 +31601,7 @@ export namespace Prisma {
     isActive?: boolean
     createdAt?: Date | string
     updatedAt?: Date | string
+    specificationRevisions?: ItemSpecificationRevisionUncheckedCreateNestedManyWithoutItemInput
     componentLines?: RecipeLineUncheckedCreateNestedManyWithoutComponentItemInput
     outputRevisions?: RecipeRevisionUncheckedCreateNestedManyWithoutOutputItemInput
   }
@@ -21361,6 +31683,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    specificationRevisions?: ItemSpecificationRevisionUpdateManyWithoutItemNestedInput
     componentLines?: RecipeLineUpdateManyWithoutComponentItemNestedInput
     outputRevisions?: RecipeRevisionUpdateManyWithoutOutputItemNestedInput
   }
@@ -21383,6 +31706,7 @@ export namespace Prisma {
     isActive?: BoolFieldUpdateOperationsInput | boolean
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    specificationRevisions?: ItemSpecificationRevisionUncheckedUpdateManyWithoutItemNestedInput
     componentLines?: RecipeLineUncheckedUpdateManyWithoutComponentItemNestedInput
     outputRevisions?: RecipeRevisionUncheckedUpdateManyWithoutOutputItemNestedInput
   }
@@ -21469,6 +31793,919 @@ export namespace Prisma {
     packagingLines?: ProductPackagingLineUncheckedUpdateManyWithoutProductNestedInput
   }
 
+  export type ItemCreateWithoutSpecificationRevisionsInput = {
+    code: string
+    name: string
+    description?: string | null
+    kind: $Enums.ItemKind
+    supplyType?: $Enums.SupplyType
+    processType?: $Enums.ProcessType
+    baseUnit: $Enums.UnitOfMeasure
+    allergenDeclaration?: string | null
+    origin?: string | null
+    manufacturer?: string | null
+    defaultSupplierId?: number | null
+    packSizeDescription?: string | null
+    netContentDescription?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    componentLines?: RecipeLineCreateNestedManyWithoutComponentItemInput
+    outputRevisions?: RecipeRevisionCreateNestedManyWithoutOutputItemInput
+    packagingLines?: ProductPackagingLineCreateNestedManyWithoutItemInput
+  }
+
+  export type ItemUncheckedCreateWithoutSpecificationRevisionsInput = {
+    id?: number
+    code: string
+    name: string
+    description?: string | null
+    kind: $Enums.ItemKind
+    supplyType?: $Enums.SupplyType
+    processType?: $Enums.ProcessType
+    baseUnit: $Enums.UnitOfMeasure
+    allergenDeclaration?: string | null
+    origin?: string | null
+    manufacturer?: string | null
+    defaultSupplierId?: number | null
+    packSizeDescription?: string | null
+    netContentDescription?: string | null
+    isActive?: boolean
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    componentLines?: RecipeLineUncheckedCreateNestedManyWithoutComponentItemInput
+    outputRevisions?: RecipeRevisionUncheckedCreateNestedManyWithoutOutputItemInput
+    packagingLines?: ProductPackagingLineUncheckedCreateNestedManyWithoutItemInput
+  }
+
+  export type ItemCreateOrConnectWithoutSpecificationRevisionsInput = {
+    where: ItemWhereUniqueInput
+    create: XOR<ItemCreateWithoutSpecificationRevisionsInput, ItemUncheckedCreateWithoutSpecificationRevisionsInput>
+  }
+
+  export type ItemSupplyApprovalCreateWithoutItemSpecificationRevisionInput = {
+    customerCompanyId?: number | null
+    status?: $Enums.SupplyApprovalStatus
+    validFrom?: Date | string | null
+    validUntil?: Date | string | null
+    submittedById?: number | null
+    submittedAt?: Date | string | null
+    decidedById?: number | null
+    decidedAt?: Date | string | null
+    decisionReason?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    supplierSiteApproval: SupplierSiteApprovalCreateNestedOneWithoutItemApprovalsInput
+    evidenceRequirements?: ItemSupplyEvidenceRequirementCreateNestedManyWithoutApprovalInput
+  }
+
+  export type ItemSupplyApprovalUncheckedCreateWithoutItemSpecificationRevisionInput = {
+    id?: number
+    manufacturingSiteId: number
+    supplierSiteId: number
+    supplierSiteApprovalId: number
+    customerCompanyId?: number | null
+    status?: $Enums.SupplyApprovalStatus
+    validFrom?: Date | string | null
+    validUntil?: Date | string | null
+    submittedById?: number | null
+    submittedAt?: Date | string | null
+    decidedById?: number | null
+    decidedAt?: Date | string | null
+    decisionReason?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    evidenceRequirements?: ItemSupplyEvidenceRequirementUncheckedCreateNestedManyWithoutApprovalInput
+  }
+
+  export type ItemSupplyApprovalCreateOrConnectWithoutItemSpecificationRevisionInput = {
+    where: ItemSupplyApprovalWhereUniqueInput
+    create: XOR<ItemSupplyApprovalCreateWithoutItemSpecificationRevisionInput, ItemSupplyApprovalUncheckedCreateWithoutItemSpecificationRevisionInput>
+  }
+
+  export type ItemSupplyApprovalCreateManyItemSpecificationRevisionInputEnvelope = {
+    data: ItemSupplyApprovalCreateManyItemSpecificationRevisionInput | ItemSupplyApprovalCreateManyItemSpecificationRevisionInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ItemUpsertWithoutSpecificationRevisionsInput = {
+    update: XOR<ItemUpdateWithoutSpecificationRevisionsInput, ItemUncheckedUpdateWithoutSpecificationRevisionsInput>
+    create: XOR<ItemCreateWithoutSpecificationRevisionsInput, ItemUncheckedCreateWithoutSpecificationRevisionsInput>
+    where?: ItemWhereInput
+  }
+
+  export type ItemUpdateToOneWithWhereWithoutSpecificationRevisionsInput = {
+    where?: ItemWhereInput
+    data: XOR<ItemUpdateWithoutSpecificationRevisionsInput, ItemUncheckedUpdateWithoutSpecificationRevisionsInput>
+  }
+
+  export type ItemUpdateWithoutSpecificationRevisionsInput = {
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    kind?: EnumItemKindFieldUpdateOperationsInput | $Enums.ItemKind
+    supplyType?: EnumSupplyTypeFieldUpdateOperationsInput | $Enums.SupplyType
+    processType?: EnumProcessTypeFieldUpdateOperationsInput | $Enums.ProcessType
+    baseUnit?: EnumUnitOfMeasureFieldUpdateOperationsInput | $Enums.UnitOfMeasure
+    allergenDeclaration?: NullableStringFieldUpdateOperationsInput | string | null
+    origin?: NullableStringFieldUpdateOperationsInput | string | null
+    manufacturer?: NullableStringFieldUpdateOperationsInput | string | null
+    defaultSupplierId?: NullableIntFieldUpdateOperationsInput | number | null
+    packSizeDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    netContentDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    componentLines?: RecipeLineUpdateManyWithoutComponentItemNestedInput
+    outputRevisions?: RecipeRevisionUpdateManyWithoutOutputItemNestedInput
+    packagingLines?: ProductPackagingLineUpdateManyWithoutItemNestedInput
+  }
+
+  export type ItemUncheckedUpdateWithoutSpecificationRevisionsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    code?: StringFieldUpdateOperationsInput | string
+    name?: StringFieldUpdateOperationsInput | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    kind?: EnumItemKindFieldUpdateOperationsInput | $Enums.ItemKind
+    supplyType?: EnumSupplyTypeFieldUpdateOperationsInput | $Enums.SupplyType
+    processType?: EnumProcessTypeFieldUpdateOperationsInput | $Enums.ProcessType
+    baseUnit?: EnumUnitOfMeasureFieldUpdateOperationsInput | $Enums.UnitOfMeasure
+    allergenDeclaration?: NullableStringFieldUpdateOperationsInput | string | null
+    origin?: NullableStringFieldUpdateOperationsInput | string | null
+    manufacturer?: NullableStringFieldUpdateOperationsInput | string | null
+    defaultSupplierId?: NullableIntFieldUpdateOperationsInput | number | null
+    packSizeDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    netContentDescription?: NullableStringFieldUpdateOperationsInput | string | null
+    isActive?: BoolFieldUpdateOperationsInput | boolean
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    componentLines?: RecipeLineUncheckedUpdateManyWithoutComponentItemNestedInput
+    outputRevisions?: RecipeRevisionUncheckedUpdateManyWithoutOutputItemNestedInput
+    packagingLines?: ProductPackagingLineUncheckedUpdateManyWithoutItemNestedInput
+  }
+
+  export type ItemSupplyApprovalUpsertWithWhereUniqueWithoutItemSpecificationRevisionInput = {
+    where: ItemSupplyApprovalWhereUniqueInput
+    update: XOR<ItemSupplyApprovalUpdateWithoutItemSpecificationRevisionInput, ItemSupplyApprovalUncheckedUpdateWithoutItemSpecificationRevisionInput>
+    create: XOR<ItemSupplyApprovalCreateWithoutItemSpecificationRevisionInput, ItemSupplyApprovalUncheckedCreateWithoutItemSpecificationRevisionInput>
+  }
+
+  export type ItemSupplyApprovalUpdateWithWhereUniqueWithoutItemSpecificationRevisionInput = {
+    where: ItemSupplyApprovalWhereUniqueInput
+    data: XOR<ItemSupplyApprovalUpdateWithoutItemSpecificationRevisionInput, ItemSupplyApprovalUncheckedUpdateWithoutItemSpecificationRevisionInput>
+  }
+
+  export type ItemSupplyApprovalUpdateManyWithWhereWithoutItemSpecificationRevisionInput = {
+    where: ItemSupplyApprovalScalarWhereInput
+    data: XOR<ItemSupplyApprovalUpdateManyMutationInput, ItemSupplyApprovalUncheckedUpdateManyWithoutItemSpecificationRevisionInput>
+  }
+
+  export type ItemSupplyApprovalScalarWhereInput = {
+    AND?: ItemSupplyApprovalScalarWhereInput | ItemSupplyApprovalScalarWhereInput[]
+    OR?: ItemSupplyApprovalScalarWhereInput[]
+    NOT?: ItemSupplyApprovalScalarWhereInput | ItemSupplyApprovalScalarWhereInput[]
+    id?: IntFilter<"ItemSupplyApproval"> | number
+    companyId?: IntFilter<"ItemSupplyApproval"> | number
+    manufacturingSiteId?: IntFilter<"ItemSupplyApproval"> | number
+    supplierSiteId?: IntFilter<"ItemSupplyApproval"> | number
+    supplierSiteApprovalId?: IntFilter<"ItemSupplyApproval"> | number
+    itemSpecificationRevisionId?: IntFilter<"ItemSupplyApproval"> | number
+    customerCompanyId?: IntNullableFilter<"ItemSupplyApproval"> | number | null
+    status?: EnumSupplyApprovalStatusFilter<"ItemSupplyApproval"> | $Enums.SupplyApprovalStatus
+    validFrom?: DateTimeNullableFilter<"ItemSupplyApproval"> | Date | string | null
+    validUntil?: DateTimeNullableFilter<"ItemSupplyApproval"> | Date | string | null
+    submittedById?: IntNullableFilter<"ItemSupplyApproval"> | number | null
+    submittedAt?: DateTimeNullableFilter<"ItemSupplyApproval"> | Date | string | null
+    decidedById?: IntNullableFilter<"ItemSupplyApproval"> | number | null
+    decidedAt?: DateTimeNullableFilter<"ItemSupplyApproval"> | Date | string | null
+    decisionReason?: StringNullableFilter<"ItemSupplyApproval"> | string | null
+    createdAt?: DateTimeFilter<"ItemSupplyApproval"> | Date | string
+    updatedAt?: DateTimeFilter<"ItemSupplyApproval"> | Date | string
+  }
+
+  export type ItemSupplyApprovalCreateWithoutSupplierSiteApprovalInput = {
+    customerCompanyId?: number | null
+    status?: $Enums.SupplyApprovalStatus
+    validFrom?: Date | string | null
+    validUntil?: Date | string | null
+    submittedById?: number | null
+    submittedAt?: Date | string | null
+    decidedById?: number | null
+    decidedAt?: Date | string | null
+    decisionReason?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    itemSpecificationRevision: ItemSpecificationRevisionCreateNestedOneWithoutApprovalsInput
+    evidenceRequirements?: ItemSupplyEvidenceRequirementCreateNestedManyWithoutApprovalInput
+  }
+
+  export type ItemSupplyApprovalUncheckedCreateWithoutSupplierSiteApprovalInput = {
+    id?: number
+    itemSpecificationRevisionId: number
+    customerCompanyId?: number | null
+    status?: $Enums.SupplyApprovalStatus
+    validFrom?: Date | string | null
+    validUntil?: Date | string | null
+    submittedById?: number | null
+    submittedAt?: Date | string | null
+    decidedById?: number | null
+    decidedAt?: Date | string | null
+    decisionReason?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    evidenceRequirements?: ItemSupplyEvidenceRequirementUncheckedCreateNestedManyWithoutApprovalInput
+  }
+
+  export type ItemSupplyApprovalCreateOrConnectWithoutSupplierSiteApprovalInput = {
+    where: ItemSupplyApprovalWhereUniqueInput
+    create: XOR<ItemSupplyApprovalCreateWithoutSupplierSiteApprovalInput, ItemSupplyApprovalUncheckedCreateWithoutSupplierSiteApprovalInput>
+  }
+
+  export type ItemSupplyApprovalCreateManySupplierSiteApprovalInputEnvelope = {
+    data: ItemSupplyApprovalCreateManySupplierSiteApprovalInput | ItemSupplyApprovalCreateManySupplierSiteApprovalInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SupplierSiteEvidenceRequirementCreateWithoutApprovalInput = {
+    evidenceType: string
+    evidenceVersion?: SupplyEvidenceVersionCreateNestedOneWithoutSiteRequirementsInput
+  }
+
+  export type SupplierSiteEvidenceRequirementUncheckedCreateWithoutApprovalInput = {
+    id?: number
+    evidenceType: string
+    evidenceVersionId?: number | null
+  }
+
+  export type SupplierSiteEvidenceRequirementCreateOrConnectWithoutApprovalInput = {
+    where: SupplierSiteEvidenceRequirementWhereUniqueInput
+    create: XOR<SupplierSiteEvidenceRequirementCreateWithoutApprovalInput, SupplierSiteEvidenceRequirementUncheckedCreateWithoutApprovalInput>
+  }
+
+  export type SupplierSiteEvidenceRequirementCreateManyApprovalInputEnvelope = {
+    data: SupplierSiteEvidenceRequirementCreateManyApprovalInput | SupplierSiteEvidenceRequirementCreateManyApprovalInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ItemSupplyApprovalUpsertWithWhereUniqueWithoutSupplierSiteApprovalInput = {
+    where: ItemSupplyApprovalWhereUniqueInput
+    update: XOR<ItemSupplyApprovalUpdateWithoutSupplierSiteApprovalInput, ItemSupplyApprovalUncheckedUpdateWithoutSupplierSiteApprovalInput>
+    create: XOR<ItemSupplyApprovalCreateWithoutSupplierSiteApprovalInput, ItemSupplyApprovalUncheckedCreateWithoutSupplierSiteApprovalInput>
+  }
+
+  export type ItemSupplyApprovalUpdateWithWhereUniqueWithoutSupplierSiteApprovalInput = {
+    where: ItemSupplyApprovalWhereUniqueInput
+    data: XOR<ItemSupplyApprovalUpdateWithoutSupplierSiteApprovalInput, ItemSupplyApprovalUncheckedUpdateWithoutSupplierSiteApprovalInput>
+  }
+
+  export type ItemSupplyApprovalUpdateManyWithWhereWithoutSupplierSiteApprovalInput = {
+    where: ItemSupplyApprovalScalarWhereInput
+    data: XOR<ItemSupplyApprovalUpdateManyMutationInput, ItemSupplyApprovalUncheckedUpdateManyWithoutSupplierSiteApprovalInput>
+  }
+
+  export type SupplierSiteEvidenceRequirementUpsertWithWhereUniqueWithoutApprovalInput = {
+    where: SupplierSiteEvidenceRequirementWhereUniqueInput
+    update: XOR<SupplierSiteEvidenceRequirementUpdateWithoutApprovalInput, SupplierSiteEvidenceRequirementUncheckedUpdateWithoutApprovalInput>
+    create: XOR<SupplierSiteEvidenceRequirementCreateWithoutApprovalInput, SupplierSiteEvidenceRequirementUncheckedCreateWithoutApprovalInput>
+  }
+
+  export type SupplierSiteEvidenceRequirementUpdateWithWhereUniqueWithoutApprovalInput = {
+    where: SupplierSiteEvidenceRequirementWhereUniqueInput
+    data: XOR<SupplierSiteEvidenceRequirementUpdateWithoutApprovalInput, SupplierSiteEvidenceRequirementUncheckedUpdateWithoutApprovalInput>
+  }
+
+  export type SupplierSiteEvidenceRequirementUpdateManyWithWhereWithoutApprovalInput = {
+    where: SupplierSiteEvidenceRequirementScalarWhereInput
+    data: XOR<SupplierSiteEvidenceRequirementUpdateManyMutationInput, SupplierSiteEvidenceRequirementUncheckedUpdateManyWithoutApprovalInput>
+  }
+
+  export type SupplierSiteEvidenceRequirementScalarWhereInput = {
+    AND?: SupplierSiteEvidenceRequirementScalarWhereInput | SupplierSiteEvidenceRequirementScalarWhereInput[]
+    OR?: SupplierSiteEvidenceRequirementScalarWhereInput[]
+    NOT?: SupplierSiteEvidenceRequirementScalarWhereInput | SupplierSiteEvidenceRequirementScalarWhereInput[]
+    id?: IntFilter<"SupplierSiteEvidenceRequirement"> | number
+    companyId?: IntFilter<"SupplierSiteEvidenceRequirement"> | number
+    manufacturingSiteId?: IntFilter<"SupplierSiteEvidenceRequirement"> | number
+    supplierSiteId?: IntFilter<"SupplierSiteEvidenceRequirement"> | number
+    approvalId?: IntFilter<"SupplierSiteEvidenceRequirement"> | number
+    evidenceType?: StringFilter<"SupplierSiteEvidenceRequirement"> | string
+    evidenceVersionId?: IntNullableFilter<"SupplierSiteEvidenceRequirement"> | number | null
+  }
+
+  export type SupplierSiteApprovalCreateWithoutItemApprovalsInput = {
+    companyId: number
+    manufacturingSiteId: number
+    supplierSiteId: number
+    status?: $Enums.SupplyApprovalStatus
+    validFrom?: Date | string | null
+    validUntil?: Date | string | null
+    submittedById?: number | null
+    submittedAt?: Date | string | null
+    decidedById?: number | null
+    decidedAt?: Date | string | null
+    decisionReason?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    evidenceRequirements?: SupplierSiteEvidenceRequirementCreateNestedManyWithoutApprovalInput
+  }
+
+  export type SupplierSiteApprovalUncheckedCreateWithoutItemApprovalsInput = {
+    id?: number
+    companyId: number
+    manufacturingSiteId: number
+    supplierSiteId: number
+    status?: $Enums.SupplyApprovalStatus
+    validFrom?: Date | string | null
+    validUntil?: Date | string | null
+    submittedById?: number | null
+    submittedAt?: Date | string | null
+    decidedById?: number | null
+    decidedAt?: Date | string | null
+    decisionReason?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    evidenceRequirements?: SupplierSiteEvidenceRequirementUncheckedCreateNestedManyWithoutApprovalInput
+  }
+
+  export type SupplierSiteApprovalCreateOrConnectWithoutItemApprovalsInput = {
+    where: SupplierSiteApprovalWhereUniqueInput
+    create: XOR<SupplierSiteApprovalCreateWithoutItemApprovalsInput, SupplierSiteApprovalUncheckedCreateWithoutItemApprovalsInput>
+  }
+
+  export type ItemSpecificationRevisionCreateWithoutApprovalsInput = {
+    companyId: number
+    revision: number
+    notes?: string | null
+    createdAt?: Date | string
+    item: ItemCreateNestedOneWithoutSpecificationRevisionsInput
+  }
+
+  export type ItemSpecificationRevisionUncheckedCreateWithoutApprovalsInput = {
+    id?: number
+    companyId: number
+    itemId: number
+    revision: number
+    notes?: string | null
+    createdAt?: Date | string
+  }
+
+  export type ItemSpecificationRevisionCreateOrConnectWithoutApprovalsInput = {
+    where: ItemSpecificationRevisionWhereUniqueInput
+    create: XOR<ItemSpecificationRevisionCreateWithoutApprovalsInput, ItemSpecificationRevisionUncheckedCreateWithoutApprovalsInput>
+  }
+
+  export type ItemSupplyEvidenceRequirementCreateWithoutApprovalInput = {
+    evidenceType: string
+    evidenceVersion?: SupplyEvidenceVersionCreateNestedOneWithoutItemRequirementsInput
+  }
+
+  export type ItemSupplyEvidenceRequirementUncheckedCreateWithoutApprovalInput = {
+    id?: number
+    evidenceType: string
+    evidenceVersionId?: number | null
+  }
+
+  export type ItemSupplyEvidenceRequirementCreateOrConnectWithoutApprovalInput = {
+    where: ItemSupplyEvidenceRequirementWhereUniqueInput
+    create: XOR<ItemSupplyEvidenceRequirementCreateWithoutApprovalInput, ItemSupplyEvidenceRequirementUncheckedCreateWithoutApprovalInput>
+  }
+
+  export type ItemSupplyEvidenceRequirementCreateManyApprovalInputEnvelope = {
+    data: ItemSupplyEvidenceRequirementCreateManyApprovalInput | ItemSupplyEvidenceRequirementCreateManyApprovalInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SupplierSiteApprovalUpsertWithoutItemApprovalsInput = {
+    update: XOR<SupplierSiteApprovalUpdateWithoutItemApprovalsInput, SupplierSiteApprovalUncheckedUpdateWithoutItemApprovalsInput>
+    create: XOR<SupplierSiteApprovalCreateWithoutItemApprovalsInput, SupplierSiteApprovalUncheckedCreateWithoutItemApprovalsInput>
+    where?: SupplierSiteApprovalWhereInput
+  }
+
+  export type SupplierSiteApprovalUpdateToOneWithWhereWithoutItemApprovalsInput = {
+    where?: SupplierSiteApprovalWhereInput
+    data: XOR<SupplierSiteApprovalUpdateWithoutItemApprovalsInput, SupplierSiteApprovalUncheckedUpdateWithoutItemApprovalsInput>
+  }
+
+  export type SupplierSiteApprovalUpdateWithoutItemApprovalsInput = {
+    companyId?: IntFieldUpdateOperationsInput | number
+    manufacturingSiteId?: IntFieldUpdateOperationsInput | number
+    supplierSiteId?: IntFieldUpdateOperationsInput | number
+    status?: EnumSupplyApprovalStatusFieldUpdateOperationsInput | $Enums.SupplyApprovalStatus
+    validFrom?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submittedById?: NullableIntFieldUpdateOperationsInput | number | null
+    submittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decidedById?: NullableIntFieldUpdateOperationsInput | number | null
+    decidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decisionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    evidenceRequirements?: SupplierSiteEvidenceRequirementUpdateManyWithoutApprovalNestedInput
+  }
+
+  export type SupplierSiteApprovalUncheckedUpdateWithoutItemApprovalsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    companyId?: IntFieldUpdateOperationsInput | number
+    manufacturingSiteId?: IntFieldUpdateOperationsInput | number
+    supplierSiteId?: IntFieldUpdateOperationsInput | number
+    status?: EnumSupplyApprovalStatusFieldUpdateOperationsInput | $Enums.SupplyApprovalStatus
+    validFrom?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submittedById?: NullableIntFieldUpdateOperationsInput | number | null
+    submittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decidedById?: NullableIntFieldUpdateOperationsInput | number | null
+    decidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decisionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    evidenceRequirements?: SupplierSiteEvidenceRequirementUncheckedUpdateManyWithoutApprovalNestedInput
+  }
+
+  export type ItemSpecificationRevisionUpsertWithoutApprovalsInput = {
+    update: XOR<ItemSpecificationRevisionUpdateWithoutApprovalsInput, ItemSpecificationRevisionUncheckedUpdateWithoutApprovalsInput>
+    create: XOR<ItemSpecificationRevisionCreateWithoutApprovalsInput, ItemSpecificationRevisionUncheckedCreateWithoutApprovalsInput>
+    where?: ItemSpecificationRevisionWhereInput
+  }
+
+  export type ItemSpecificationRevisionUpdateToOneWithWhereWithoutApprovalsInput = {
+    where?: ItemSpecificationRevisionWhereInput
+    data: XOR<ItemSpecificationRevisionUpdateWithoutApprovalsInput, ItemSpecificationRevisionUncheckedUpdateWithoutApprovalsInput>
+  }
+
+  export type ItemSpecificationRevisionUpdateWithoutApprovalsInput = {
+    companyId?: IntFieldUpdateOperationsInput | number
+    revision?: IntFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    item?: ItemUpdateOneRequiredWithoutSpecificationRevisionsNestedInput
+  }
+
+  export type ItemSpecificationRevisionUncheckedUpdateWithoutApprovalsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    companyId?: IntFieldUpdateOperationsInput | number
+    itemId?: IntFieldUpdateOperationsInput | number
+    revision?: IntFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ItemSupplyEvidenceRequirementUpsertWithWhereUniqueWithoutApprovalInput = {
+    where: ItemSupplyEvidenceRequirementWhereUniqueInput
+    update: XOR<ItemSupplyEvidenceRequirementUpdateWithoutApprovalInput, ItemSupplyEvidenceRequirementUncheckedUpdateWithoutApprovalInput>
+    create: XOR<ItemSupplyEvidenceRequirementCreateWithoutApprovalInput, ItemSupplyEvidenceRequirementUncheckedCreateWithoutApprovalInput>
+  }
+
+  export type ItemSupplyEvidenceRequirementUpdateWithWhereUniqueWithoutApprovalInput = {
+    where: ItemSupplyEvidenceRequirementWhereUniqueInput
+    data: XOR<ItemSupplyEvidenceRequirementUpdateWithoutApprovalInput, ItemSupplyEvidenceRequirementUncheckedUpdateWithoutApprovalInput>
+  }
+
+  export type ItemSupplyEvidenceRequirementUpdateManyWithWhereWithoutApprovalInput = {
+    where: ItemSupplyEvidenceRequirementScalarWhereInput
+    data: XOR<ItemSupplyEvidenceRequirementUpdateManyMutationInput, ItemSupplyEvidenceRequirementUncheckedUpdateManyWithoutApprovalInput>
+  }
+
+  export type ItemSupplyEvidenceRequirementScalarWhereInput = {
+    AND?: ItemSupplyEvidenceRequirementScalarWhereInput | ItemSupplyEvidenceRequirementScalarWhereInput[]
+    OR?: ItemSupplyEvidenceRequirementScalarWhereInput[]
+    NOT?: ItemSupplyEvidenceRequirementScalarWhereInput | ItemSupplyEvidenceRequirementScalarWhereInput[]
+    id?: IntFilter<"ItemSupplyEvidenceRequirement"> | number
+    companyId?: IntFilter<"ItemSupplyEvidenceRequirement"> | number
+    supplierSiteId?: IntFilter<"ItemSupplyEvidenceRequirement"> | number
+    approvalId?: IntFilter<"ItemSupplyEvidenceRequirement"> | number
+    evidenceType?: StringFilter<"ItemSupplyEvidenceRequirement"> | string
+    evidenceVersionId?: IntNullableFilter<"ItemSupplyEvidenceRequirement"> | number | null
+  }
+
+  export type SupplierSiteEvidenceRequirementCreateWithoutEvidenceVersionInput = {
+    evidenceType: string
+    approval: SupplierSiteApprovalCreateNestedOneWithoutEvidenceRequirementsInput
+  }
+
+  export type SupplierSiteEvidenceRequirementUncheckedCreateWithoutEvidenceVersionInput = {
+    id?: number
+    manufacturingSiteId: number
+    approvalId: number
+    evidenceType: string
+  }
+
+  export type SupplierSiteEvidenceRequirementCreateOrConnectWithoutEvidenceVersionInput = {
+    where: SupplierSiteEvidenceRequirementWhereUniqueInput
+    create: XOR<SupplierSiteEvidenceRequirementCreateWithoutEvidenceVersionInput, SupplierSiteEvidenceRequirementUncheckedCreateWithoutEvidenceVersionInput>
+  }
+
+  export type SupplierSiteEvidenceRequirementCreateManyEvidenceVersionInputEnvelope = {
+    data: SupplierSiteEvidenceRequirementCreateManyEvidenceVersionInput | SupplierSiteEvidenceRequirementCreateManyEvidenceVersionInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ItemSupplyEvidenceRequirementCreateWithoutEvidenceVersionInput = {
+    evidenceType: string
+    approval: ItemSupplyApprovalCreateNestedOneWithoutEvidenceRequirementsInput
+  }
+
+  export type ItemSupplyEvidenceRequirementUncheckedCreateWithoutEvidenceVersionInput = {
+    id?: number
+    approvalId: number
+    evidenceType: string
+  }
+
+  export type ItemSupplyEvidenceRequirementCreateOrConnectWithoutEvidenceVersionInput = {
+    where: ItemSupplyEvidenceRequirementWhereUniqueInput
+    create: XOR<ItemSupplyEvidenceRequirementCreateWithoutEvidenceVersionInput, ItemSupplyEvidenceRequirementUncheckedCreateWithoutEvidenceVersionInput>
+  }
+
+  export type ItemSupplyEvidenceRequirementCreateManyEvidenceVersionInputEnvelope = {
+    data: ItemSupplyEvidenceRequirementCreateManyEvidenceVersionInput | ItemSupplyEvidenceRequirementCreateManyEvidenceVersionInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SupplierSiteEvidenceRequirementUpsertWithWhereUniqueWithoutEvidenceVersionInput = {
+    where: SupplierSiteEvidenceRequirementWhereUniqueInput
+    update: XOR<SupplierSiteEvidenceRequirementUpdateWithoutEvidenceVersionInput, SupplierSiteEvidenceRequirementUncheckedUpdateWithoutEvidenceVersionInput>
+    create: XOR<SupplierSiteEvidenceRequirementCreateWithoutEvidenceVersionInput, SupplierSiteEvidenceRequirementUncheckedCreateWithoutEvidenceVersionInput>
+  }
+
+  export type SupplierSiteEvidenceRequirementUpdateWithWhereUniqueWithoutEvidenceVersionInput = {
+    where: SupplierSiteEvidenceRequirementWhereUniqueInput
+    data: XOR<SupplierSiteEvidenceRequirementUpdateWithoutEvidenceVersionInput, SupplierSiteEvidenceRequirementUncheckedUpdateWithoutEvidenceVersionInput>
+  }
+
+  export type SupplierSiteEvidenceRequirementUpdateManyWithWhereWithoutEvidenceVersionInput = {
+    where: SupplierSiteEvidenceRequirementScalarWhereInput
+    data: XOR<SupplierSiteEvidenceRequirementUpdateManyMutationInput, SupplierSiteEvidenceRequirementUncheckedUpdateManyWithoutEvidenceVersionInput>
+  }
+
+  export type ItemSupplyEvidenceRequirementUpsertWithWhereUniqueWithoutEvidenceVersionInput = {
+    where: ItemSupplyEvidenceRequirementWhereUniqueInput
+    update: XOR<ItemSupplyEvidenceRequirementUpdateWithoutEvidenceVersionInput, ItemSupplyEvidenceRequirementUncheckedUpdateWithoutEvidenceVersionInput>
+    create: XOR<ItemSupplyEvidenceRequirementCreateWithoutEvidenceVersionInput, ItemSupplyEvidenceRequirementUncheckedCreateWithoutEvidenceVersionInput>
+  }
+
+  export type ItemSupplyEvidenceRequirementUpdateWithWhereUniqueWithoutEvidenceVersionInput = {
+    where: ItemSupplyEvidenceRequirementWhereUniqueInput
+    data: XOR<ItemSupplyEvidenceRequirementUpdateWithoutEvidenceVersionInput, ItemSupplyEvidenceRequirementUncheckedUpdateWithoutEvidenceVersionInput>
+  }
+
+  export type ItemSupplyEvidenceRequirementUpdateManyWithWhereWithoutEvidenceVersionInput = {
+    where: ItemSupplyEvidenceRequirementScalarWhereInput
+    data: XOR<ItemSupplyEvidenceRequirementUpdateManyMutationInput, ItemSupplyEvidenceRequirementUncheckedUpdateManyWithoutEvidenceVersionInput>
+  }
+
+  export type SupplierSiteApprovalCreateWithoutEvidenceRequirementsInput = {
+    companyId: number
+    manufacturingSiteId: number
+    supplierSiteId: number
+    status?: $Enums.SupplyApprovalStatus
+    validFrom?: Date | string | null
+    validUntil?: Date | string | null
+    submittedById?: number | null
+    submittedAt?: Date | string | null
+    decidedById?: number | null
+    decidedAt?: Date | string | null
+    decisionReason?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    itemApprovals?: ItemSupplyApprovalCreateNestedManyWithoutSupplierSiteApprovalInput
+  }
+
+  export type SupplierSiteApprovalUncheckedCreateWithoutEvidenceRequirementsInput = {
+    id?: number
+    companyId: number
+    manufacturingSiteId: number
+    supplierSiteId: number
+    status?: $Enums.SupplyApprovalStatus
+    validFrom?: Date | string | null
+    validUntil?: Date | string | null
+    submittedById?: number | null
+    submittedAt?: Date | string | null
+    decidedById?: number | null
+    decidedAt?: Date | string | null
+    decisionReason?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    itemApprovals?: ItemSupplyApprovalUncheckedCreateNestedManyWithoutSupplierSiteApprovalInput
+  }
+
+  export type SupplierSiteApprovalCreateOrConnectWithoutEvidenceRequirementsInput = {
+    where: SupplierSiteApprovalWhereUniqueInput
+    create: XOR<SupplierSiteApprovalCreateWithoutEvidenceRequirementsInput, SupplierSiteApprovalUncheckedCreateWithoutEvidenceRequirementsInput>
+  }
+
+  export type SupplyEvidenceVersionCreateWithoutSiteRequirementsInput = {
+    companyId: number
+    supplierSiteId: number
+    documentKey: string
+    version: number
+    evidenceType: string
+    reference?: string | null
+    storageKey: string
+    validFrom?: Date | string | null
+    validUntil?: Date | string | null
+    status?: $Enums.SupplyEvidenceStatus
+    verifiedById?: number | null
+    verifiedAt?: Date | string | null
+    createdAt?: Date | string
+    itemRequirements?: ItemSupplyEvidenceRequirementCreateNestedManyWithoutEvidenceVersionInput
+  }
+
+  export type SupplyEvidenceVersionUncheckedCreateWithoutSiteRequirementsInput = {
+    id?: number
+    companyId: number
+    supplierSiteId: number
+    documentKey: string
+    version: number
+    evidenceType: string
+    reference?: string | null
+    storageKey: string
+    validFrom?: Date | string | null
+    validUntil?: Date | string | null
+    status?: $Enums.SupplyEvidenceStatus
+    verifiedById?: number | null
+    verifiedAt?: Date | string | null
+    createdAt?: Date | string
+    itemRequirements?: ItemSupplyEvidenceRequirementUncheckedCreateNestedManyWithoutEvidenceVersionInput
+  }
+
+  export type SupplyEvidenceVersionCreateOrConnectWithoutSiteRequirementsInput = {
+    where: SupplyEvidenceVersionWhereUniqueInput
+    create: XOR<SupplyEvidenceVersionCreateWithoutSiteRequirementsInput, SupplyEvidenceVersionUncheckedCreateWithoutSiteRequirementsInput>
+  }
+
+  export type SupplierSiteApprovalUpsertWithoutEvidenceRequirementsInput = {
+    update: XOR<SupplierSiteApprovalUpdateWithoutEvidenceRequirementsInput, SupplierSiteApprovalUncheckedUpdateWithoutEvidenceRequirementsInput>
+    create: XOR<SupplierSiteApprovalCreateWithoutEvidenceRequirementsInput, SupplierSiteApprovalUncheckedCreateWithoutEvidenceRequirementsInput>
+    where?: SupplierSiteApprovalWhereInput
+  }
+
+  export type SupplierSiteApprovalUpdateToOneWithWhereWithoutEvidenceRequirementsInput = {
+    where?: SupplierSiteApprovalWhereInput
+    data: XOR<SupplierSiteApprovalUpdateWithoutEvidenceRequirementsInput, SupplierSiteApprovalUncheckedUpdateWithoutEvidenceRequirementsInput>
+  }
+
+  export type SupplierSiteApprovalUpdateWithoutEvidenceRequirementsInput = {
+    companyId?: IntFieldUpdateOperationsInput | number
+    manufacturingSiteId?: IntFieldUpdateOperationsInput | number
+    supplierSiteId?: IntFieldUpdateOperationsInput | number
+    status?: EnumSupplyApprovalStatusFieldUpdateOperationsInput | $Enums.SupplyApprovalStatus
+    validFrom?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submittedById?: NullableIntFieldUpdateOperationsInput | number | null
+    submittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decidedById?: NullableIntFieldUpdateOperationsInput | number | null
+    decidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decisionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    itemApprovals?: ItemSupplyApprovalUpdateManyWithoutSupplierSiteApprovalNestedInput
+  }
+
+  export type SupplierSiteApprovalUncheckedUpdateWithoutEvidenceRequirementsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    companyId?: IntFieldUpdateOperationsInput | number
+    manufacturingSiteId?: IntFieldUpdateOperationsInput | number
+    supplierSiteId?: IntFieldUpdateOperationsInput | number
+    status?: EnumSupplyApprovalStatusFieldUpdateOperationsInput | $Enums.SupplyApprovalStatus
+    validFrom?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submittedById?: NullableIntFieldUpdateOperationsInput | number | null
+    submittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decidedById?: NullableIntFieldUpdateOperationsInput | number | null
+    decidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decisionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    itemApprovals?: ItemSupplyApprovalUncheckedUpdateManyWithoutSupplierSiteApprovalNestedInput
+  }
+
+  export type SupplyEvidenceVersionUpsertWithoutSiteRequirementsInput = {
+    update: XOR<SupplyEvidenceVersionUpdateWithoutSiteRequirementsInput, SupplyEvidenceVersionUncheckedUpdateWithoutSiteRequirementsInput>
+    create: XOR<SupplyEvidenceVersionCreateWithoutSiteRequirementsInput, SupplyEvidenceVersionUncheckedCreateWithoutSiteRequirementsInput>
+    where?: SupplyEvidenceVersionWhereInput
+  }
+
+  export type SupplyEvidenceVersionUpdateToOneWithWhereWithoutSiteRequirementsInput = {
+    where?: SupplyEvidenceVersionWhereInput
+    data: XOR<SupplyEvidenceVersionUpdateWithoutSiteRequirementsInput, SupplyEvidenceVersionUncheckedUpdateWithoutSiteRequirementsInput>
+  }
+
+  export type SupplyEvidenceVersionUpdateWithoutSiteRequirementsInput = {
+    companyId?: IntFieldUpdateOperationsInput | number
+    supplierSiteId?: IntFieldUpdateOperationsInput | number
+    documentKey?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    evidenceType?: StringFieldUpdateOperationsInput | string
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    storageKey?: StringFieldUpdateOperationsInput | string
+    validFrom?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumSupplyEvidenceStatusFieldUpdateOperationsInput | $Enums.SupplyEvidenceStatus
+    verifiedById?: NullableIntFieldUpdateOperationsInput | number | null
+    verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    itemRequirements?: ItemSupplyEvidenceRequirementUpdateManyWithoutEvidenceVersionNestedInput
+  }
+
+  export type SupplyEvidenceVersionUncheckedUpdateWithoutSiteRequirementsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    companyId?: IntFieldUpdateOperationsInput | number
+    supplierSiteId?: IntFieldUpdateOperationsInput | number
+    documentKey?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    evidenceType?: StringFieldUpdateOperationsInput | string
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    storageKey?: StringFieldUpdateOperationsInput | string
+    validFrom?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumSupplyEvidenceStatusFieldUpdateOperationsInput | $Enums.SupplyEvidenceStatus
+    verifiedById?: NullableIntFieldUpdateOperationsInput | number | null
+    verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    itemRequirements?: ItemSupplyEvidenceRequirementUncheckedUpdateManyWithoutEvidenceVersionNestedInput
+  }
+
+  export type ItemSupplyApprovalCreateWithoutEvidenceRequirementsInput = {
+    customerCompanyId?: number | null
+    status?: $Enums.SupplyApprovalStatus
+    validFrom?: Date | string | null
+    validUntil?: Date | string | null
+    submittedById?: number | null
+    submittedAt?: Date | string | null
+    decidedById?: number | null
+    decidedAt?: Date | string | null
+    decisionReason?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    supplierSiteApproval: SupplierSiteApprovalCreateNestedOneWithoutItemApprovalsInput
+    itemSpecificationRevision: ItemSpecificationRevisionCreateNestedOneWithoutApprovalsInput
+  }
+
+  export type ItemSupplyApprovalUncheckedCreateWithoutEvidenceRequirementsInput = {
+    id?: number
+    companyId: number
+    manufacturingSiteId: number
+    supplierSiteId: number
+    supplierSiteApprovalId: number
+    itemSpecificationRevisionId: number
+    customerCompanyId?: number | null
+    status?: $Enums.SupplyApprovalStatus
+    validFrom?: Date | string | null
+    validUntil?: Date | string | null
+    submittedById?: number | null
+    submittedAt?: Date | string | null
+    decidedById?: number | null
+    decidedAt?: Date | string | null
+    decisionReason?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ItemSupplyApprovalCreateOrConnectWithoutEvidenceRequirementsInput = {
+    where: ItemSupplyApprovalWhereUniqueInput
+    create: XOR<ItemSupplyApprovalCreateWithoutEvidenceRequirementsInput, ItemSupplyApprovalUncheckedCreateWithoutEvidenceRequirementsInput>
+  }
+
+  export type SupplyEvidenceVersionCreateWithoutItemRequirementsInput = {
+    companyId: number
+    supplierSiteId: number
+    documentKey: string
+    version: number
+    evidenceType: string
+    reference?: string | null
+    storageKey: string
+    validFrom?: Date | string | null
+    validUntil?: Date | string | null
+    status?: $Enums.SupplyEvidenceStatus
+    verifiedById?: number | null
+    verifiedAt?: Date | string | null
+    createdAt?: Date | string
+    siteRequirements?: SupplierSiteEvidenceRequirementCreateNestedManyWithoutEvidenceVersionInput
+  }
+
+  export type SupplyEvidenceVersionUncheckedCreateWithoutItemRequirementsInput = {
+    id?: number
+    companyId: number
+    supplierSiteId: number
+    documentKey: string
+    version: number
+    evidenceType: string
+    reference?: string | null
+    storageKey: string
+    validFrom?: Date | string | null
+    validUntil?: Date | string | null
+    status?: $Enums.SupplyEvidenceStatus
+    verifiedById?: number | null
+    verifiedAt?: Date | string | null
+    createdAt?: Date | string
+    siteRequirements?: SupplierSiteEvidenceRequirementUncheckedCreateNestedManyWithoutEvidenceVersionInput
+  }
+
+  export type SupplyEvidenceVersionCreateOrConnectWithoutItemRequirementsInput = {
+    where: SupplyEvidenceVersionWhereUniqueInput
+    create: XOR<SupplyEvidenceVersionCreateWithoutItemRequirementsInput, SupplyEvidenceVersionUncheckedCreateWithoutItemRequirementsInput>
+  }
+
+  export type ItemSupplyApprovalUpsertWithoutEvidenceRequirementsInput = {
+    update: XOR<ItemSupplyApprovalUpdateWithoutEvidenceRequirementsInput, ItemSupplyApprovalUncheckedUpdateWithoutEvidenceRequirementsInput>
+    create: XOR<ItemSupplyApprovalCreateWithoutEvidenceRequirementsInput, ItemSupplyApprovalUncheckedCreateWithoutEvidenceRequirementsInput>
+    where?: ItemSupplyApprovalWhereInput
+  }
+
+  export type ItemSupplyApprovalUpdateToOneWithWhereWithoutEvidenceRequirementsInput = {
+    where?: ItemSupplyApprovalWhereInput
+    data: XOR<ItemSupplyApprovalUpdateWithoutEvidenceRequirementsInput, ItemSupplyApprovalUncheckedUpdateWithoutEvidenceRequirementsInput>
+  }
+
+  export type ItemSupplyApprovalUpdateWithoutEvidenceRequirementsInput = {
+    customerCompanyId?: NullableIntFieldUpdateOperationsInput | number | null
+    status?: EnumSupplyApprovalStatusFieldUpdateOperationsInput | $Enums.SupplyApprovalStatus
+    validFrom?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submittedById?: NullableIntFieldUpdateOperationsInput | number | null
+    submittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decidedById?: NullableIntFieldUpdateOperationsInput | number | null
+    decidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decisionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    supplierSiteApproval?: SupplierSiteApprovalUpdateOneRequiredWithoutItemApprovalsNestedInput
+    itemSpecificationRevision?: ItemSpecificationRevisionUpdateOneRequiredWithoutApprovalsNestedInput
+  }
+
+  export type ItemSupplyApprovalUncheckedUpdateWithoutEvidenceRequirementsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    companyId?: IntFieldUpdateOperationsInput | number
+    manufacturingSiteId?: IntFieldUpdateOperationsInput | number
+    supplierSiteId?: IntFieldUpdateOperationsInput | number
+    supplierSiteApprovalId?: IntFieldUpdateOperationsInput | number
+    itemSpecificationRevisionId?: IntFieldUpdateOperationsInput | number
+    customerCompanyId?: NullableIntFieldUpdateOperationsInput | number | null
+    status?: EnumSupplyApprovalStatusFieldUpdateOperationsInput | $Enums.SupplyApprovalStatus
+    validFrom?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submittedById?: NullableIntFieldUpdateOperationsInput | number | null
+    submittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decidedById?: NullableIntFieldUpdateOperationsInput | number | null
+    decidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decisionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SupplyEvidenceVersionUpsertWithoutItemRequirementsInput = {
+    update: XOR<SupplyEvidenceVersionUpdateWithoutItemRequirementsInput, SupplyEvidenceVersionUncheckedUpdateWithoutItemRequirementsInput>
+    create: XOR<SupplyEvidenceVersionCreateWithoutItemRequirementsInput, SupplyEvidenceVersionUncheckedCreateWithoutItemRequirementsInput>
+    where?: SupplyEvidenceVersionWhereInput
+  }
+
+  export type SupplyEvidenceVersionUpdateToOneWithWhereWithoutItemRequirementsInput = {
+    where?: SupplyEvidenceVersionWhereInput
+    data: XOR<SupplyEvidenceVersionUpdateWithoutItemRequirementsInput, SupplyEvidenceVersionUncheckedUpdateWithoutItemRequirementsInput>
+  }
+
+  export type SupplyEvidenceVersionUpdateWithoutItemRequirementsInput = {
+    companyId?: IntFieldUpdateOperationsInput | number
+    supplierSiteId?: IntFieldUpdateOperationsInput | number
+    documentKey?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    evidenceType?: StringFieldUpdateOperationsInput | string
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    storageKey?: StringFieldUpdateOperationsInput | string
+    validFrom?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumSupplyEvidenceStatusFieldUpdateOperationsInput | $Enums.SupplyEvidenceStatus
+    verifiedById?: NullableIntFieldUpdateOperationsInput | number | null
+    verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    siteRequirements?: SupplierSiteEvidenceRequirementUpdateManyWithoutEvidenceVersionNestedInput
+  }
+
+  export type SupplyEvidenceVersionUncheckedUpdateWithoutItemRequirementsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    companyId?: IntFieldUpdateOperationsInput | number
+    supplierSiteId?: IntFieldUpdateOperationsInput | number
+    documentKey?: StringFieldUpdateOperationsInput | string
+    version?: IntFieldUpdateOperationsInput | number
+    evidenceType?: StringFieldUpdateOperationsInput | string
+    reference?: NullableStringFieldUpdateOperationsInput | string | null
+    storageKey?: StringFieldUpdateOperationsInput | string
+    validFrom?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    status?: EnumSupplyEvidenceStatusFieldUpdateOperationsInput | $Enums.SupplyEvidenceStatus
+    verifiedById?: NullableIntFieldUpdateOperationsInput | number | null
+    verifiedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    siteRequirements?: SupplierSiteEvidenceRequirementUncheckedUpdateManyWithoutEvidenceVersionNestedInput
+  }
+
+  export type ItemSpecificationRevisionCreateManyItemInput = {
+    id?: number
+    companyId: number
+    revision: number
+    notes?: string | null
+    createdAt?: Date | string
+  }
+
   export type RecipeLineCreateManyComponentItemInput = {
     id?: number
     recipeRevisionId: number
@@ -21503,6 +32740,31 @@ export namespace Prisma {
     unit?: $Enums.UnitOfMeasure
     effectiveFrom?: Date | string
     effectiveTo?: Date | string | null
+  }
+
+  export type ItemSpecificationRevisionUpdateWithoutItemInput = {
+    companyId?: IntFieldUpdateOperationsInput | number
+    revision?: IntFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    approvals?: ItemSupplyApprovalUpdateManyWithoutItemSpecificationRevisionNestedInput
+  }
+
+  export type ItemSpecificationRevisionUncheckedUpdateWithoutItemInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    companyId?: IntFieldUpdateOperationsInput | number
+    revision?: IntFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    approvals?: ItemSupplyApprovalUncheckedUpdateManyWithoutItemSpecificationRevisionNestedInput
+  }
+
+  export type ItemSpecificationRevisionUncheckedUpdateManyWithoutItemInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    companyId?: IntFieldUpdateOperationsInput | number
+    revision?: IntFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
   export type RecipeLineUpdateWithoutComponentItemInput = {
@@ -21835,6 +33097,237 @@ export namespace Prisma {
     effectiveFrom?: DateTimeFieldUpdateOperationsInput | Date | string
     effectiveTo?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ItemSupplyApprovalCreateManyItemSpecificationRevisionInput = {
+    id?: number
+    manufacturingSiteId: number
+    supplierSiteId: number
+    supplierSiteApprovalId: number
+    customerCompanyId?: number | null
+    status?: $Enums.SupplyApprovalStatus
+    validFrom?: Date | string | null
+    validUntil?: Date | string | null
+    submittedById?: number | null
+    submittedAt?: Date | string | null
+    decidedById?: number | null
+    decidedAt?: Date | string | null
+    decisionReason?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type ItemSupplyApprovalUpdateWithoutItemSpecificationRevisionInput = {
+    customerCompanyId?: NullableIntFieldUpdateOperationsInput | number | null
+    status?: EnumSupplyApprovalStatusFieldUpdateOperationsInput | $Enums.SupplyApprovalStatus
+    validFrom?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submittedById?: NullableIntFieldUpdateOperationsInput | number | null
+    submittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decidedById?: NullableIntFieldUpdateOperationsInput | number | null
+    decidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decisionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    supplierSiteApproval?: SupplierSiteApprovalUpdateOneRequiredWithoutItemApprovalsNestedInput
+    evidenceRequirements?: ItemSupplyEvidenceRequirementUpdateManyWithoutApprovalNestedInput
+  }
+
+  export type ItemSupplyApprovalUncheckedUpdateWithoutItemSpecificationRevisionInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    manufacturingSiteId?: IntFieldUpdateOperationsInput | number
+    supplierSiteId?: IntFieldUpdateOperationsInput | number
+    supplierSiteApprovalId?: IntFieldUpdateOperationsInput | number
+    customerCompanyId?: NullableIntFieldUpdateOperationsInput | number | null
+    status?: EnumSupplyApprovalStatusFieldUpdateOperationsInput | $Enums.SupplyApprovalStatus
+    validFrom?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submittedById?: NullableIntFieldUpdateOperationsInput | number | null
+    submittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decidedById?: NullableIntFieldUpdateOperationsInput | number | null
+    decidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decisionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    evidenceRequirements?: ItemSupplyEvidenceRequirementUncheckedUpdateManyWithoutApprovalNestedInput
+  }
+
+  export type ItemSupplyApprovalUncheckedUpdateManyWithoutItemSpecificationRevisionInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    manufacturingSiteId?: IntFieldUpdateOperationsInput | number
+    supplierSiteId?: IntFieldUpdateOperationsInput | number
+    supplierSiteApprovalId?: IntFieldUpdateOperationsInput | number
+    customerCompanyId?: NullableIntFieldUpdateOperationsInput | number | null
+    status?: EnumSupplyApprovalStatusFieldUpdateOperationsInput | $Enums.SupplyApprovalStatus
+    validFrom?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submittedById?: NullableIntFieldUpdateOperationsInput | number | null
+    submittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decidedById?: NullableIntFieldUpdateOperationsInput | number | null
+    decidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decisionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type ItemSupplyApprovalCreateManySupplierSiteApprovalInput = {
+    id?: number
+    itemSpecificationRevisionId: number
+    customerCompanyId?: number | null
+    status?: $Enums.SupplyApprovalStatus
+    validFrom?: Date | string | null
+    validUntil?: Date | string | null
+    submittedById?: number | null
+    submittedAt?: Date | string | null
+    decidedById?: number | null
+    decidedAt?: Date | string | null
+    decisionReason?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type SupplierSiteEvidenceRequirementCreateManyApprovalInput = {
+    id?: number
+    evidenceType: string
+    evidenceVersionId?: number | null
+  }
+
+  export type ItemSupplyApprovalUpdateWithoutSupplierSiteApprovalInput = {
+    customerCompanyId?: NullableIntFieldUpdateOperationsInput | number | null
+    status?: EnumSupplyApprovalStatusFieldUpdateOperationsInput | $Enums.SupplyApprovalStatus
+    validFrom?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submittedById?: NullableIntFieldUpdateOperationsInput | number | null
+    submittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decidedById?: NullableIntFieldUpdateOperationsInput | number | null
+    decidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decisionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    itemSpecificationRevision?: ItemSpecificationRevisionUpdateOneRequiredWithoutApprovalsNestedInput
+    evidenceRequirements?: ItemSupplyEvidenceRequirementUpdateManyWithoutApprovalNestedInput
+  }
+
+  export type ItemSupplyApprovalUncheckedUpdateWithoutSupplierSiteApprovalInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    itemSpecificationRevisionId?: IntFieldUpdateOperationsInput | number
+    customerCompanyId?: NullableIntFieldUpdateOperationsInput | number | null
+    status?: EnumSupplyApprovalStatusFieldUpdateOperationsInput | $Enums.SupplyApprovalStatus
+    validFrom?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submittedById?: NullableIntFieldUpdateOperationsInput | number | null
+    submittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decidedById?: NullableIntFieldUpdateOperationsInput | number | null
+    decidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decisionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    evidenceRequirements?: ItemSupplyEvidenceRequirementUncheckedUpdateManyWithoutApprovalNestedInput
+  }
+
+  export type ItemSupplyApprovalUncheckedUpdateManyWithoutSupplierSiteApprovalInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    itemSpecificationRevisionId?: IntFieldUpdateOperationsInput | number
+    customerCompanyId?: NullableIntFieldUpdateOperationsInput | number | null
+    status?: EnumSupplyApprovalStatusFieldUpdateOperationsInput | $Enums.SupplyApprovalStatus
+    validFrom?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validUntil?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submittedById?: NullableIntFieldUpdateOperationsInput | number | null
+    submittedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decidedById?: NullableIntFieldUpdateOperationsInput | number | null
+    decidedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    decisionReason?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SupplierSiteEvidenceRequirementUpdateWithoutApprovalInput = {
+    evidenceType?: StringFieldUpdateOperationsInput | string
+    evidenceVersion?: SupplyEvidenceVersionUpdateOneWithoutSiteRequirementsNestedInput
+  }
+
+  export type SupplierSiteEvidenceRequirementUncheckedUpdateWithoutApprovalInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    evidenceType?: StringFieldUpdateOperationsInput | string
+    evidenceVersionId?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type SupplierSiteEvidenceRequirementUncheckedUpdateManyWithoutApprovalInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    evidenceType?: StringFieldUpdateOperationsInput | string
+    evidenceVersionId?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type ItemSupplyEvidenceRequirementCreateManyApprovalInput = {
+    id?: number
+    evidenceType: string
+    evidenceVersionId?: number | null
+  }
+
+  export type ItemSupplyEvidenceRequirementUpdateWithoutApprovalInput = {
+    evidenceType?: StringFieldUpdateOperationsInput | string
+    evidenceVersion?: SupplyEvidenceVersionUpdateOneWithoutItemRequirementsNestedInput
+  }
+
+  export type ItemSupplyEvidenceRequirementUncheckedUpdateWithoutApprovalInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    evidenceType?: StringFieldUpdateOperationsInput | string
+    evidenceVersionId?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type ItemSupplyEvidenceRequirementUncheckedUpdateManyWithoutApprovalInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    evidenceType?: StringFieldUpdateOperationsInput | string
+    evidenceVersionId?: NullableIntFieldUpdateOperationsInput | number | null
+  }
+
+  export type SupplierSiteEvidenceRequirementCreateManyEvidenceVersionInput = {
+    id?: number
+    manufacturingSiteId: number
+    approvalId: number
+    evidenceType: string
+  }
+
+  export type ItemSupplyEvidenceRequirementCreateManyEvidenceVersionInput = {
+    id?: number
+    approvalId: number
+    evidenceType: string
+  }
+
+  export type SupplierSiteEvidenceRequirementUpdateWithoutEvidenceVersionInput = {
+    evidenceType?: StringFieldUpdateOperationsInput | string
+    approval?: SupplierSiteApprovalUpdateOneRequiredWithoutEvidenceRequirementsNestedInput
+  }
+
+  export type SupplierSiteEvidenceRequirementUncheckedUpdateWithoutEvidenceVersionInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    manufacturingSiteId?: IntFieldUpdateOperationsInput | number
+    approvalId?: IntFieldUpdateOperationsInput | number
+    evidenceType?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type SupplierSiteEvidenceRequirementUncheckedUpdateManyWithoutEvidenceVersionInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    manufacturingSiteId?: IntFieldUpdateOperationsInput | number
+    approvalId?: IntFieldUpdateOperationsInput | number
+    evidenceType?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type ItemSupplyEvidenceRequirementUpdateWithoutEvidenceVersionInput = {
+    evidenceType?: StringFieldUpdateOperationsInput | string
+    approval?: ItemSupplyApprovalUpdateOneRequiredWithoutEvidenceRequirementsNestedInput
+  }
+
+  export type ItemSupplyEvidenceRequirementUncheckedUpdateWithoutEvidenceVersionInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    approvalId?: IntFieldUpdateOperationsInput | number
+    evidenceType?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type ItemSupplyEvidenceRequirementUncheckedUpdateManyWithoutEvidenceVersionInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    approvalId?: IntFieldUpdateOperationsInput | number
+    evidenceType?: StringFieldUpdateOperationsInput | string
   }
 
 

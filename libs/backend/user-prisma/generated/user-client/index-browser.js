@@ -141,6 +141,22 @@ exports.Prisma.VendorScalarFieldEnum = {
   updatedAt: 'updatedAt'
 };
 
+exports.Prisma.CompanyMembershipScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  companyId: 'companyId',
+  revokedAt: 'revokedAt',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.SupplySiteAccessGrantScalarFieldEnum = {
+  membershipId: 'membershipId',
+  siteId: 'siteId',
+  role: 'role',
+  revokedAt: 'revokedAt',
+  createdAt: 'createdAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -163,9 +179,17 @@ exports.UserRole = exports.$Enums.UserRole = {
   VIEWER: 'VIEWER'
 };
 
+exports.SupplySiteRole = exports.$Enums.SupplySiteRole = {
+  PROCUREMENT: 'PROCUREMENT',
+  TECHNICAL_APPROVER: 'TECHNICAL_APPROVER',
+  VIEWER: 'VIEWER'
+};
+
 exports.Prisma.ModelName = {
   User: 'User',
-  Vendor: 'Vendor'
+  Vendor: 'Vendor',
+  CompanyMembership: 'CompanyMembership',
+  SupplySiteAccessGrant: 'SupplySiteAccessGrant'
 };
 
 /**

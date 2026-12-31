@@ -17,6 +17,7 @@ enum UserRole {
 }
 
 model User {
+  companyMemberships CompanyMembership[]
   id        Int      @id @default(autoincrement())
   username  String   @unique
   email     String   @unique
@@ -35,4 +36,34 @@ model Vendor {
   contact   String?
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+}
+
+enum SupplySiteRole {
+  PROCUREMENT
+  TECHNICAL_APPROVER
+  VIEWER
+}
+
+model CompanyMembership {
+  id        Int       @id @default(autoincrement())
+  userId    Int
+  companyId Int       // Manufacturer company ID from Company service
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Restrict)
+  siteGrants SupplySiteAccessGrant[]
+
+  @@unique([companyId, userId])
+  @@index([userId])
+}
+
+model SupplySiteAccessGrant {
+  membershipId Int
+  siteId       Int       // Manufacturing location ID from Company Location service
+  role         SupplySiteRole
+  revokedAt    DateTime?
+  createdAt    DateTime  @default(now())
+  membership   CompanyMembership @relation(fields: [membershipId], references: [id], onDelete: Restrict)
+
+  @@id([membershipId, siteId, role])
 }

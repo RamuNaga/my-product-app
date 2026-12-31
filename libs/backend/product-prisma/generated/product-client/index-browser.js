@@ -258,6 +258,88 @@ exports.Prisma.NutritionalInfoScalarFieldEnum = {
   salt: 'salt'
 };
 
+exports.Prisma.ItemSpecificationRevisionScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  itemId: 'itemId',
+  revision: 'revision',
+  notes: 'notes',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.SupplierSiteApprovalScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  manufacturingSiteId: 'manufacturingSiteId',
+  supplierSiteId: 'supplierSiteId',
+  status: 'status',
+  validFrom: 'validFrom',
+  validUntil: 'validUntil',
+  submittedById: 'submittedById',
+  submittedAt: 'submittedAt',
+  decidedById: 'decidedById',
+  decidedAt: 'decidedAt',
+  decisionReason: 'decisionReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.ItemSupplyApprovalScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  manufacturingSiteId: 'manufacturingSiteId',
+  supplierSiteId: 'supplierSiteId',
+  supplierSiteApprovalId: 'supplierSiteApprovalId',
+  itemSpecificationRevisionId: 'itemSpecificationRevisionId',
+  customerCompanyId: 'customerCompanyId',
+  status: 'status',
+  validFrom: 'validFrom',
+  validUntil: 'validUntil',
+  submittedById: 'submittedById',
+  submittedAt: 'submittedAt',
+  decidedById: 'decidedById',
+  decidedAt: 'decidedAt',
+  decisionReason: 'decisionReason',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.SupplyEvidenceVersionScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  supplierSiteId: 'supplierSiteId',
+  documentKey: 'documentKey',
+  version: 'version',
+  evidenceType: 'evidenceType',
+  reference: 'reference',
+  storageKey: 'storageKey',
+  validFrom: 'validFrom',
+  validUntil: 'validUntil',
+  status: 'status',
+  verifiedById: 'verifiedById',
+  verifiedAt: 'verifiedAt',
+  createdAt: 'createdAt'
+};
+
+exports.Prisma.SupplierSiteEvidenceRequirementScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  manufacturingSiteId: 'manufacturingSiteId',
+  supplierSiteId: 'supplierSiteId',
+  approvalId: 'approvalId',
+  evidenceType: 'evidenceType',
+  evidenceVersionId: 'evidenceVersionId'
+};
+
+exports.Prisma.ItemSupplyEvidenceRequirementScalarFieldEnum = {
+  id: 'id',
+  companyId: 'companyId',
+  supplierSiteId: 'supplierSiteId',
+  approvalId: 'approvalId',
+  evidenceType: 'evidenceType',
+  evidenceVersionId: 'evidenceVersionId'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -316,6 +398,21 @@ exports.RecipeStatus = exports.$Enums.RecipeStatus = {
   RETIRED: 'RETIRED'
 };
 
+exports.SupplyApprovalStatus = exports.$Enums.SupplyApprovalStatus = {
+  DRAFT: 'DRAFT',
+  SUBMITTED: 'SUBMITTED',
+  APPROVED: 'APPROVED',
+  REJECTED: 'REJECTED',
+  SUSPENDED: 'SUSPENDED',
+  EXPIRED: 'EXPIRED'
+};
+
+exports.SupplyEvidenceStatus = exports.$Enums.SupplyEvidenceStatus = {
+  PENDING: 'PENDING',
+  VERIFIED: 'VERIFIED',
+  REJECTED: 'REJECTED'
+};
+
 exports.Prisma.ModelName = {
   Item: 'Item',
   ItemCodeSequence: 'ItemCodeSequence',
@@ -328,7 +425,13 @@ exports.Prisma.ModelName = {
   Tray: 'Tray',
   Garnish: 'Garnish',
   Unit: 'Unit',
-  NutritionalInfo: 'NutritionalInfo'
+  NutritionalInfo: 'NutritionalInfo',
+  ItemSpecificationRevision: 'ItemSpecificationRevision',
+  SupplierSiteApproval: 'SupplierSiteApproval',
+  ItemSupplyApproval: 'ItemSupplyApproval',
+  SupplyEvidenceVersion: 'SupplyEvidenceVersion',
+  SupplierSiteEvidenceRequirement: 'SupplierSiteEvidenceRequirement',
+  ItemSupplyEvidenceRequirement: 'ItemSupplyEvidenceRequirement'
 };
 
 /**

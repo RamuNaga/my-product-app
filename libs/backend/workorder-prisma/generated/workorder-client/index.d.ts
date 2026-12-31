@@ -33,6 +33,11 @@ export type ProductionPlan = $Result.DefaultSelection<Prisma.$ProductionPlanPayl
  * 
  */
 export type ProductionIssue = $Result.DefaultSelection<Prisma.$ProductionIssuePayload>
+/**
+ * Model WorkOrderMaterialSourcingLine
+ * 
+ */
+export type WorkOrderMaterialSourcingLine = $Result.DefaultSelection<Prisma.$WorkOrderMaterialSourcingLinePayload>
 
 /**
  * Enums
@@ -257,6 +262,16 @@ export class PrismaClient<
     * ```
     */
   get productionIssue(): Prisma.ProductionIssueDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.workOrderMaterialSourcingLine`: Exposes CRUD operations for the **WorkOrderMaterialSourcingLine** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more WorkOrderMaterialSourcingLines
+    * const workOrderMaterialSourcingLines = await prisma.workOrderMaterialSourcingLine.findMany()
+    * ```
+    */
+  get workOrderMaterialSourcingLine(): Prisma.WorkOrderMaterialSourcingLineDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -694,7 +709,8 @@ export namespace Prisma {
     WorkOrder: 'WorkOrder',
     PurchaseOrder: 'PurchaseOrder',
     ProductionPlan: 'ProductionPlan',
-    ProductionIssue: 'ProductionIssue'
+    ProductionIssue: 'ProductionIssue',
+    WorkOrderMaterialSourcingLine: 'WorkOrderMaterialSourcingLine'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -710,7 +726,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "workOrder" | "purchaseOrder" | "productionPlan" | "productionIssue"
+      modelProps: "workOrder" | "purchaseOrder" | "productionPlan" | "productionIssue" | "workOrderMaterialSourcingLine"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1010,6 +1026,80 @@ export namespace Prisma {
           }
         }
       }
+      WorkOrderMaterialSourcingLine: {
+        payload: Prisma.$WorkOrderMaterialSourcingLinePayload<ExtArgs>
+        fields: Prisma.WorkOrderMaterialSourcingLineFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.WorkOrderMaterialSourcingLineFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WorkOrderMaterialSourcingLinePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.WorkOrderMaterialSourcingLineFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WorkOrderMaterialSourcingLinePayload>
+          }
+          findFirst: {
+            args: Prisma.WorkOrderMaterialSourcingLineFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WorkOrderMaterialSourcingLinePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.WorkOrderMaterialSourcingLineFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WorkOrderMaterialSourcingLinePayload>
+          }
+          findMany: {
+            args: Prisma.WorkOrderMaterialSourcingLineFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WorkOrderMaterialSourcingLinePayload>[]
+          }
+          create: {
+            args: Prisma.WorkOrderMaterialSourcingLineCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WorkOrderMaterialSourcingLinePayload>
+          }
+          createMany: {
+            args: Prisma.WorkOrderMaterialSourcingLineCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.WorkOrderMaterialSourcingLineCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WorkOrderMaterialSourcingLinePayload>[]
+          }
+          delete: {
+            args: Prisma.WorkOrderMaterialSourcingLineDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WorkOrderMaterialSourcingLinePayload>
+          }
+          update: {
+            args: Prisma.WorkOrderMaterialSourcingLineUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WorkOrderMaterialSourcingLinePayload>
+          }
+          deleteMany: {
+            args: Prisma.WorkOrderMaterialSourcingLineDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.WorkOrderMaterialSourcingLineUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.WorkOrderMaterialSourcingLineUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WorkOrderMaterialSourcingLinePayload>[]
+          }
+          upsert: {
+            args: Prisma.WorkOrderMaterialSourcingLineUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WorkOrderMaterialSourcingLinePayload>
+          }
+          aggregate: {
+            args: Prisma.WorkOrderMaterialSourcingLineAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateWorkOrderMaterialSourcingLine>
+          }
+          groupBy: {
+            args: Prisma.WorkOrderMaterialSourcingLineGroupByArgs<ExtArgs>
+            result: $Utils.Optional<WorkOrderMaterialSourcingLineGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.WorkOrderMaterialSourcingLineCountArgs<ExtArgs>
+            result: $Utils.Optional<WorkOrderMaterialSourcingLineCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1122,6 +1212,7 @@ export namespace Prisma {
     purchaseOrder?: PurchaseOrderOmit
     productionPlan?: ProductionPlanOmit
     productionIssue?: ProductionIssueOmit
+    workOrderMaterialSourcingLine?: WorkOrderMaterialSourcingLineOmit
   }
 
   /* Types for Logging */
@@ -1197,6 +1288,36 @@ export namespace Prisma {
    */
 
 
+  /**
+   * Count Type WorkOrderCountOutputType
+   */
+
+  export type WorkOrderCountOutputType = {
+    materialSourcingLines: number
+  }
+
+  export type WorkOrderCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    materialSourcingLines?: boolean | WorkOrderCountOutputTypeCountMaterialSourcingLinesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * WorkOrderCountOutputType without action
+   */
+  export type WorkOrderCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WorkOrderCountOutputType
+     */
+    select?: WorkOrderCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * WorkOrderCountOutputType without action
+   */
+  export type WorkOrderCountOutputTypeCountMaterialSourcingLinesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WorkOrderMaterialSourcingLineWhereInput
+  }
+
 
   /**
    * Models
@@ -1215,6 +1336,9 @@ export namespace Prisma {
   }
 
   export type WorkOrderAvgAggregateOutputType = {
+    manufacturingSiteId: number | null
+    customerCompanyId: number | null
+    customerDeliveryLocationId: number | null
     id: number | null
     productId: number | null
     quantity: number | null
@@ -1224,6 +1348,9 @@ export namespace Prisma {
   }
 
   export type WorkOrderSumAggregateOutputType = {
+    manufacturingSiteId: number | null
+    customerCompanyId: number | null
+    customerDeliveryLocationId: number | null
     id: number | null
     productId: number | null
     quantity: number | null
@@ -1233,6 +1360,9 @@ export namespace Prisma {
   }
 
   export type WorkOrderMinAggregateOutputType = {
+    manufacturingSiteId: number | null
+    customerCompanyId: number | null
+    customerDeliveryLocationId: number | null
     id: number | null
     workOrderCode: string | null
     productId: number | null
@@ -1253,6 +1383,9 @@ export namespace Prisma {
   }
 
   export type WorkOrderMaxAggregateOutputType = {
+    manufacturingSiteId: number | null
+    customerCompanyId: number | null
+    customerDeliveryLocationId: number | null
     id: number | null
     workOrderCode: string | null
     productId: number | null
@@ -1273,6 +1406,9 @@ export namespace Prisma {
   }
 
   export type WorkOrderCountAggregateOutputType = {
+    manufacturingSiteId: number
+    customerCompanyId: number
+    customerDeliveryLocationId: number
     id: number
     workOrderCode: number
     productId: number
@@ -1296,6 +1432,9 @@ export namespace Prisma {
 
 
   export type WorkOrderAvgAggregateInputType = {
+    manufacturingSiteId?: true
+    customerCompanyId?: true
+    customerDeliveryLocationId?: true
     id?: true
     productId?: true
     quantity?: true
@@ -1305,6 +1444,9 @@ export namespace Prisma {
   }
 
   export type WorkOrderSumAggregateInputType = {
+    manufacturingSiteId?: true
+    customerCompanyId?: true
+    customerDeliveryLocationId?: true
     id?: true
     productId?: true
     quantity?: true
@@ -1314,6 +1456,9 @@ export namespace Prisma {
   }
 
   export type WorkOrderMinAggregateInputType = {
+    manufacturingSiteId?: true
+    customerCompanyId?: true
+    customerDeliveryLocationId?: true
     id?: true
     workOrderCode?: true
     productId?: true
@@ -1334,6 +1479,9 @@ export namespace Prisma {
   }
 
   export type WorkOrderMaxAggregateInputType = {
+    manufacturingSiteId?: true
+    customerCompanyId?: true
+    customerDeliveryLocationId?: true
     id?: true
     workOrderCode?: true
     productId?: true
@@ -1354,6 +1502,9 @@ export namespace Prisma {
   }
 
   export type WorkOrderCountAggregateInputType = {
+    manufacturingSiteId?: true
+    customerCompanyId?: true
+    customerDeliveryLocationId?: true
     id?: true
     workOrderCode?: true
     productId?: true
@@ -1462,6 +1613,9 @@ export namespace Prisma {
   }
 
   export type WorkOrderGroupByOutputType = {
+    manufacturingSiteId: number | null
+    customerCompanyId: number | null
+    customerDeliveryLocationId: number | null
     id: number
     workOrderCode: string
     productId: number
@@ -1502,6 +1656,9 @@ export namespace Prisma {
 
 
   export type WorkOrderSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    manufacturingSiteId?: boolean
+    customerCompanyId?: boolean
+    customerDeliveryLocationId?: boolean
     id?: boolean
     workOrderCode?: boolean
     productId?: boolean
@@ -1520,9 +1677,14 @@ export namespace Prisma {
     comments?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    materialSourcingLines?: boolean | WorkOrder$materialSourcingLinesArgs<ExtArgs>
+    _count?: boolean | WorkOrderCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["workOrder"]>
 
   export type WorkOrderSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    manufacturingSiteId?: boolean
+    customerCompanyId?: boolean
+    customerDeliveryLocationId?: boolean
     id?: boolean
     workOrderCode?: boolean
     productId?: boolean
@@ -1544,6 +1706,9 @@ export namespace Prisma {
   }, ExtArgs["result"]["workOrder"]>
 
   export type WorkOrderSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    manufacturingSiteId?: boolean
+    customerCompanyId?: boolean
+    customerDeliveryLocationId?: boolean
     id?: boolean
     workOrderCode?: boolean
     productId?: boolean
@@ -1565,6 +1730,9 @@ export namespace Prisma {
   }, ExtArgs["result"]["workOrder"]>
 
   export type WorkOrderSelectScalar = {
+    manufacturingSiteId?: boolean
+    customerCompanyId?: boolean
+    customerDeliveryLocationId?: boolean
     id?: boolean
     workOrderCode?: boolean
     productId?: boolean
@@ -1585,12 +1753,23 @@ export namespace Prisma {
     updatedAt?: boolean
   }
 
-  export type WorkOrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "workOrderCode" | "productId" | "clientLocation" | "vendorOrClient" | "quantity" | "deliveryDate" | "description" | "status" | "createdById" | "approvedById" | "companyId" | "priority" | "attachments" | "assignedTo" | "comments" | "createdAt" | "updatedAt", ExtArgs["result"]["workOrder"]>
+  export type WorkOrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"manufacturingSiteId" | "customerCompanyId" | "customerDeliveryLocationId" | "id" | "workOrderCode" | "productId" | "clientLocation" | "vendorOrClient" | "quantity" | "deliveryDate" | "description" | "status" | "createdById" | "approvedById" | "companyId" | "priority" | "attachments" | "assignedTo" | "comments" | "createdAt" | "updatedAt", ExtArgs["result"]["workOrder"]>
+  export type WorkOrderInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    materialSourcingLines?: boolean | WorkOrder$materialSourcingLinesArgs<ExtArgs>
+    _count?: boolean | WorkOrderCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type WorkOrderIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type WorkOrderIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
 
   export type $WorkOrderPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "WorkOrder"
-    objects: {}
+    objects: {
+      materialSourcingLines: Prisma.$WorkOrderMaterialSourcingLinePayload<ExtArgs>[]
+    }
     scalars: $Extensions.GetPayloadResult<{
+      manufacturingSiteId: number | null
+      customerCompanyId: number | null
+      customerDeliveryLocationId: number | null
       id: number
       workOrderCode: string
       productId: number
@@ -1692,8 +1871,8 @@ export namespace Prisma {
      * // Get first 10 WorkOrders
      * const workOrders = await prisma.workOrder.findMany({ take: 10 })
      * 
-     * // Only select the `id`
-     * const workOrderWithIdOnly = await prisma.workOrder.findMany({ select: { id: true } })
+     * // Only select the `manufacturingSiteId`
+     * const workOrderWithManufacturingSiteIdOnly = await prisma.workOrder.findMany({ select: { manufacturingSiteId: true } })
      * 
      */
     findMany<T extends WorkOrderFindManyArgs>(args?: SelectSubset<T, WorkOrderFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WorkOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
@@ -1737,9 +1916,9 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Create many WorkOrders and only return the `id`
-     * const workOrderWithIdOnly = await prisma.workOrder.createManyAndReturn({
-     *   select: { id: true },
+     * // Create many WorkOrders and only return the `manufacturingSiteId`
+     * const workOrderWithManufacturingSiteIdOnly = await prisma.workOrder.createManyAndReturn({
+     *   select: { manufacturingSiteId: true },
      *   data: [
      *     // ... provide data here
      *   ]
@@ -1828,9 +2007,9 @@ export namespace Prisma {
      *   ]
      * })
      * 
-     * // Update zero or more WorkOrders and only return the `id`
-     * const workOrderWithIdOnly = await prisma.workOrder.updateManyAndReturn({
-     *   select: { id: true },
+     * // Update zero or more WorkOrders and only return the `manufacturingSiteId`
+     * const workOrderWithManufacturingSiteIdOnly = await prisma.workOrder.updateManyAndReturn({
+     *   select: { manufacturingSiteId: true },
      *   where: {
      *     // ... provide filter here
      *   },
@@ -2003,6 +2182,7 @@ export namespace Prisma {
    */
   export interface Prisma__WorkOrderClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    materialSourcingLines<T extends WorkOrder$materialSourcingLinesArgs<ExtArgs> = {}>(args?: Subset<T, WorkOrder$materialSourcingLinesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WorkOrderMaterialSourcingLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -2032,6 +2212,9 @@ export namespace Prisma {
    * Fields of the WorkOrder model
    */
   interface WorkOrderFieldRefs {
+    readonly manufacturingSiteId: FieldRef<"WorkOrder", 'Int'>
+    readonly customerCompanyId: FieldRef<"WorkOrder", 'Int'>
+    readonly customerDeliveryLocationId: FieldRef<"WorkOrder", 'Int'>
     readonly id: FieldRef<"WorkOrder", 'Int'>
     readonly workOrderCode: FieldRef<"WorkOrder", 'String'>
     readonly productId: FieldRef<"WorkOrder", 'Int'>
@@ -2067,6 +2250,10 @@ export namespace Prisma {
      */
     omit?: WorkOrderOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WorkOrderInclude<ExtArgs> | null
+    /**
      * Filter, which WorkOrder to fetch.
      */
     where: WorkOrderWhereUniqueInput
@@ -2085,6 +2272,10 @@ export namespace Prisma {
      */
     omit?: WorkOrderOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WorkOrderInclude<ExtArgs> | null
+    /**
      * Filter, which WorkOrder to fetch.
      */
     where: WorkOrderWhereUniqueInput
@@ -2102,6 +2293,10 @@ export namespace Prisma {
      * Omit specific fields from the WorkOrder
      */
     omit?: WorkOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WorkOrderInclude<ExtArgs> | null
     /**
      * Filter, which WorkOrder to fetch.
      */
@@ -2151,6 +2346,10 @@ export namespace Prisma {
      */
     omit?: WorkOrderOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WorkOrderInclude<ExtArgs> | null
+    /**
      * Filter, which WorkOrder to fetch.
      */
     where?: WorkOrderWhereInput
@@ -2198,6 +2397,10 @@ export namespace Prisma {
      * Omit specific fields from the WorkOrder
      */
     omit?: WorkOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WorkOrderInclude<ExtArgs> | null
     /**
      * Filter, which WorkOrders to fetch.
      */
@@ -2247,6 +2450,10 @@ export namespace Prisma {
      */
     omit?: WorkOrderOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WorkOrderInclude<ExtArgs> | null
+    /**
      * The data needed to create a WorkOrder.
      */
     data: XOR<WorkOrderCreateInput, WorkOrderUncheckedCreateInput>
@@ -2294,6 +2501,10 @@ export namespace Prisma {
      * Omit specific fields from the WorkOrder
      */
     omit?: WorkOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WorkOrderInclude<ExtArgs> | null
     /**
      * The data needed to update a WorkOrder.
      */
@@ -2361,6 +2572,10 @@ export namespace Prisma {
      */
     omit?: WorkOrderOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WorkOrderInclude<ExtArgs> | null
+    /**
      * The filter to search for the WorkOrder to update in case it exists.
      */
     where: WorkOrderWhereUniqueInput
@@ -2387,6 +2602,10 @@ export namespace Prisma {
      */
     omit?: WorkOrderOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WorkOrderInclude<ExtArgs> | null
+    /**
      * Filter which WorkOrder to delete.
      */
     where: WorkOrderWhereUniqueInput
@@ -2407,6 +2626,30 @@ export namespace Prisma {
   }
 
   /**
+   * WorkOrder.materialSourcingLines
+   */
+  export type WorkOrder$materialSourcingLinesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WorkOrderMaterialSourcingLine
+     */
+    select?: WorkOrderMaterialSourcingLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WorkOrderMaterialSourcingLine
+     */
+    omit?: WorkOrderMaterialSourcingLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WorkOrderMaterialSourcingLineInclude<ExtArgs> | null
+    where?: WorkOrderMaterialSourcingLineWhereInput
+    orderBy?: WorkOrderMaterialSourcingLineOrderByWithRelationInput | WorkOrderMaterialSourcingLineOrderByWithRelationInput[]
+    cursor?: WorkOrderMaterialSourcingLineWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: WorkOrderMaterialSourcingLineScalarFieldEnum | WorkOrderMaterialSourcingLineScalarFieldEnum[]
+  }
+
+  /**
    * WorkOrder without action
    */
   export type WorkOrderDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2418,6 +2661,10 @@ export namespace Prisma {
      * Omit specific fields from the WorkOrder
      */
     omit?: WorkOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WorkOrderInclude<ExtArgs> | null
   }
 
 
@@ -5758,6 +6005,1209 @@ export namespace Prisma {
 
 
   /**
+   * Model WorkOrderMaterialSourcingLine
+   */
+
+  export type AggregateWorkOrderMaterialSourcingLine = {
+    _count: WorkOrderMaterialSourcingLineCountAggregateOutputType | null
+    _avg: WorkOrderMaterialSourcingLineAvgAggregateOutputType | null
+    _sum: WorkOrderMaterialSourcingLineSumAggregateOutputType | null
+    _min: WorkOrderMaterialSourcingLineMinAggregateOutputType | null
+    _max: WorkOrderMaterialSourcingLineMaxAggregateOutputType | null
+  }
+
+  export type WorkOrderMaterialSourcingLineAvgAggregateOutputType = {
+    id: number | null
+    workOrderId: number | null
+    lineNumber: number | null
+    itemId: number | null
+    itemSpecificationRevisionId: number | null
+    selectedSupplierSiteId: number | null
+    itemSupplyApprovalId: number | null
+    selectedById: number | null
+  }
+
+  export type WorkOrderMaterialSourcingLineSumAggregateOutputType = {
+    id: number | null
+    workOrderId: number | null
+    lineNumber: number | null
+    itemId: number | null
+    itemSpecificationRevisionId: number | null
+    selectedSupplierSiteId: number | null
+    itemSupplyApprovalId: number | null
+    selectedById: number | null
+  }
+
+  export type WorkOrderMaterialSourcingLineMinAggregateOutputType = {
+    id: number | null
+    workOrderId: number | null
+    lineNumber: number | null
+    itemId: number | null
+    itemSpecificationRevisionId: number | null
+    selectedSupplierSiteId: number | null
+    itemSupplyApprovalId: number | null
+    selectedById: number | null
+    selectedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type WorkOrderMaterialSourcingLineMaxAggregateOutputType = {
+    id: number | null
+    workOrderId: number | null
+    lineNumber: number | null
+    itemId: number | null
+    itemSpecificationRevisionId: number | null
+    selectedSupplierSiteId: number | null
+    itemSupplyApprovalId: number | null
+    selectedById: number | null
+    selectedAt: Date | null
+    createdAt: Date | null
+    updatedAt: Date | null
+  }
+
+  export type WorkOrderMaterialSourcingLineCountAggregateOutputType = {
+    id: number
+    workOrderId: number
+    lineNumber: number
+    itemId: number
+    itemSpecificationRevisionId: number
+    selectedSupplierSiteId: number
+    itemSupplyApprovalId: number
+    selectedById: number
+    selectedAt: number
+    createdAt: number
+    updatedAt: number
+    _all: number
+  }
+
+
+  export type WorkOrderMaterialSourcingLineAvgAggregateInputType = {
+    id?: true
+    workOrderId?: true
+    lineNumber?: true
+    itemId?: true
+    itemSpecificationRevisionId?: true
+    selectedSupplierSiteId?: true
+    itemSupplyApprovalId?: true
+    selectedById?: true
+  }
+
+  export type WorkOrderMaterialSourcingLineSumAggregateInputType = {
+    id?: true
+    workOrderId?: true
+    lineNumber?: true
+    itemId?: true
+    itemSpecificationRevisionId?: true
+    selectedSupplierSiteId?: true
+    itemSupplyApprovalId?: true
+    selectedById?: true
+  }
+
+  export type WorkOrderMaterialSourcingLineMinAggregateInputType = {
+    id?: true
+    workOrderId?: true
+    lineNumber?: true
+    itemId?: true
+    itemSpecificationRevisionId?: true
+    selectedSupplierSiteId?: true
+    itemSupplyApprovalId?: true
+    selectedById?: true
+    selectedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type WorkOrderMaterialSourcingLineMaxAggregateInputType = {
+    id?: true
+    workOrderId?: true
+    lineNumber?: true
+    itemId?: true
+    itemSpecificationRevisionId?: true
+    selectedSupplierSiteId?: true
+    itemSupplyApprovalId?: true
+    selectedById?: true
+    selectedAt?: true
+    createdAt?: true
+    updatedAt?: true
+  }
+
+  export type WorkOrderMaterialSourcingLineCountAggregateInputType = {
+    id?: true
+    workOrderId?: true
+    lineNumber?: true
+    itemId?: true
+    itemSpecificationRevisionId?: true
+    selectedSupplierSiteId?: true
+    itemSupplyApprovalId?: true
+    selectedById?: true
+    selectedAt?: true
+    createdAt?: true
+    updatedAt?: true
+    _all?: true
+  }
+
+  export type WorkOrderMaterialSourcingLineAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which WorkOrderMaterialSourcingLine to aggregate.
+     */
+    where?: WorkOrderMaterialSourcingLineWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WorkOrderMaterialSourcingLines to fetch.
+     */
+    orderBy?: WorkOrderMaterialSourcingLineOrderByWithRelationInput | WorkOrderMaterialSourcingLineOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: WorkOrderMaterialSourcingLineWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WorkOrderMaterialSourcingLines from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WorkOrderMaterialSourcingLines.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned WorkOrderMaterialSourcingLines
+    **/
+    _count?: true | WorkOrderMaterialSourcingLineCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: WorkOrderMaterialSourcingLineAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: WorkOrderMaterialSourcingLineSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: WorkOrderMaterialSourcingLineMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: WorkOrderMaterialSourcingLineMaxAggregateInputType
+  }
+
+  export type GetWorkOrderMaterialSourcingLineAggregateType<T extends WorkOrderMaterialSourcingLineAggregateArgs> = {
+        [P in keyof T & keyof AggregateWorkOrderMaterialSourcingLine]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateWorkOrderMaterialSourcingLine[P]>
+      : GetScalarType<T[P], AggregateWorkOrderMaterialSourcingLine[P]>
+  }
+
+
+
+
+  export type WorkOrderMaterialSourcingLineGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WorkOrderMaterialSourcingLineWhereInput
+    orderBy?: WorkOrderMaterialSourcingLineOrderByWithAggregationInput | WorkOrderMaterialSourcingLineOrderByWithAggregationInput[]
+    by: WorkOrderMaterialSourcingLineScalarFieldEnum[] | WorkOrderMaterialSourcingLineScalarFieldEnum
+    having?: WorkOrderMaterialSourcingLineScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: WorkOrderMaterialSourcingLineCountAggregateInputType | true
+    _avg?: WorkOrderMaterialSourcingLineAvgAggregateInputType
+    _sum?: WorkOrderMaterialSourcingLineSumAggregateInputType
+    _min?: WorkOrderMaterialSourcingLineMinAggregateInputType
+    _max?: WorkOrderMaterialSourcingLineMaxAggregateInputType
+  }
+
+  export type WorkOrderMaterialSourcingLineGroupByOutputType = {
+    id: number
+    workOrderId: number
+    lineNumber: number
+    itemId: number
+    itemSpecificationRevisionId: number
+    selectedSupplierSiteId: number | null
+    itemSupplyApprovalId: number | null
+    selectedById: number | null
+    selectedAt: Date | null
+    createdAt: Date
+    updatedAt: Date
+    _count: WorkOrderMaterialSourcingLineCountAggregateOutputType | null
+    _avg: WorkOrderMaterialSourcingLineAvgAggregateOutputType | null
+    _sum: WorkOrderMaterialSourcingLineSumAggregateOutputType | null
+    _min: WorkOrderMaterialSourcingLineMinAggregateOutputType | null
+    _max: WorkOrderMaterialSourcingLineMaxAggregateOutputType | null
+  }
+
+  type GetWorkOrderMaterialSourcingLineGroupByPayload<T extends WorkOrderMaterialSourcingLineGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<WorkOrderMaterialSourcingLineGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof WorkOrderMaterialSourcingLineGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], WorkOrderMaterialSourcingLineGroupByOutputType[P]>
+            : GetScalarType<T[P], WorkOrderMaterialSourcingLineGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type WorkOrderMaterialSourcingLineSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    workOrderId?: boolean
+    lineNumber?: boolean
+    itemId?: boolean
+    itemSpecificationRevisionId?: boolean
+    selectedSupplierSiteId?: boolean
+    itemSupplyApprovalId?: boolean
+    selectedById?: boolean
+    selectedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    workOrder?: boolean | WorkOrderDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["workOrderMaterialSourcingLine"]>
+
+  export type WorkOrderMaterialSourcingLineSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    workOrderId?: boolean
+    lineNumber?: boolean
+    itemId?: boolean
+    itemSpecificationRevisionId?: boolean
+    selectedSupplierSiteId?: boolean
+    itemSupplyApprovalId?: boolean
+    selectedById?: boolean
+    selectedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    workOrder?: boolean | WorkOrderDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["workOrderMaterialSourcingLine"]>
+
+  export type WorkOrderMaterialSourcingLineSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    workOrderId?: boolean
+    lineNumber?: boolean
+    itemId?: boolean
+    itemSpecificationRevisionId?: boolean
+    selectedSupplierSiteId?: boolean
+    itemSupplyApprovalId?: boolean
+    selectedById?: boolean
+    selectedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+    workOrder?: boolean | WorkOrderDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["workOrderMaterialSourcingLine"]>
+
+  export type WorkOrderMaterialSourcingLineSelectScalar = {
+    id?: boolean
+    workOrderId?: boolean
+    lineNumber?: boolean
+    itemId?: boolean
+    itemSpecificationRevisionId?: boolean
+    selectedSupplierSiteId?: boolean
+    itemSupplyApprovalId?: boolean
+    selectedById?: boolean
+    selectedAt?: boolean
+    createdAt?: boolean
+    updatedAt?: boolean
+  }
+
+  export type WorkOrderMaterialSourcingLineOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "workOrderId" | "lineNumber" | "itemId" | "itemSpecificationRevisionId" | "selectedSupplierSiteId" | "itemSupplyApprovalId" | "selectedById" | "selectedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["workOrderMaterialSourcingLine"]>
+  export type WorkOrderMaterialSourcingLineInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    workOrder?: boolean | WorkOrderDefaultArgs<ExtArgs>
+  }
+  export type WorkOrderMaterialSourcingLineIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    workOrder?: boolean | WorkOrderDefaultArgs<ExtArgs>
+  }
+  export type WorkOrderMaterialSourcingLineIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    workOrder?: boolean | WorkOrderDefaultArgs<ExtArgs>
+  }
+
+  export type $WorkOrderMaterialSourcingLinePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "WorkOrderMaterialSourcingLine"
+    objects: {
+      workOrder: Prisma.$WorkOrderPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      workOrderId: number
+      lineNumber: number
+      itemId: number
+      itemSpecificationRevisionId: number
+      selectedSupplierSiteId: number | null
+      itemSupplyApprovalId: number | null
+      selectedById: number | null
+      selectedAt: Date | null
+      createdAt: Date
+      updatedAt: Date
+    }, ExtArgs["result"]["workOrderMaterialSourcingLine"]>
+    composites: {}
+  }
+
+  type WorkOrderMaterialSourcingLineGetPayload<S extends boolean | null | undefined | WorkOrderMaterialSourcingLineDefaultArgs> = $Result.GetResult<Prisma.$WorkOrderMaterialSourcingLinePayload, S>
+
+  type WorkOrderMaterialSourcingLineCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<WorkOrderMaterialSourcingLineFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: WorkOrderMaterialSourcingLineCountAggregateInputType | true
+    }
+
+  export interface WorkOrderMaterialSourcingLineDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['WorkOrderMaterialSourcingLine'], meta: { name: 'WorkOrderMaterialSourcingLine' } }
+    /**
+     * Find zero or one WorkOrderMaterialSourcingLine that matches the filter.
+     * @param {WorkOrderMaterialSourcingLineFindUniqueArgs} args - Arguments to find a WorkOrderMaterialSourcingLine
+     * @example
+     * // Get one WorkOrderMaterialSourcingLine
+     * const workOrderMaterialSourcingLine = await prisma.workOrderMaterialSourcingLine.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends WorkOrderMaterialSourcingLineFindUniqueArgs>(args: SelectSubset<T, WorkOrderMaterialSourcingLineFindUniqueArgs<ExtArgs>>): Prisma__WorkOrderMaterialSourcingLineClient<$Result.GetResult<Prisma.$WorkOrderMaterialSourcingLinePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one WorkOrderMaterialSourcingLine that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {WorkOrderMaterialSourcingLineFindUniqueOrThrowArgs} args - Arguments to find a WorkOrderMaterialSourcingLine
+     * @example
+     * // Get one WorkOrderMaterialSourcingLine
+     * const workOrderMaterialSourcingLine = await prisma.workOrderMaterialSourcingLine.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends WorkOrderMaterialSourcingLineFindUniqueOrThrowArgs>(args: SelectSubset<T, WorkOrderMaterialSourcingLineFindUniqueOrThrowArgs<ExtArgs>>): Prisma__WorkOrderMaterialSourcingLineClient<$Result.GetResult<Prisma.$WorkOrderMaterialSourcingLinePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first WorkOrderMaterialSourcingLine that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WorkOrderMaterialSourcingLineFindFirstArgs} args - Arguments to find a WorkOrderMaterialSourcingLine
+     * @example
+     * // Get one WorkOrderMaterialSourcingLine
+     * const workOrderMaterialSourcingLine = await prisma.workOrderMaterialSourcingLine.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends WorkOrderMaterialSourcingLineFindFirstArgs>(args?: SelectSubset<T, WorkOrderMaterialSourcingLineFindFirstArgs<ExtArgs>>): Prisma__WorkOrderMaterialSourcingLineClient<$Result.GetResult<Prisma.$WorkOrderMaterialSourcingLinePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first WorkOrderMaterialSourcingLine that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WorkOrderMaterialSourcingLineFindFirstOrThrowArgs} args - Arguments to find a WorkOrderMaterialSourcingLine
+     * @example
+     * // Get one WorkOrderMaterialSourcingLine
+     * const workOrderMaterialSourcingLine = await prisma.workOrderMaterialSourcingLine.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends WorkOrderMaterialSourcingLineFindFirstOrThrowArgs>(args?: SelectSubset<T, WorkOrderMaterialSourcingLineFindFirstOrThrowArgs<ExtArgs>>): Prisma__WorkOrderMaterialSourcingLineClient<$Result.GetResult<Prisma.$WorkOrderMaterialSourcingLinePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more WorkOrderMaterialSourcingLines that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WorkOrderMaterialSourcingLineFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all WorkOrderMaterialSourcingLines
+     * const workOrderMaterialSourcingLines = await prisma.workOrderMaterialSourcingLine.findMany()
+     * 
+     * // Get first 10 WorkOrderMaterialSourcingLines
+     * const workOrderMaterialSourcingLines = await prisma.workOrderMaterialSourcingLine.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const workOrderMaterialSourcingLineWithIdOnly = await prisma.workOrderMaterialSourcingLine.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends WorkOrderMaterialSourcingLineFindManyArgs>(args?: SelectSubset<T, WorkOrderMaterialSourcingLineFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WorkOrderMaterialSourcingLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a WorkOrderMaterialSourcingLine.
+     * @param {WorkOrderMaterialSourcingLineCreateArgs} args - Arguments to create a WorkOrderMaterialSourcingLine.
+     * @example
+     * // Create one WorkOrderMaterialSourcingLine
+     * const WorkOrderMaterialSourcingLine = await prisma.workOrderMaterialSourcingLine.create({
+     *   data: {
+     *     // ... data to create a WorkOrderMaterialSourcingLine
+     *   }
+     * })
+     * 
+     */
+    create<T extends WorkOrderMaterialSourcingLineCreateArgs>(args: SelectSubset<T, WorkOrderMaterialSourcingLineCreateArgs<ExtArgs>>): Prisma__WorkOrderMaterialSourcingLineClient<$Result.GetResult<Prisma.$WorkOrderMaterialSourcingLinePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many WorkOrderMaterialSourcingLines.
+     * @param {WorkOrderMaterialSourcingLineCreateManyArgs} args - Arguments to create many WorkOrderMaterialSourcingLines.
+     * @example
+     * // Create many WorkOrderMaterialSourcingLines
+     * const workOrderMaterialSourcingLine = await prisma.workOrderMaterialSourcingLine.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends WorkOrderMaterialSourcingLineCreateManyArgs>(args?: SelectSubset<T, WorkOrderMaterialSourcingLineCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many WorkOrderMaterialSourcingLines and returns the data saved in the database.
+     * @param {WorkOrderMaterialSourcingLineCreateManyAndReturnArgs} args - Arguments to create many WorkOrderMaterialSourcingLines.
+     * @example
+     * // Create many WorkOrderMaterialSourcingLines
+     * const workOrderMaterialSourcingLine = await prisma.workOrderMaterialSourcingLine.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many WorkOrderMaterialSourcingLines and only return the `id`
+     * const workOrderMaterialSourcingLineWithIdOnly = await prisma.workOrderMaterialSourcingLine.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends WorkOrderMaterialSourcingLineCreateManyAndReturnArgs>(args?: SelectSubset<T, WorkOrderMaterialSourcingLineCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WorkOrderMaterialSourcingLinePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a WorkOrderMaterialSourcingLine.
+     * @param {WorkOrderMaterialSourcingLineDeleteArgs} args - Arguments to delete one WorkOrderMaterialSourcingLine.
+     * @example
+     * // Delete one WorkOrderMaterialSourcingLine
+     * const WorkOrderMaterialSourcingLine = await prisma.workOrderMaterialSourcingLine.delete({
+     *   where: {
+     *     // ... filter to delete one WorkOrderMaterialSourcingLine
+     *   }
+     * })
+     * 
+     */
+    delete<T extends WorkOrderMaterialSourcingLineDeleteArgs>(args: SelectSubset<T, WorkOrderMaterialSourcingLineDeleteArgs<ExtArgs>>): Prisma__WorkOrderMaterialSourcingLineClient<$Result.GetResult<Prisma.$WorkOrderMaterialSourcingLinePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one WorkOrderMaterialSourcingLine.
+     * @param {WorkOrderMaterialSourcingLineUpdateArgs} args - Arguments to update one WorkOrderMaterialSourcingLine.
+     * @example
+     * // Update one WorkOrderMaterialSourcingLine
+     * const workOrderMaterialSourcingLine = await prisma.workOrderMaterialSourcingLine.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends WorkOrderMaterialSourcingLineUpdateArgs>(args: SelectSubset<T, WorkOrderMaterialSourcingLineUpdateArgs<ExtArgs>>): Prisma__WorkOrderMaterialSourcingLineClient<$Result.GetResult<Prisma.$WorkOrderMaterialSourcingLinePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more WorkOrderMaterialSourcingLines.
+     * @param {WorkOrderMaterialSourcingLineDeleteManyArgs} args - Arguments to filter WorkOrderMaterialSourcingLines to delete.
+     * @example
+     * // Delete a few WorkOrderMaterialSourcingLines
+     * const { count } = await prisma.workOrderMaterialSourcingLine.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends WorkOrderMaterialSourcingLineDeleteManyArgs>(args?: SelectSubset<T, WorkOrderMaterialSourcingLineDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more WorkOrderMaterialSourcingLines.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WorkOrderMaterialSourcingLineUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many WorkOrderMaterialSourcingLines
+     * const workOrderMaterialSourcingLine = await prisma.workOrderMaterialSourcingLine.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends WorkOrderMaterialSourcingLineUpdateManyArgs>(args: SelectSubset<T, WorkOrderMaterialSourcingLineUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more WorkOrderMaterialSourcingLines and returns the data updated in the database.
+     * @param {WorkOrderMaterialSourcingLineUpdateManyAndReturnArgs} args - Arguments to update many WorkOrderMaterialSourcingLines.
+     * @example
+     * // Update many WorkOrderMaterialSourcingLines
+     * const workOrderMaterialSourcingLine = await prisma.workOrderMaterialSourcingLine.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more WorkOrderMaterialSourcingLines and only return the `id`
+     * const workOrderMaterialSourcingLineWithIdOnly = await prisma.workOrderMaterialSourcingLine.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends WorkOrderMaterialSourcingLineUpdateManyAndReturnArgs>(args: SelectSubset<T, WorkOrderMaterialSourcingLineUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WorkOrderMaterialSourcingLinePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one WorkOrderMaterialSourcingLine.
+     * @param {WorkOrderMaterialSourcingLineUpsertArgs} args - Arguments to update or create a WorkOrderMaterialSourcingLine.
+     * @example
+     * // Update or create a WorkOrderMaterialSourcingLine
+     * const workOrderMaterialSourcingLine = await prisma.workOrderMaterialSourcingLine.upsert({
+     *   create: {
+     *     // ... data to create a WorkOrderMaterialSourcingLine
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the WorkOrderMaterialSourcingLine we want to update
+     *   }
+     * })
+     */
+    upsert<T extends WorkOrderMaterialSourcingLineUpsertArgs>(args: SelectSubset<T, WorkOrderMaterialSourcingLineUpsertArgs<ExtArgs>>): Prisma__WorkOrderMaterialSourcingLineClient<$Result.GetResult<Prisma.$WorkOrderMaterialSourcingLinePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of WorkOrderMaterialSourcingLines.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WorkOrderMaterialSourcingLineCountArgs} args - Arguments to filter WorkOrderMaterialSourcingLines to count.
+     * @example
+     * // Count the number of WorkOrderMaterialSourcingLines
+     * const count = await prisma.workOrderMaterialSourcingLine.count({
+     *   where: {
+     *     // ... the filter for the WorkOrderMaterialSourcingLines we want to count
+     *   }
+     * })
+    **/
+    count<T extends WorkOrderMaterialSourcingLineCountArgs>(
+      args?: Subset<T, WorkOrderMaterialSourcingLineCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], WorkOrderMaterialSourcingLineCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a WorkOrderMaterialSourcingLine.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WorkOrderMaterialSourcingLineAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends WorkOrderMaterialSourcingLineAggregateArgs>(args: Subset<T, WorkOrderMaterialSourcingLineAggregateArgs>): Prisma.PrismaPromise<GetWorkOrderMaterialSourcingLineAggregateType<T>>
+
+    /**
+     * Group by WorkOrderMaterialSourcingLine.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WorkOrderMaterialSourcingLineGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends WorkOrderMaterialSourcingLineGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: WorkOrderMaterialSourcingLineGroupByArgs['orderBy'] }
+        : { orderBy?: WorkOrderMaterialSourcingLineGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, WorkOrderMaterialSourcingLineGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetWorkOrderMaterialSourcingLineGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the WorkOrderMaterialSourcingLine model
+   */
+  readonly fields: WorkOrderMaterialSourcingLineFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for WorkOrderMaterialSourcingLine.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__WorkOrderMaterialSourcingLineClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    workOrder<T extends WorkOrderDefaultArgs<ExtArgs> = {}>(args?: Subset<T, WorkOrderDefaultArgs<ExtArgs>>): Prisma__WorkOrderClient<$Result.GetResult<Prisma.$WorkOrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the WorkOrderMaterialSourcingLine model
+   */
+  interface WorkOrderMaterialSourcingLineFieldRefs {
+    readonly id: FieldRef<"WorkOrderMaterialSourcingLine", 'Int'>
+    readonly workOrderId: FieldRef<"WorkOrderMaterialSourcingLine", 'Int'>
+    readonly lineNumber: FieldRef<"WorkOrderMaterialSourcingLine", 'Int'>
+    readonly itemId: FieldRef<"WorkOrderMaterialSourcingLine", 'Int'>
+    readonly itemSpecificationRevisionId: FieldRef<"WorkOrderMaterialSourcingLine", 'Int'>
+    readonly selectedSupplierSiteId: FieldRef<"WorkOrderMaterialSourcingLine", 'Int'>
+    readonly itemSupplyApprovalId: FieldRef<"WorkOrderMaterialSourcingLine", 'Int'>
+    readonly selectedById: FieldRef<"WorkOrderMaterialSourcingLine", 'Int'>
+    readonly selectedAt: FieldRef<"WorkOrderMaterialSourcingLine", 'DateTime'>
+    readonly createdAt: FieldRef<"WorkOrderMaterialSourcingLine", 'DateTime'>
+    readonly updatedAt: FieldRef<"WorkOrderMaterialSourcingLine", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * WorkOrderMaterialSourcingLine findUnique
+   */
+  export type WorkOrderMaterialSourcingLineFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WorkOrderMaterialSourcingLine
+     */
+    select?: WorkOrderMaterialSourcingLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WorkOrderMaterialSourcingLine
+     */
+    omit?: WorkOrderMaterialSourcingLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WorkOrderMaterialSourcingLineInclude<ExtArgs> | null
+    /**
+     * Filter, which WorkOrderMaterialSourcingLine to fetch.
+     */
+    where: WorkOrderMaterialSourcingLineWhereUniqueInput
+  }
+
+  /**
+   * WorkOrderMaterialSourcingLine findUniqueOrThrow
+   */
+  export type WorkOrderMaterialSourcingLineFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WorkOrderMaterialSourcingLine
+     */
+    select?: WorkOrderMaterialSourcingLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WorkOrderMaterialSourcingLine
+     */
+    omit?: WorkOrderMaterialSourcingLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WorkOrderMaterialSourcingLineInclude<ExtArgs> | null
+    /**
+     * Filter, which WorkOrderMaterialSourcingLine to fetch.
+     */
+    where: WorkOrderMaterialSourcingLineWhereUniqueInput
+  }
+
+  /**
+   * WorkOrderMaterialSourcingLine findFirst
+   */
+  export type WorkOrderMaterialSourcingLineFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WorkOrderMaterialSourcingLine
+     */
+    select?: WorkOrderMaterialSourcingLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WorkOrderMaterialSourcingLine
+     */
+    omit?: WorkOrderMaterialSourcingLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WorkOrderMaterialSourcingLineInclude<ExtArgs> | null
+    /**
+     * Filter, which WorkOrderMaterialSourcingLine to fetch.
+     */
+    where?: WorkOrderMaterialSourcingLineWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WorkOrderMaterialSourcingLines to fetch.
+     */
+    orderBy?: WorkOrderMaterialSourcingLineOrderByWithRelationInput | WorkOrderMaterialSourcingLineOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for WorkOrderMaterialSourcingLines.
+     */
+    cursor?: WorkOrderMaterialSourcingLineWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WorkOrderMaterialSourcingLines from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WorkOrderMaterialSourcingLines.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of WorkOrderMaterialSourcingLines.
+     */
+    distinct?: WorkOrderMaterialSourcingLineScalarFieldEnum | WorkOrderMaterialSourcingLineScalarFieldEnum[]
+  }
+
+  /**
+   * WorkOrderMaterialSourcingLine findFirstOrThrow
+   */
+  export type WorkOrderMaterialSourcingLineFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WorkOrderMaterialSourcingLine
+     */
+    select?: WorkOrderMaterialSourcingLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WorkOrderMaterialSourcingLine
+     */
+    omit?: WorkOrderMaterialSourcingLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WorkOrderMaterialSourcingLineInclude<ExtArgs> | null
+    /**
+     * Filter, which WorkOrderMaterialSourcingLine to fetch.
+     */
+    where?: WorkOrderMaterialSourcingLineWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WorkOrderMaterialSourcingLines to fetch.
+     */
+    orderBy?: WorkOrderMaterialSourcingLineOrderByWithRelationInput | WorkOrderMaterialSourcingLineOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for WorkOrderMaterialSourcingLines.
+     */
+    cursor?: WorkOrderMaterialSourcingLineWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WorkOrderMaterialSourcingLines from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WorkOrderMaterialSourcingLines.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of WorkOrderMaterialSourcingLines.
+     */
+    distinct?: WorkOrderMaterialSourcingLineScalarFieldEnum | WorkOrderMaterialSourcingLineScalarFieldEnum[]
+  }
+
+  /**
+   * WorkOrderMaterialSourcingLine findMany
+   */
+  export type WorkOrderMaterialSourcingLineFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WorkOrderMaterialSourcingLine
+     */
+    select?: WorkOrderMaterialSourcingLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WorkOrderMaterialSourcingLine
+     */
+    omit?: WorkOrderMaterialSourcingLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WorkOrderMaterialSourcingLineInclude<ExtArgs> | null
+    /**
+     * Filter, which WorkOrderMaterialSourcingLines to fetch.
+     */
+    where?: WorkOrderMaterialSourcingLineWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of WorkOrderMaterialSourcingLines to fetch.
+     */
+    orderBy?: WorkOrderMaterialSourcingLineOrderByWithRelationInput | WorkOrderMaterialSourcingLineOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing WorkOrderMaterialSourcingLines.
+     */
+    cursor?: WorkOrderMaterialSourcingLineWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` WorkOrderMaterialSourcingLines from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` WorkOrderMaterialSourcingLines.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of WorkOrderMaterialSourcingLines.
+     */
+    distinct?: WorkOrderMaterialSourcingLineScalarFieldEnum | WorkOrderMaterialSourcingLineScalarFieldEnum[]
+  }
+
+  /**
+   * WorkOrderMaterialSourcingLine create
+   */
+  export type WorkOrderMaterialSourcingLineCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WorkOrderMaterialSourcingLine
+     */
+    select?: WorkOrderMaterialSourcingLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WorkOrderMaterialSourcingLine
+     */
+    omit?: WorkOrderMaterialSourcingLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WorkOrderMaterialSourcingLineInclude<ExtArgs> | null
+    /**
+     * The data needed to create a WorkOrderMaterialSourcingLine.
+     */
+    data: XOR<WorkOrderMaterialSourcingLineCreateInput, WorkOrderMaterialSourcingLineUncheckedCreateInput>
+  }
+
+  /**
+   * WorkOrderMaterialSourcingLine createMany
+   */
+  export type WorkOrderMaterialSourcingLineCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many WorkOrderMaterialSourcingLines.
+     */
+    data: WorkOrderMaterialSourcingLineCreateManyInput | WorkOrderMaterialSourcingLineCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * WorkOrderMaterialSourcingLine createManyAndReturn
+   */
+  export type WorkOrderMaterialSourcingLineCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WorkOrderMaterialSourcingLine
+     */
+    select?: WorkOrderMaterialSourcingLineSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the WorkOrderMaterialSourcingLine
+     */
+    omit?: WorkOrderMaterialSourcingLineOmit<ExtArgs> | null
+    /**
+     * The data used to create many WorkOrderMaterialSourcingLines.
+     */
+    data: WorkOrderMaterialSourcingLineCreateManyInput | WorkOrderMaterialSourcingLineCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WorkOrderMaterialSourcingLineIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * WorkOrderMaterialSourcingLine update
+   */
+  export type WorkOrderMaterialSourcingLineUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WorkOrderMaterialSourcingLine
+     */
+    select?: WorkOrderMaterialSourcingLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WorkOrderMaterialSourcingLine
+     */
+    omit?: WorkOrderMaterialSourcingLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WorkOrderMaterialSourcingLineInclude<ExtArgs> | null
+    /**
+     * The data needed to update a WorkOrderMaterialSourcingLine.
+     */
+    data: XOR<WorkOrderMaterialSourcingLineUpdateInput, WorkOrderMaterialSourcingLineUncheckedUpdateInput>
+    /**
+     * Choose, which WorkOrderMaterialSourcingLine to update.
+     */
+    where: WorkOrderMaterialSourcingLineWhereUniqueInput
+  }
+
+  /**
+   * WorkOrderMaterialSourcingLine updateMany
+   */
+  export type WorkOrderMaterialSourcingLineUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update WorkOrderMaterialSourcingLines.
+     */
+    data: XOR<WorkOrderMaterialSourcingLineUpdateManyMutationInput, WorkOrderMaterialSourcingLineUncheckedUpdateManyInput>
+    /**
+     * Filter which WorkOrderMaterialSourcingLines to update
+     */
+    where?: WorkOrderMaterialSourcingLineWhereInput
+    /**
+     * Limit how many WorkOrderMaterialSourcingLines to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * WorkOrderMaterialSourcingLine updateManyAndReturn
+   */
+  export type WorkOrderMaterialSourcingLineUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WorkOrderMaterialSourcingLine
+     */
+    select?: WorkOrderMaterialSourcingLineSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the WorkOrderMaterialSourcingLine
+     */
+    omit?: WorkOrderMaterialSourcingLineOmit<ExtArgs> | null
+    /**
+     * The data used to update WorkOrderMaterialSourcingLines.
+     */
+    data: XOR<WorkOrderMaterialSourcingLineUpdateManyMutationInput, WorkOrderMaterialSourcingLineUncheckedUpdateManyInput>
+    /**
+     * Filter which WorkOrderMaterialSourcingLines to update
+     */
+    where?: WorkOrderMaterialSourcingLineWhereInput
+    /**
+     * Limit how many WorkOrderMaterialSourcingLines to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WorkOrderMaterialSourcingLineIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * WorkOrderMaterialSourcingLine upsert
+   */
+  export type WorkOrderMaterialSourcingLineUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WorkOrderMaterialSourcingLine
+     */
+    select?: WorkOrderMaterialSourcingLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WorkOrderMaterialSourcingLine
+     */
+    omit?: WorkOrderMaterialSourcingLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WorkOrderMaterialSourcingLineInclude<ExtArgs> | null
+    /**
+     * The filter to search for the WorkOrderMaterialSourcingLine to update in case it exists.
+     */
+    where: WorkOrderMaterialSourcingLineWhereUniqueInput
+    /**
+     * In case the WorkOrderMaterialSourcingLine found by the `where` argument doesn't exist, create a new WorkOrderMaterialSourcingLine with this data.
+     */
+    create: XOR<WorkOrderMaterialSourcingLineCreateInput, WorkOrderMaterialSourcingLineUncheckedCreateInput>
+    /**
+     * In case the WorkOrderMaterialSourcingLine was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<WorkOrderMaterialSourcingLineUpdateInput, WorkOrderMaterialSourcingLineUncheckedUpdateInput>
+  }
+
+  /**
+   * WorkOrderMaterialSourcingLine delete
+   */
+  export type WorkOrderMaterialSourcingLineDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WorkOrderMaterialSourcingLine
+     */
+    select?: WorkOrderMaterialSourcingLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WorkOrderMaterialSourcingLine
+     */
+    omit?: WorkOrderMaterialSourcingLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WorkOrderMaterialSourcingLineInclude<ExtArgs> | null
+    /**
+     * Filter which WorkOrderMaterialSourcingLine to delete.
+     */
+    where: WorkOrderMaterialSourcingLineWhereUniqueInput
+  }
+
+  /**
+   * WorkOrderMaterialSourcingLine deleteMany
+   */
+  export type WorkOrderMaterialSourcingLineDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which WorkOrderMaterialSourcingLines to delete
+     */
+    where?: WorkOrderMaterialSourcingLineWhereInput
+    /**
+     * Limit how many WorkOrderMaterialSourcingLines to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * WorkOrderMaterialSourcingLine without action
+   */
+  export type WorkOrderMaterialSourcingLineDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WorkOrderMaterialSourcingLine
+     */
+    select?: WorkOrderMaterialSourcingLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the WorkOrderMaterialSourcingLine
+     */
+    omit?: WorkOrderMaterialSourcingLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WorkOrderMaterialSourcingLineInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -5772,6 +7222,9 @@ export namespace Prisma {
 
 
   export const WorkOrderScalarFieldEnum: {
+    manufacturingSiteId: 'manufacturingSiteId',
+    customerCompanyId: 'customerCompanyId',
+    customerDeliveryLocationId: 'customerDeliveryLocationId',
     id: 'id',
     workOrderCode: 'workOrderCode',
     productId: 'productId',
@@ -5840,6 +7293,23 @@ export namespace Prisma {
   };
 
   export type ProductionIssueScalarFieldEnum = (typeof ProductionIssueScalarFieldEnum)[keyof typeof ProductionIssueScalarFieldEnum]
+
+
+  export const WorkOrderMaterialSourcingLineScalarFieldEnum: {
+    id: 'id',
+    workOrderId: 'workOrderId',
+    lineNumber: 'lineNumber',
+    itemId: 'itemId',
+    itemSpecificationRevisionId: 'itemSpecificationRevisionId',
+    selectedSupplierSiteId: 'selectedSupplierSiteId',
+    itemSupplyApprovalId: 'itemSupplyApprovalId',
+    selectedById: 'selectedById',
+    selectedAt: 'selectedAt',
+    createdAt: 'createdAt',
+    updatedAt: 'updatedAt'
+  };
+
+  export type WorkOrderMaterialSourcingLineScalarFieldEnum = (typeof WorkOrderMaterialSourcingLineScalarFieldEnum)[keyof typeof WorkOrderMaterialSourcingLineScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -5990,6 +7460,9 @@ export namespace Prisma {
     AND?: WorkOrderWhereInput | WorkOrderWhereInput[]
     OR?: WorkOrderWhereInput[]
     NOT?: WorkOrderWhereInput | WorkOrderWhereInput[]
+    manufacturingSiteId?: IntNullableFilter<"WorkOrder"> | number | null
+    customerCompanyId?: IntNullableFilter<"WorkOrder"> | number | null
+    customerDeliveryLocationId?: IntNullableFilter<"WorkOrder"> | number | null
     id?: IntFilter<"WorkOrder"> | number
     workOrderCode?: StringFilter<"WorkOrder"> | string
     productId?: IntFilter<"WorkOrder"> | number
@@ -6008,9 +7481,13 @@ export namespace Prisma {
     comments?: StringNullableFilter<"WorkOrder"> | string | null
     createdAt?: DateTimeFilter<"WorkOrder"> | Date | string
     updatedAt?: DateTimeFilter<"WorkOrder"> | Date | string
+    materialSourcingLines?: WorkOrderMaterialSourcingLineListRelationFilter
   }
 
   export type WorkOrderOrderByWithRelationInput = {
+    manufacturingSiteId?: SortOrderInput | SortOrder
+    customerCompanyId?: SortOrderInput | SortOrder
+    customerDeliveryLocationId?: SortOrderInput | SortOrder
     id?: SortOrder
     workOrderCode?: SortOrder
     productId?: SortOrder
@@ -6029,6 +7506,7 @@ export namespace Prisma {
     comments?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    materialSourcingLines?: WorkOrderMaterialSourcingLineOrderByRelationAggregateInput
   }
 
   export type WorkOrderWhereUniqueInput = Prisma.AtLeast<{
@@ -6037,6 +7515,9 @@ export namespace Prisma {
     AND?: WorkOrderWhereInput | WorkOrderWhereInput[]
     OR?: WorkOrderWhereInput[]
     NOT?: WorkOrderWhereInput | WorkOrderWhereInput[]
+    manufacturingSiteId?: IntNullableFilter<"WorkOrder"> | number | null
+    customerCompanyId?: IntNullableFilter<"WorkOrder"> | number | null
+    customerDeliveryLocationId?: IntNullableFilter<"WorkOrder"> | number | null
     productId?: IntFilter<"WorkOrder"> | number
     clientLocation?: StringFilter<"WorkOrder"> | string
     vendorOrClient?: StringFilter<"WorkOrder"> | string
@@ -6053,9 +7534,13 @@ export namespace Prisma {
     comments?: StringNullableFilter<"WorkOrder"> | string | null
     createdAt?: DateTimeFilter<"WorkOrder"> | Date | string
     updatedAt?: DateTimeFilter<"WorkOrder"> | Date | string
+    materialSourcingLines?: WorkOrderMaterialSourcingLineListRelationFilter
   }, "id" | "workOrderCode">
 
   export type WorkOrderOrderByWithAggregationInput = {
+    manufacturingSiteId?: SortOrderInput | SortOrder
+    customerCompanyId?: SortOrderInput | SortOrder
+    customerDeliveryLocationId?: SortOrderInput | SortOrder
     id?: SortOrder
     workOrderCode?: SortOrder
     productId?: SortOrder
@@ -6085,6 +7570,9 @@ export namespace Prisma {
     AND?: WorkOrderScalarWhereWithAggregatesInput | WorkOrderScalarWhereWithAggregatesInput[]
     OR?: WorkOrderScalarWhereWithAggregatesInput[]
     NOT?: WorkOrderScalarWhereWithAggregatesInput | WorkOrderScalarWhereWithAggregatesInput[]
+    manufacturingSiteId?: IntNullableWithAggregatesFilter<"WorkOrder"> | number | null
+    customerCompanyId?: IntNullableWithAggregatesFilter<"WorkOrder"> | number | null
+    customerDeliveryLocationId?: IntNullableWithAggregatesFilter<"WorkOrder"> | number | null
     id?: IntWithAggregatesFilter<"WorkOrder"> | number
     workOrderCode?: StringWithAggregatesFilter<"WorkOrder"> | string
     productId?: IntWithAggregatesFilter<"WorkOrder"> | number
@@ -6337,7 +7825,98 @@ export namespace Prisma {
     resolvedAt?: DateTimeNullableWithAggregatesFilter<"ProductionIssue"> | Date | string | null
   }
 
+  export type WorkOrderMaterialSourcingLineWhereInput = {
+    AND?: WorkOrderMaterialSourcingLineWhereInput | WorkOrderMaterialSourcingLineWhereInput[]
+    OR?: WorkOrderMaterialSourcingLineWhereInput[]
+    NOT?: WorkOrderMaterialSourcingLineWhereInput | WorkOrderMaterialSourcingLineWhereInput[]
+    id?: IntFilter<"WorkOrderMaterialSourcingLine"> | number
+    workOrderId?: IntFilter<"WorkOrderMaterialSourcingLine"> | number
+    lineNumber?: IntFilter<"WorkOrderMaterialSourcingLine"> | number
+    itemId?: IntFilter<"WorkOrderMaterialSourcingLine"> | number
+    itemSpecificationRevisionId?: IntFilter<"WorkOrderMaterialSourcingLine"> | number
+    selectedSupplierSiteId?: IntNullableFilter<"WorkOrderMaterialSourcingLine"> | number | null
+    itemSupplyApprovalId?: IntNullableFilter<"WorkOrderMaterialSourcingLine"> | number | null
+    selectedById?: IntNullableFilter<"WorkOrderMaterialSourcingLine"> | number | null
+    selectedAt?: DateTimeNullableFilter<"WorkOrderMaterialSourcingLine"> | Date | string | null
+    createdAt?: DateTimeFilter<"WorkOrderMaterialSourcingLine"> | Date | string
+    updatedAt?: DateTimeFilter<"WorkOrderMaterialSourcingLine"> | Date | string
+    workOrder?: XOR<WorkOrderScalarRelationFilter, WorkOrderWhereInput>
+  }
+
+  export type WorkOrderMaterialSourcingLineOrderByWithRelationInput = {
+    id?: SortOrder
+    workOrderId?: SortOrder
+    lineNumber?: SortOrder
+    itemId?: SortOrder
+    itemSpecificationRevisionId?: SortOrder
+    selectedSupplierSiteId?: SortOrderInput | SortOrder
+    itemSupplyApprovalId?: SortOrderInput | SortOrder
+    selectedById?: SortOrderInput | SortOrder
+    selectedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    workOrder?: WorkOrderOrderByWithRelationInput
+  }
+
+  export type WorkOrderMaterialSourcingLineWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    workOrderId_lineNumber?: WorkOrderMaterialSourcingLineWorkOrderIdLineNumberCompoundUniqueInput
+    AND?: WorkOrderMaterialSourcingLineWhereInput | WorkOrderMaterialSourcingLineWhereInput[]
+    OR?: WorkOrderMaterialSourcingLineWhereInput[]
+    NOT?: WorkOrderMaterialSourcingLineWhereInput | WorkOrderMaterialSourcingLineWhereInput[]
+    workOrderId?: IntFilter<"WorkOrderMaterialSourcingLine"> | number
+    lineNumber?: IntFilter<"WorkOrderMaterialSourcingLine"> | number
+    itemId?: IntFilter<"WorkOrderMaterialSourcingLine"> | number
+    itemSpecificationRevisionId?: IntFilter<"WorkOrderMaterialSourcingLine"> | number
+    selectedSupplierSiteId?: IntNullableFilter<"WorkOrderMaterialSourcingLine"> | number | null
+    itemSupplyApprovalId?: IntNullableFilter<"WorkOrderMaterialSourcingLine"> | number | null
+    selectedById?: IntNullableFilter<"WorkOrderMaterialSourcingLine"> | number | null
+    selectedAt?: DateTimeNullableFilter<"WorkOrderMaterialSourcingLine"> | Date | string | null
+    createdAt?: DateTimeFilter<"WorkOrderMaterialSourcingLine"> | Date | string
+    updatedAt?: DateTimeFilter<"WorkOrderMaterialSourcingLine"> | Date | string
+    workOrder?: XOR<WorkOrderScalarRelationFilter, WorkOrderWhereInput>
+  }, "id" | "workOrderId_lineNumber">
+
+  export type WorkOrderMaterialSourcingLineOrderByWithAggregationInput = {
+    id?: SortOrder
+    workOrderId?: SortOrder
+    lineNumber?: SortOrder
+    itemId?: SortOrder
+    itemSpecificationRevisionId?: SortOrder
+    selectedSupplierSiteId?: SortOrderInput | SortOrder
+    itemSupplyApprovalId?: SortOrderInput | SortOrder
+    selectedById?: SortOrderInput | SortOrder
+    selectedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+    _count?: WorkOrderMaterialSourcingLineCountOrderByAggregateInput
+    _avg?: WorkOrderMaterialSourcingLineAvgOrderByAggregateInput
+    _max?: WorkOrderMaterialSourcingLineMaxOrderByAggregateInput
+    _min?: WorkOrderMaterialSourcingLineMinOrderByAggregateInput
+    _sum?: WorkOrderMaterialSourcingLineSumOrderByAggregateInput
+  }
+
+  export type WorkOrderMaterialSourcingLineScalarWhereWithAggregatesInput = {
+    AND?: WorkOrderMaterialSourcingLineScalarWhereWithAggregatesInput | WorkOrderMaterialSourcingLineScalarWhereWithAggregatesInput[]
+    OR?: WorkOrderMaterialSourcingLineScalarWhereWithAggregatesInput[]
+    NOT?: WorkOrderMaterialSourcingLineScalarWhereWithAggregatesInput | WorkOrderMaterialSourcingLineScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"WorkOrderMaterialSourcingLine"> | number
+    workOrderId?: IntWithAggregatesFilter<"WorkOrderMaterialSourcingLine"> | number
+    lineNumber?: IntWithAggregatesFilter<"WorkOrderMaterialSourcingLine"> | number
+    itemId?: IntWithAggregatesFilter<"WorkOrderMaterialSourcingLine"> | number
+    itemSpecificationRevisionId?: IntWithAggregatesFilter<"WorkOrderMaterialSourcingLine"> | number
+    selectedSupplierSiteId?: IntNullableWithAggregatesFilter<"WorkOrderMaterialSourcingLine"> | number | null
+    itemSupplyApprovalId?: IntNullableWithAggregatesFilter<"WorkOrderMaterialSourcingLine"> | number | null
+    selectedById?: IntNullableWithAggregatesFilter<"WorkOrderMaterialSourcingLine"> | number | null
+    selectedAt?: DateTimeNullableWithAggregatesFilter<"WorkOrderMaterialSourcingLine"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"WorkOrderMaterialSourcingLine"> | Date | string
+    updatedAt?: DateTimeWithAggregatesFilter<"WorkOrderMaterialSourcingLine"> | Date | string
+  }
+
   export type WorkOrderCreateInput = {
+    manufacturingSiteId?: number | null
+    customerCompanyId?: number | null
+    customerDeliveryLocationId?: number | null
     workOrderCode: string
     productId: number
     clientLocation: string
@@ -6355,9 +7934,13 @@ export namespace Prisma {
     comments?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    materialSourcingLines?: WorkOrderMaterialSourcingLineCreateNestedManyWithoutWorkOrderInput
   }
 
   export type WorkOrderUncheckedCreateInput = {
+    manufacturingSiteId?: number | null
+    customerCompanyId?: number | null
+    customerDeliveryLocationId?: number | null
     id?: number
     workOrderCode: string
     productId: number
@@ -6376,9 +7959,13 @@ export namespace Prisma {
     comments?: string | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    materialSourcingLines?: WorkOrderMaterialSourcingLineUncheckedCreateNestedManyWithoutWorkOrderInput
   }
 
   export type WorkOrderUpdateInput = {
+    manufacturingSiteId?: NullableIntFieldUpdateOperationsInput | number | null
+    customerCompanyId?: NullableIntFieldUpdateOperationsInput | number | null
+    customerDeliveryLocationId?: NullableIntFieldUpdateOperationsInput | number | null
     workOrderCode?: StringFieldUpdateOperationsInput | string
     productId?: IntFieldUpdateOperationsInput | number
     clientLocation?: StringFieldUpdateOperationsInput | string
@@ -6396,9 +7983,13 @@ export namespace Prisma {
     comments?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    materialSourcingLines?: WorkOrderMaterialSourcingLineUpdateManyWithoutWorkOrderNestedInput
   }
 
   export type WorkOrderUncheckedUpdateInput = {
+    manufacturingSiteId?: NullableIntFieldUpdateOperationsInput | number | null
+    customerCompanyId?: NullableIntFieldUpdateOperationsInput | number | null
+    customerDeliveryLocationId?: NullableIntFieldUpdateOperationsInput | number | null
     id?: IntFieldUpdateOperationsInput | number
     workOrderCode?: StringFieldUpdateOperationsInput | string
     productId?: IntFieldUpdateOperationsInput | number
@@ -6417,9 +8008,13 @@ export namespace Prisma {
     comments?: NullableStringFieldUpdateOperationsInput | string | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    materialSourcingLines?: WorkOrderMaterialSourcingLineUncheckedUpdateManyWithoutWorkOrderNestedInput
   }
 
   export type WorkOrderCreateManyInput = {
+    manufacturingSiteId?: number | null
+    customerCompanyId?: number | null
+    customerDeliveryLocationId?: number | null
     id?: number
     workOrderCode: string
     productId: number
@@ -6441,6 +8036,9 @@ export namespace Prisma {
   }
 
   export type WorkOrderUpdateManyMutationInput = {
+    manufacturingSiteId?: NullableIntFieldUpdateOperationsInput | number | null
+    customerCompanyId?: NullableIntFieldUpdateOperationsInput | number | null
+    customerDeliveryLocationId?: NullableIntFieldUpdateOperationsInput | number | null
     workOrderCode?: StringFieldUpdateOperationsInput | string
     productId?: IntFieldUpdateOperationsInput | number
     clientLocation?: StringFieldUpdateOperationsInput | string
@@ -6461,6 +8059,9 @@ export namespace Prisma {
   }
 
   export type WorkOrderUncheckedUpdateManyInput = {
+    manufacturingSiteId?: NullableIntFieldUpdateOperationsInput | number | null
+    customerCompanyId?: NullableIntFieldUpdateOperationsInput | number | null
+    customerDeliveryLocationId?: NullableIntFieldUpdateOperationsInput | number | null
     id?: IntFieldUpdateOperationsInput | number
     workOrderCode?: StringFieldUpdateOperationsInput | string
     productId?: IntFieldUpdateOperationsInput | number
@@ -6738,6 +8339,111 @@ export namespace Prisma {
     resolvedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   }
 
+  export type WorkOrderMaterialSourcingLineCreateInput = {
+    lineNumber: number
+    itemId: number
+    itemSpecificationRevisionId: number
+    selectedSupplierSiteId?: number | null
+    itemSupplyApprovalId?: number | null
+    selectedById?: number | null
+    selectedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+    workOrder: WorkOrderCreateNestedOneWithoutMaterialSourcingLinesInput
+  }
+
+  export type WorkOrderMaterialSourcingLineUncheckedCreateInput = {
+    id?: number
+    workOrderId: number
+    lineNumber: number
+    itemId: number
+    itemSpecificationRevisionId: number
+    selectedSupplierSiteId?: number | null
+    itemSupplyApprovalId?: number | null
+    selectedById?: number | null
+    selectedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type WorkOrderMaterialSourcingLineUpdateInput = {
+    lineNumber?: IntFieldUpdateOperationsInput | number
+    itemId?: IntFieldUpdateOperationsInput | number
+    itemSpecificationRevisionId?: IntFieldUpdateOperationsInput | number
+    selectedSupplierSiteId?: NullableIntFieldUpdateOperationsInput | number | null
+    itemSupplyApprovalId?: NullableIntFieldUpdateOperationsInput | number | null
+    selectedById?: NullableIntFieldUpdateOperationsInput | number | null
+    selectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    workOrder?: WorkOrderUpdateOneRequiredWithoutMaterialSourcingLinesNestedInput
+  }
+
+  export type WorkOrderMaterialSourcingLineUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    workOrderId?: IntFieldUpdateOperationsInput | number
+    lineNumber?: IntFieldUpdateOperationsInput | number
+    itemId?: IntFieldUpdateOperationsInput | number
+    itemSpecificationRevisionId?: IntFieldUpdateOperationsInput | number
+    selectedSupplierSiteId?: NullableIntFieldUpdateOperationsInput | number | null
+    itemSupplyApprovalId?: NullableIntFieldUpdateOperationsInput | number | null
+    selectedById?: NullableIntFieldUpdateOperationsInput | number | null
+    selectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WorkOrderMaterialSourcingLineCreateManyInput = {
+    id?: number
+    workOrderId: number
+    lineNumber: number
+    itemId: number
+    itemSpecificationRevisionId: number
+    selectedSupplierSiteId?: number | null
+    itemSupplyApprovalId?: number | null
+    selectedById?: number | null
+    selectedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type WorkOrderMaterialSourcingLineUpdateManyMutationInput = {
+    lineNumber?: IntFieldUpdateOperationsInput | number
+    itemId?: IntFieldUpdateOperationsInput | number
+    itemSpecificationRevisionId?: IntFieldUpdateOperationsInput | number
+    selectedSupplierSiteId?: NullableIntFieldUpdateOperationsInput | number | null
+    itemSupplyApprovalId?: NullableIntFieldUpdateOperationsInput | number | null
+    selectedById?: NullableIntFieldUpdateOperationsInput | number | null
+    selectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WorkOrderMaterialSourcingLineUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    workOrderId?: IntFieldUpdateOperationsInput | number
+    lineNumber?: IntFieldUpdateOperationsInput | number
+    itemId?: IntFieldUpdateOperationsInput | number
+    itemSpecificationRevisionId?: IntFieldUpdateOperationsInput | number
+    selectedSupplierSiteId?: NullableIntFieldUpdateOperationsInput | number | null
+    itemSupplyApprovalId?: NullableIntFieldUpdateOperationsInput | number | null
+    selectedById?: NullableIntFieldUpdateOperationsInput | number | null
+    selectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type IntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -6797,17 +8503,6 @@ export namespace Prisma {
     not?: NestedEnumWorkOrderStatusFilter<$PrismaModel> | $Enums.WorkOrderStatus
   }
 
-  export type IntNullableFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableFilter<$PrismaModel> | number | null
-  }
-
   export type EnumPriorityNullableFilter<$PrismaModel = never> = {
     equals?: $Enums.Priority | EnumPriorityFieldRefInput<$PrismaModel> | null
     in?: $Enums.Priority[] | ListEnumPriorityFieldRefInput<$PrismaModel> | null
@@ -6823,12 +8518,25 @@ export namespace Prisma {
     isEmpty?: boolean
   }
 
+  export type WorkOrderMaterialSourcingLineListRelationFilter = {
+    every?: WorkOrderMaterialSourcingLineWhereInput
+    some?: WorkOrderMaterialSourcingLineWhereInput
+    none?: WorkOrderMaterialSourcingLineWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
   }
 
+  export type WorkOrderMaterialSourcingLineOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type WorkOrderCountOrderByAggregateInput = {
+    manufacturingSiteId?: SortOrder
+    customerCompanyId?: SortOrder
+    customerDeliveryLocationId?: SortOrder
     id?: SortOrder
     workOrderCode?: SortOrder
     productId?: SortOrder
@@ -6850,6 +8558,9 @@ export namespace Prisma {
   }
 
   export type WorkOrderAvgOrderByAggregateInput = {
+    manufacturingSiteId?: SortOrder
+    customerCompanyId?: SortOrder
+    customerDeliveryLocationId?: SortOrder
     id?: SortOrder
     productId?: SortOrder
     quantity?: SortOrder
@@ -6859,6 +8570,9 @@ export namespace Prisma {
   }
 
   export type WorkOrderMaxOrderByAggregateInput = {
+    manufacturingSiteId?: SortOrder
+    customerCompanyId?: SortOrder
+    customerDeliveryLocationId?: SortOrder
     id?: SortOrder
     workOrderCode?: SortOrder
     productId?: SortOrder
@@ -6879,6 +8593,9 @@ export namespace Prisma {
   }
 
   export type WorkOrderMinOrderByAggregateInput = {
+    manufacturingSiteId?: SortOrder
+    customerCompanyId?: SortOrder
+    customerDeliveryLocationId?: SortOrder
     id?: SortOrder
     workOrderCode?: SortOrder
     productId?: SortOrder
@@ -6899,12 +8616,31 @@ export namespace Prisma {
   }
 
   export type WorkOrderSumOrderByAggregateInput = {
+    manufacturingSiteId?: SortOrder
+    customerCompanyId?: SortOrder
+    customerDeliveryLocationId?: SortOrder
     id?: SortOrder
     productId?: SortOrder
     quantity?: SortOrder
     createdById?: SortOrder
     approvedById?: SortOrder
     companyId?: SortOrder
+  }
+
+  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
   export type IntWithAggregatesFilter<$PrismaModel = never> = {
@@ -6981,22 +8717,6 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumWorkOrderStatusFilter<$PrismaModel>
     _max?: NestedEnumWorkOrderStatusFilter<$PrismaModel>
-  }
-
-  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedFloatNullableFilter<$PrismaModel>
-    _sum?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedIntNullableFilter<$PrismaModel>
-    _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
   export type EnumPriorityNullableWithAggregatesFilter<$PrismaModel = never> = {
@@ -7232,8 +8952,104 @@ export namespace Prisma {
     _max?: NestedEnumIssueTypeFilter<$PrismaModel>
   }
 
+  export type WorkOrderScalarRelationFilter = {
+    is?: WorkOrderWhereInput
+    isNot?: WorkOrderWhereInput
+  }
+
+  export type WorkOrderMaterialSourcingLineWorkOrderIdLineNumberCompoundUniqueInput = {
+    workOrderId: number
+    lineNumber: number
+  }
+
+  export type WorkOrderMaterialSourcingLineCountOrderByAggregateInput = {
+    id?: SortOrder
+    workOrderId?: SortOrder
+    lineNumber?: SortOrder
+    itemId?: SortOrder
+    itemSpecificationRevisionId?: SortOrder
+    selectedSupplierSiteId?: SortOrder
+    itemSupplyApprovalId?: SortOrder
+    selectedById?: SortOrder
+    selectedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type WorkOrderMaterialSourcingLineAvgOrderByAggregateInput = {
+    id?: SortOrder
+    workOrderId?: SortOrder
+    lineNumber?: SortOrder
+    itemId?: SortOrder
+    itemSpecificationRevisionId?: SortOrder
+    selectedSupplierSiteId?: SortOrder
+    itemSupplyApprovalId?: SortOrder
+    selectedById?: SortOrder
+  }
+
+  export type WorkOrderMaterialSourcingLineMaxOrderByAggregateInput = {
+    id?: SortOrder
+    workOrderId?: SortOrder
+    lineNumber?: SortOrder
+    itemId?: SortOrder
+    itemSpecificationRevisionId?: SortOrder
+    selectedSupplierSiteId?: SortOrder
+    itemSupplyApprovalId?: SortOrder
+    selectedById?: SortOrder
+    selectedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type WorkOrderMaterialSourcingLineMinOrderByAggregateInput = {
+    id?: SortOrder
+    workOrderId?: SortOrder
+    lineNumber?: SortOrder
+    itemId?: SortOrder
+    itemSpecificationRevisionId?: SortOrder
+    selectedSupplierSiteId?: SortOrder
+    itemSupplyApprovalId?: SortOrder
+    selectedById?: SortOrder
+    selectedAt?: SortOrder
+    createdAt?: SortOrder
+    updatedAt?: SortOrder
+  }
+
+  export type WorkOrderMaterialSourcingLineSumOrderByAggregateInput = {
+    id?: SortOrder
+    workOrderId?: SortOrder
+    lineNumber?: SortOrder
+    itemId?: SortOrder
+    itemSpecificationRevisionId?: SortOrder
+    selectedSupplierSiteId?: SortOrder
+    itemSupplyApprovalId?: SortOrder
+    selectedById?: SortOrder
+  }
+
   export type WorkOrderCreateattachmentsInput = {
     set: string[]
+  }
+
+  export type WorkOrderMaterialSourcingLineCreateNestedManyWithoutWorkOrderInput = {
+    create?: XOR<WorkOrderMaterialSourcingLineCreateWithoutWorkOrderInput, WorkOrderMaterialSourcingLineUncheckedCreateWithoutWorkOrderInput> | WorkOrderMaterialSourcingLineCreateWithoutWorkOrderInput[] | WorkOrderMaterialSourcingLineUncheckedCreateWithoutWorkOrderInput[]
+    connectOrCreate?: WorkOrderMaterialSourcingLineCreateOrConnectWithoutWorkOrderInput | WorkOrderMaterialSourcingLineCreateOrConnectWithoutWorkOrderInput[]
+    createMany?: WorkOrderMaterialSourcingLineCreateManyWorkOrderInputEnvelope
+    connect?: WorkOrderMaterialSourcingLineWhereUniqueInput | WorkOrderMaterialSourcingLineWhereUniqueInput[]
+  }
+
+  export type WorkOrderMaterialSourcingLineUncheckedCreateNestedManyWithoutWorkOrderInput = {
+    create?: XOR<WorkOrderMaterialSourcingLineCreateWithoutWorkOrderInput, WorkOrderMaterialSourcingLineUncheckedCreateWithoutWorkOrderInput> | WorkOrderMaterialSourcingLineCreateWithoutWorkOrderInput[] | WorkOrderMaterialSourcingLineUncheckedCreateWithoutWorkOrderInput[]
+    connectOrCreate?: WorkOrderMaterialSourcingLineCreateOrConnectWithoutWorkOrderInput | WorkOrderMaterialSourcingLineCreateOrConnectWithoutWorkOrderInput[]
+    createMany?: WorkOrderMaterialSourcingLineCreateManyWorkOrderInputEnvelope
+    connect?: WorkOrderMaterialSourcingLineWhereUniqueInput | WorkOrderMaterialSourcingLineWhereUniqueInput[]
+  }
+
+  export type NullableIntFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -7260,14 +9076,6 @@ export namespace Prisma {
     set?: $Enums.WorkOrderStatus
   }
 
-  export type NullableIntFieldUpdateOperationsInput = {
-    set?: number | null
-    increment?: number
-    decrement?: number
-    multiply?: number
-    divide?: number
-  }
-
   export type NullableEnumPriorityFieldUpdateOperationsInput = {
     set?: $Enums.Priority | null
   }
@@ -7275,6 +9083,34 @@ export namespace Prisma {
   export type WorkOrderUpdateattachmentsInput = {
     set?: string[]
     push?: string | string[]
+  }
+
+  export type WorkOrderMaterialSourcingLineUpdateManyWithoutWorkOrderNestedInput = {
+    create?: XOR<WorkOrderMaterialSourcingLineCreateWithoutWorkOrderInput, WorkOrderMaterialSourcingLineUncheckedCreateWithoutWorkOrderInput> | WorkOrderMaterialSourcingLineCreateWithoutWorkOrderInput[] | WorkOrderMaterialSourcingLineUncheckedCreateWithoutWorkOrderInput[]
+    connectOrCreate?: WorkOrderMaterialSourcingLineCreateOrConnectWithoutWorkOrderInput | WorkOrderMaterialSourcingLineCreateOrConnectWithoutWorkOrderInput[]
+    upsert?: WorkOrderMaterialSourcingLineUpsertWithWhereUniqueWithoutWorkOrderInput | WorkOrderMaterialSourcingLineUpsertWithWhereUniqueWithoutWorkOrderInput[]
+    createMany?: WorkOrderMaterialSourcingLineCreateManyWorkOrderInputEnvelope
+    set?: WorkOrderMaterialSourcingLineWhereUniqueInput | WorkOrderMaterialSourcingLineWhereUniqueInput[]
+    disconnect?: WorkOrderMaterialSourcingLineWhereUniqueInput | WorkOrderMaterialSourcingLineWhereUniqueInput[]
+    delete?: WorkOrderMaterialSourcingLineWhereUniqueInput | WorkOrderMaterialSourcingLineWhereUniqueInput[]
+    connect?: WorkOrderMaterialSourcingLineWhereUniqueInput | WorkOrderMaterialSourcingLineWhereUniqueInput[]
+    update?: WorkOrderMaterialSourcingLineUpdateWithWhereUniqueWithoutWorkOrderInput | WorkOrderMaterialSourcingLineUpdateWithWhereUniqueWithoutWorkOrderInput[]
+    updateMany?: WorkOrderMaterialSourcingLineUpdateManyWithWhereWithoutWorkOrderInput | WorkOrderMaterialSourcingLineUpdateManyWithWhereWithoutWorkOrderInput[]
+    deleteMany?: WorkOrderMaterialSourcingLineScalarWhereInput | WorkOrderMaterialSourcingLineScalarWhereInput[]
+  }
+
+  export type WorkOrderMaterialSourcingLineUncheckedUpdateManyWithoutWorkOrderNestedInput = {
+    create?: XOR<WorkOrderMaterialSourcingLineCreateWithoutWorkOrderInput, WorkOrderMaterialSourcingLineUncheckedCreateWithoutWorkOrderInput> | WorkOrderMaterialSourcingLineCreateWithoutWorkOrderInput[] | WorkOrderMaterialSourcingLineUncheckedCreateWithoutWorkOrderInput[]
+    connectOrCreate?: WorkOrderMaterialSourcingLineCreateOrConnectWithoutWorkOrderInput | WorkOrderMaterialSourcingLineCreateOrConnectWithoutWorkOrderInput[]
+    upsert?: WorkOrderMaterialSourcingLineUpsertWithWhereUniqueWithoutWorkOrderInput | WorkOrderMaterialSourcingLineUpsertWithWhereUniqueWithoutWorkOrderInput[]
+    createMany?: WorkOrderMaterialSourcingLineCreateManyWorkOrderInputEnvelope
+    set?: WorkOrderMaterialSourcingLineWhereUniqueInput | WorkOrderMaterialSourcingLineWhereUniqueInput[]
+    disconnect?: WorkOrderMaterialSourcingLineWhereUniqueInput | WorkOrderMaterialSourcingLineWhereUniqueInput[]
+    delete?: WorkOrderMaterialSourcingLineWhereUniqueInput | WorkOrderMaterialSourcingLineWhereUniqueInput[]
+    connect?: WorkOrderMaterialSourcingLineWhereUniqueInput | WorkOrderMaterialSourcingLineWhereUniqueInput[]
+    update?: WorkOrderMaterialSourcingLineUpdateWithWhereUniqueWithoutWorkOrderInput | WorkOrderMaterialSourcingLineUpdateWithWhereUniqueWithoutWorkOrderInput[]
+    updateMany?: WorkOrderMaterialSourcingLineUpdateManyWithWhereWithoutWorkOrderInput | WorkOrderMaterialSourcingLineUpdateManyWithWhereWithoutWorkOrderInput[]
+    deleteMany?: WorkOrderMaterialSourcingLineScalarWhereInput | WorkOrderMaterialSourcingLineScalarWhereInput[]
   }
 
   export type EnumPurchaseOrderStatusFieldUpdateOperationsInput = {
@@ -7287,6 +9123,31 @@ export namespace Prisma {
 
   export type EnumIssueTypeFieldUpdateOperationsInput = {
     set?: $Enums.IssueType
+  }
+
+  export type WorkOrderCreateNestedOneWithoutMaterialSourcingLinesInput = {
+    create?: XOR<WorkOrderCreateWithoutMaterialSourcingLinesInput, WorkOrderUncheckedCreateWithoutMaterialSourcingLinesInput>
+    connectOrCreate?: WorkOrderCreateOrConnectWithoutMaterialSourcingLinesInput
+    connect?: WorkOrderWhereUniqueInput
+  }
+
+  export type WorkOrderUpdateOneRequiredWithoutMaterialSourcingLinesNestedInput = {
+    create?: XOR<WorkOrderCreateWithoutMaterialSourcingLinesInput, WorkOrderUncheckedCreateWithoutMaterialSourcingLinesInput>
+    connectOrCreate?: WorkOrderCreateOrConnectWithoutMaterialSourcingLinesInput
+    upsert?: WorkOrderUpsertWithoutMaterialSourcingLinesInput
+    connect?: WorkOrderWhereUniqueInput
+    update?: XOR<XOR<WorkOrderUpdateToOneWithWhereWithoutMaterialSourcingLinesInput, WorkOrderUpdateWithoutMaterialSourcingLinesInput>, WorkOrderUncheckedUpdateWithoutMaterialSourcingLinesInput>
+  }
+
+  export type NestedIntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
   export type NestedIntFilter<$PrismaModel = never> = {
@@ -7346,7 +9207,14 @@ export namespace Prisma {
     not?: NestedEnumWorkOrderStatusFilter<$PrismaModel> | $Enums.WorkOrderStatus
   }
 
-  export type NestedIntNullableFilter<$PrismaModel = never> = {
+  export type NestedEnumPriorityNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.Priority | EnumPriorityFieldRefInput<$PrismaModel> | null
+    in?: $Enums.Priority[] | ListEnumPriorityFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.Priority[] | ListEnumPriorityFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumPriorityNullableFilter<$PrismaModel> | $Enums.Priority | null
+  }
+
+  export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel> | null
     in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
     notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
@@ -7354,14 +9222,23 @@ export namespace Prisma {
     lte?: number | IntFieldRefInput<$PrismaModel>
     gt?: number | IntFieldRefInput<$PrismaModel>
     gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
   }
 
-  export type NestedEnumPriorityNullableFilter<$PrismaModel = never> = {
-    equals?: $Enums.Priority | EnumPriorityFieldRefInput<$PrismaModel> | null
-    in?: $Enums.Priority[] | ListEnumPriorityFieldRefInput<$PrismaModel> | null
-    notIn?: $Enums.Priority[] | ListEnumPriorityFieldRefInput<$PrismaModel> | null
-    not?: NestedEnumPriorityNullableFilter<$PrismaModel> | $Enums.Priority | null
+  export type NestedFloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
   }
 
   export type NestedIntWithAggregatesFilter<$PrismaModel = never> = {
@@ -7449,33 +9326,6 @@ export namespace Prisma {
     _max?: NestedEnumWorkOrderStatusFilter<$PrismaModel>
   }
 
-  export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
-    equals?: number | IntFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
-    lt?: number | IntFieldRefInput<$PrismaModel>
-    lte?: number | IntFieldRefInput<$PrismaModel>
-    gt?: number | IntFieldRefInput<$PrismaModel>
-    gte?: number | IntFieldRefInput<$PrismaModel>
-    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
-    _count?: NestedIntNullableFilter<$PrismaModel>
-    _avg?: NestedFloatNullableFilter<$PrismaModel>
-    _sum?: NestedIntNullableFilter<$PrismaModel>
-    _min?: NestedIntNullableFilter<$PrismaModel>
-    _max?: NestedIntNullableFilter<$PrismaModel>
-  }
-
-  export type NestedFloatNullableFilter<$PrismaModel = never> = {
-    equals?: number | FloatFieldRefInput<$PrismaModel> | null
-    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
-    lt?: number | FloatFieldRefInput<$PrismaModel>
-    lte?: number | FloatFieldRefInput<$PrismaModel>
-    gt?: number | FloatFieldRefInput<$PrismaModel>
-    gte?: number | FloatFieldRefInput<$PrismaModel>
-    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
-  }
-
   export type NestedEnumPriorityNullableWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.Priority | EnumPriorityFieldRefInput<$PrismaModel> | null
     in?: $Enums.Priority[] | ListEnumPriorityFieldRefInput<$PrismaModel> | null
@@ -7543,6 +9393,235 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumIssueTypeFilter<$PrismaModel>
     _max?: NestedEnumIssueTypeFilter<$PrismaModel>
+  }
+
+  export type WorkOrderMaterialSourcingLineCreateWithoutWorkOrderInput = {
+    lineNumber: number
+    itemId: number
+    itemSpecificationRevisionId: number
+    selectedSupplierSiteId?: number | null
+    itemSupplyApprovalId?: number | null
+    selectedById?: number | null
+    selectedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type WorkOrderMaterialSourcingLineUncheckedCreateWithoutWorkOrderInput = {
+    id?: number
+    lineNumber: number
+    itemId: number
+    itemSpecificationRevisionId: number
+    selectedSupplierSiteId?: number | null
+    itemSupplyApprovalId?: number | null
+    selectedById?: number | null
+    selectedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type WorkOrderMaterialSourcingLineCreateOrConnectWithoutWorkOrderInput = {
+    where: WorkOrderMaterialSourcingLineWhereUniqueInput
+    create: XOR<WorkOrderMaterialSourcingLineCreateWithoutWorkOrderInput, WorkOrderMaterialSourcingLineUncheckedCreateWithoutWorkOrderInput>
+  }
+
+  export type WorkOrderMaterialSourcingLineCreateManyWorkOrderInputEnvelope = {
+    data: WorkOrderMaterialSourcingLineCreateManyWorkOrderInput | WorkOrderMaterialSourcingLineCreateManyWorkOrderInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type WorkOrderMaterialSourcingLineUpsertWithWhereUniqueWithoutWorkOrderInput = {
+    where: WorkOrderMaterialSourcingLineWhereUniqueInput
+    update: XOR<WorkOrderMaterialSourcingLineUpdateWithoutWorkOrderInput, WorkOrderMaterialSourcingLineUncheckedUpdateWithoutWorkOrderInput>
+    create: XOR<WorkOrderMaterialSourcingLineCreateWithoutWorkOrderInput, WorkOrderMaterialSourcingLineUncheckedCreateWithoutWorkOrderInput>
+  }
+
+  export type WorkOrderMaterialSourcingLineUpdateWithWhereUniqueWithoutWorkOrderInput = {
+    where: WorkOrderMaterialSourcingLineWhereUniqueInput
+    data: XOR<WorkOrderMaterialSourcingLineUpdateWithoutWorkOrderInput, WorkOrderMaterialSourcingLineUncheckedUpdateWithoutWorkOrderInput>
+  }
+
+  export type WorkOrderMaterialSourcingLineUpdateManyWithWhereWithoutWorkOrderInput = {
+    where: WorkOrderMaterialSourcingLineScalarWhereInput
+    data: XOR<WorkOrderMaterialSourcingLineUpdateManyMutationInput, WorkOrderMaterialSourcingLineUncheckedUpdateManyWithoutWorkOrderInput>
+  }
+
+  export type WorkOrderMaterialSourcingLineScalarWhereInput = {
+    AND?: WorkOrderMaterialSourcingLineScalarWhereInput | WorkOrderMaterialSourcingLineScalarWhereInput[]
+    OR?: WorkOrderMaterialSourcingLineScalarWhereInput[]
+    NOT?: WorkOrderMaterialSourcingLineScalarWhereInput | WorkOrderMaterialSourcingLineScalarWhereInput[]
+    id?: IntFilter<"WorkOrderMaterialSourcingLine"> | number
+    workOrderId?: IntFilter<"WorkOrderMaterialSourcingLine"> | number
+    lineNumber?: IntFilter<"WorkOrderMaterialSourcingLine"> | number
+    itemId?: IntFilter<"WorkOrderMaterialSourcingLine"> | number
+    itemSpecificationRevisionId?: IntFilter<"WorkOrderMaterialSourcingLine"> | number
+    selectedSupplierSiteId?: IntNullableFilter<"WorkOrderMaterialSourcingLine"> | number | null
+    itemSupplyApprovalId?: IntNullableFilter<"WorkOrderMaterialSourcingLine"> | number | null
+    selectedById?: IntNullableFilter<"WorkOrderMaterialSourcingLine"> | number | null
+    selectedAt?: DateTimeNullableFilter<"WorkOrderMaterialSourcingLine"> | Date | string | null
+    createdAt?: DateTimeFilter<"WorkOrderMaterialSourcingLine"> | Date | string
+    updatedAt?: DateTimeFilter<"WorkOrderMaterialSourcingLine"> | Date | string
+  }
+
+  export type WorkOrderCreateWithoutMaterialSourcingLinesInput = {
+    manufacturingSiteId?: number | null
+    customerCompanyId?: number | null
+    customerDeliveryLocationId?: number | null
+    workOrderCode: string
+    productId: number
+    clientLocation: string
+    vendorOrClient: string
+    quantity: number
+    deliveryDate: Date | string
+    description?: string | null
+    status?: $Enums.WorkOrderStatus
+    createdById: number
+    approvedById?: number | null
+    companyId?: number | null
+    priority?: $Enums.Priority | null
+    attachments?: WorkOrderCreateattachmentsInput | string[]
+    assignedTo?: string | null
+    comments?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type WorkOrderUncheckedCreateWithoutMaterialSourcingLinesInput = {
+    manufacturingSiteId?: number | null
+    customerCompanyId?: number | null
+    customerDeliveryLocationId?: number | null
+    id?: number
+    workOrderCode: string
+    productId: number
+    clientLocation: string
+    vendorOrClient: string
+    quantity: number
+    deliveryDate: Date | string
+    description?: string | null
+    status?: $Enums.WorkOrderStatus
+    createdById: number
+    approvedById?: number | null
+    companyId?: number | null
+    priority?: $Enums.Priority | null
+    attachments?: WorkOrderCreateattachmentsInput | string[]
+    assignedTo?: string | null
+    comments?: string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type WorkOrderCreateOrConnectWithoutMaterialSourcingLinesInput = {
+    where: WorkOrderWhereUniqueInput
+    create: XOR<WorkOrderCreateWithoutMaterialSourcingLinesInput, WorkOrderUncheckedCreateWithoutMaterialSourcingLinesInput>
+  }
+
+  export type WorkOrderUpsertWithoutMaterialSourcingLinesInput = {
+    update: XOR<WorkOrderUpdateWithoutMaterialSourcingLinesInput, WorkOrderUncheckedUpdateWithoutMaterialSourcingLinesInput>
+    create: XOR<WorkOrderCreateWithoutMaterialSourcingLinesInput, WorkOrderUncheckedCreateWithoutMaterialSourcingLinesInput>
+    where?: WorkOrderWhereInput
+  }
+
+  export type WorkOrderUpdateToOneWithWhereWithoutMaterialSourcingLinesInput = {
+    where?: WorkOrderWhereInput
+    data: XOR<WorkOrderUpdateWithoutMaterialSourcingLinesInput, WorkOrderUncheckedUpdateWithoutMaterialSourcingLinesInput>
+  }
+
+  export type WorkOrderUpdateWithoutMaterialSourcingLinesInput = {
+    manufacturingSiteId?: NullableIntFieldUpdateOperationsInput | number | null
+    customerCompanyId?: NullableIntFieldUpdateOperationsInput | number | null
+    customerDeliveryLocationId?: NullableIntFieldUpdateOperationsInput | number | null
+    workOrderCode?: StringFieldUpdateOperationsInput | string
+    productId?: IntFieldUpdateOperationsInput | number
+    clientLocation?: StringFieldUpdateOperationsInput | string
+    vendorOrClient?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    deliveryDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumWorkOrderStatusFieldUpdateOperationsInput | $Enums.WorkOrderStatus
+    createdById?: IntFieldUpdateOperationsInput | number
+    approvedById?: NullableIntFieldUpdateOperationsInput | number | null
+    companyId?: NullableIntFieldUpdateOperationsInput | number | null
+    priority?: NullableEnumPriorityFieldUpdateOperationsInput | $Enums.Priority | null
+    attachments?: WorkOrderUpdateattachmentsInput | string[]
+    assignedTo?: NullableStringFieldUpdateOperationsInput | string | null
+    comments?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WorkOrderUncheckedUpdateWithoutMaterialSourcingLinesInput = {
+    manufacturingSiteId?: NullableIntFieldUpdateOperationsInput | number | null
+    customerCompanyId?: NullableIntFieldUpdateOperationsInput | number | null
+    customerDeliveryLocationId?: NullableIntFieldUpdateOperationsInput | number | null
+    id?: IntFieldUpdateOperationsInput | number
+    workOrderCode?: StringFieldUpdateOperationsInput | string
+    productId?: IntFieldUpdateOperationsInput | number
+    clientLocation?: StringFieldUpdateOperationsInput | string
+    vendorOrClient?: StringFieldUpdateOperationsInput | string
+    quantity?: IntFieldUpdateOperationsInput | number
+    deliveryDate?: DateTimeFieldUpdateOperationsInput | Date | string
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    status?: EnumWorkOrderStatusFieldUpdateOperationsInput | $Enums.WorkOrderStatus
+    createdById?: IntFieldUpdateOperationsInput | number
+    approvedById?: NullableIntFieldUpdateOperationsInput | number | null
+    companyId?: NullableIntFieldUpdateOperationsInput | number | null
+    priority?: NullableEnumPriorityFieldUpdateOperationsInput | $Enums.Priority | null
+    attachments?: WorkOrderUpdateattachmentsInput | string[]
+    assignedTo?: NullableStringFieldUpdateOperationsInput | string | null
+    comments?: NullableStringFieldUpdateOperationsInput | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WorkOrderMaterialSourcingLineCreateManyWorkOrderInput = {
+    id?: number
+    lineNumber: number
+    itemId: number
+    itemSpecificationRevisionId: number
+    selectedSupplierSiteId?: number | null
+    itemSupplyApprovalId?: number | null
+    selectedById?: number | null
+    selectedAt?: Date | string | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type WorkOrderMaterialSourcingLineUpdateWithoutWorkOrderInput = {
+    lineNumber?: IntFieldUpdateOperationsInput | number
+    itemId?: IntFieldUpdateOperationsInput | number
+    itemSpecificationRevisionId?: IntFieldUpdateOperationsInput | number
+    selectedSupplierSiteId?: NullableIntFieldUpdateOperationsInput | number | null
+    itemSupplyApprovalId?: NullableIntFieldUpdateOperationsInput | number | null
+    selectedById?: NullableIntFieldUpdateOperationsInput | number | null
+    selectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WorkOrderMaterialSourcingLineUncheckedUpdateWithoutWorkOrderInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    lineNumber?: IntFieldUpdateOperationsInput | number
+    itemId?: IntFieldUpdateOperationsInput | number
+    itemSpecificationRevisionId?: IntFieldUpdateOperationsInput | number
+    selectedSupplierSiteId?: NullableIntFieldUpdateOperationsInput | number | null
+    itemSupplyApprovalId?: NullableIntFieldUpdateOperationsInput | number | null
+    selectedById?: NullableIntFieldUpdateOperationsInput | number | null
+    selectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type WorkOrderMaterialSourcingLineUncheckedUpdateManyWithoutWorkOrderInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    lineNumber?: IntFieldUpdateOperationsInput | number
+    itemId?: IntFieldUpdateOperationsInput | number
+    itemSpecificationRevisionId?: IntFieldUpdateOperationsInput | number
+    selectedSupplierSiteId?: NullableIntFieldUpdateOperationsInput | number | null
+    itemSupplyApprovalId?: NullableIntFieldUpdateOperationsInput | number | null
+    selectedById?: NullableIntFieldUpdateOperationsInput | number | null
+    selectedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 

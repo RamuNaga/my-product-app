@@ -121,6 +121,9 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
 });
 
 exports.Prisma.WorkOrderScalarFieldEnum = {
+  manufacturingSiteId: 'manufacturingSiteId',
+  customerCompanyId: 'customerCompanyId',
+  customerDeliveryLocationId: 'customerDeliveryLocationId',
   id: 'id',
   workOrderCode: 'workOrderCode',
   productId: 'productId',
@@ -179,6 +182,20 @@ exports.Prisma.ProductionIssueScalarFieldEnum = {
   resolvedAt: 'resolvedAt'
 };
 
+exports.Prisma.WorkOrderMaterialSourcingLineScalarFieldEnum = {
+  id: 'id',
+  workOrderId: 'workOrderId',
+  lineNumber: 'lineNumber',
+  itemId: 'itemId',
+  itemSpecificationRevisionId: 'itemSpecificationRevisionId',
+  selectedSupplierSiteId: 'selectedSupplierSiteId',
+  itemSupplyApprovalId: 'itemSupplyApprovalId',
+  selectedById: 'selectedById',
+  selectedAt: 'selectedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -227,7 +244,8 @@ exports.Prisma.ModelName = {
   WorkOrder: 'WorkOrder',
   PurchaseOrder: 'PurchaseOrder',
   ProductionPlan: 'ProductionPlan',
-  ProductionIssue: 'ProductionIssue'
+  ProductionIssue: 'ProductionIssue',
+  WorkOrderMaterialSourcingLine: 'WorkOrderMaterialSourcingLine'
 };
 
 /**

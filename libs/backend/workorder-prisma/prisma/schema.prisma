@@ -38,6 +38,10 @@ enum IssueType {
 }
 
 model WorkOrder {
+  manufacturingSiteId Int? // Company Location service
+  customerCompanyId Int? // Company service
+  customerDeliveryLocationId Int? // Company Location service
+  materialSourcingLines WorkOrderMaterialSourcingLine[]
   id             Int             @id @default(autoincrement())
   workOrderCode  String          @unique
   productId      Int             // from Product service
@@ -94,4 +98,22 @@ model ProductionIssue {
   description String
   occurredAt  DateTime
   resolvedAt  DateTime?
+}
+
+// Location, item and approval IDs are resolved through their owning services.
+model WorkOrderMaterialSourcingLine {
+  id                          Int      @id @default(autoincrement())
+  workOrderId                 Int
+  lineNumber                  Int
+  itemId                      Int
+  itemSpecificationRevisionId Int
+  selectedSupplierSiteId      Int?
+  itemSupplyApprovalId        Int?
+  selectedById                Int?
+  selectedAt                  DateTime?
+  createdAt                   DateTime @default(now())
+  updatedAt                   DateTime @updatedAt
+  workOrder                   WorkOrder @relation(fields: [workOrderId], references: [id], onDelete: Restrict)
+
+  @@unique([workOrderId, lineNumber])
 }

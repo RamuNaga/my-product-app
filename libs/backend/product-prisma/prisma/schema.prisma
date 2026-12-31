@@ -53,6 +53,7 @@ enum RecipePurpose {
 // Canonical stockable master: ingredients, sauces, cooked intermediates, packaging.
 // I/M prefixes are assigned by a confirmed business coding policy, NOT inferred from SupplyType.
 model Item {
+  specificationRevisions ItemSpecificationRevision[]
   id Int @id @default(autoincrement())
   code String @unique
   name String
@@ -221,4 +222,135 @@ model NutritionalInfo {
   fibre Float
   salt Float
   product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+}
+
+enum SupplyApprovalStatus {
+  DRAFT
+  SUBMITTED
+  APPROVED
+  REJECTED
+  SUSPENDED
+  EXPIRED
+}
+
+enum SupplyEvidenceStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+}
+
+model ItemSpecificationRevision {
+  id        Int      @id @default(autoincrement())
+  companyId Int      // Manufacturer company ID from Company service
+  itemId    Int
+  revision  Int
+  notes     String?
+  createdAt DateTime @default(now())
+  item      Item     @relation(fields: [itemId], references: [id], onDelete: Restrict)
+  approvals ItemSupplyApproval[]
+
+  @@unique([companyId, itemId, revision])
+  @@unique([companyId, id])
+}
+
+model SupplierSiteApproval {
+  id                  Int @id @default(autoincrement())
+  companyId           Int
+  manufacturingSiteId Int
+  supplierSiteId      Int
+  status              SupplyApprovalStatus @default(DRAFT)
+  validFrom           DateTime?
+  validUntil          DateTime?
+  submittedById       Int?
+  submittedAt         DateTime?
+  decidedById         Int?
+  decidedAt           DateTime?
+  decisionReason      String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+  itemApprovals       ItemSupplyApproval[]
+  evidenceRequirements SupplierSiteEvidenceRequirement[]
+
+  @@unique([companyId, manufacturingSiteId, supplierSiteId, id])
+  @@index([companyId, manufacturingSiteId, supplierSiteId, status])
+}
+
+model ItemSupplyApproval {
+  id                          Int @id @default(autoincrement())
+  companyId                   Int
+  manufacturingSiteId         Int
+  supplierSiteId              Int
+  supplierSiteApprovalId      Int
+  itemSpecificationRevisionId Int
+  customerCompanyId           Int? // Null means shared across customers in this scope
+  status                      SupplyApprovalStatus @default(DRAFT)
+  validFrom                   DateTime?
+  validUntil                  DateTime?
+  submittedById               Int?
+  submittedAt                 DateTime?
+  decidedById                 Int?
+  decidedAt                   DateTime?
+  decisionReason              String?
+  createdAt                   DateTime @default(now())
+  updatedAt                   DateTime @updatedAt
+  supplierSiteApproval        SupplierSiteApproval @relation(fields: [companyId, manufacturingSiteId, supplierSiteId, supplierSiteApprovalId], references: [companyId, manufacturingSiteId, supplierSiteId, id], onDelete: Restrict)
+  itemSpecificationRevision   ItemSpecificationRevision @relation(fields: [companyId, itemSpecificationRevisionId], references: [companyId, id], onDelete: Restrict)
+  evidenceRequirements        ItemSupplyEvidenceRequirement[]
+
+  @@unique([companyId, supplierSiteId, id])
+  @@index([companyId, manufacturingSiteId, itemSpecificationRevisionId, customerCompanyId, status])
+  @@index([companyId, manufacturingSiteId, supplierSiteId, supplierSiteApprovalId])
+}
+
+// Each version points to a private object. Keep prior versions for traceability.
+model SupplyEvidenceVersion {
+  id            Int @id @default(autoincrement())
+  companyId     Int
+  supplierSiteId Int
+  documentKey   String
+  version       Int
+  evidenceType  String
+  reference     String?
+  storageKey    String
+  validFrom     DateTime?
+  validUntil    DateTime?
+  status        SupplyEvidenceStatus @default(PENDING)
+  verifiedById  Int?
+  verifiedAt    DateTime?
+  createdAt     DateTime @default(now())
+  siteRequirements SupplierSiteEvidenceRequirement[]
+  itemRequirements ItemSupplyEvidenceRequirement[]
+
+  @@unique([companyId, supplierSiteId, documentKey, version])
+  @@unique([companyId, supplierSiteId, id])
+}
+
+// A null evidence version represents a required document that is still missing.
+model SupplierSiteEvidenceRequirement {
+  id                  Int @id @default(autoincrement())
+  companyId           Int
+  manufacturingSiteId Int
+  supplierSiteId      Int
+  approvalId          Int
+  evidenceType        String
+  evidenceVersionId   Int?
+  approval            SupplierSiteApproval @relation(fields: [companyId, manufacturingSiteId, supplierSiteId, approvalId], references: [companyId, manufacturingSiteId, supplierSiteId, id], onDelete: Restrict)
+  evidenceVersion     SupplyEvidenceVersion? @relation(fields: [companyId, supplierSiteId, evidenceVersionId], references: [companyId, supplierSiteId, id], onDelete: Restrict)
+
+  @@unique([companyId, manufacturingSiteId, supplierSiteId, approvalId, evidenceType])
+  @@index([companyId, supplierSiteId, evidenceVersionId])
+}
+
+model ItemSupplyEvidenceRequirement {
+  id                Int @id @default(autoincrement())
+  companyId         Int
+  supplierSiteId    Int
+  approvalId        Int
+  evidenceType      String
+  evidenceVersionId Int?
+  approval          ItemSupplyApproval @relation(fields: [companyId, supplierSiteId, approvalId], references: [companyId, supplierSiteId, id], onDelete: Restrict)
+  evidenceVersion   SupplyEvidenceVersion? @relation(fields: [companyId, supplierSiteId, evidenceVersionId], references: [companyId, supplierSiteId, id], onDelete: Restrict)
+
+  @@unique([companyId, supplierSiteId, approvalId, evidenceType])
+  @@index([companyId, supplierSiteId, evidenceVersionId])
 }

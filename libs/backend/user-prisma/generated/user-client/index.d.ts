@@ -23,6 +23,16 @@ export type User = $Result.DefaultSelection<Prisma.$UserPayload>
  * 
  */
 export type Vendor = $Result.DefaultSelection<Prisma.$VendorPayload>
+/**
+ * Model CompanyMembership
+ * 
+ */
+export type CompanyMembership = $Result.DefaultSelection<Prisma.$CompanyMembershipPayload>
+/**
+ * Model SupplySiteAccessGrant
+ * 
+ */
+export type SupplySiteAccessGrant = $Result.DefaultSelection<Prisma.$SupplySiteAccessGrantPayload>
 
 /**
  * Enums
@@ -38,11 +48,24 @@ export namespace $Enums {
 
 export type UserRole = (typeof UserRole)[keyof typeof UserRole]
 
+
+export const SupplySiteRole: {
+  PROCUREMENT: 'PROCUREMENT',
+  TECHNICAL_APPROVER: 'TECHNICAL_APPROVER',
+  VIEWER: 'VIEWER'
+};
+
+export type SupplySiteRole = (typeof SupplySiteRole)[keyof typeof SupplySiteRole]
+
 }
 
 export type UserRole = $Enums.UserRole
 
 export const UserRole: typeof $Enums.UserRole
+
+export type SupplySiteRole = $Enums.SupplySiteRole
+
+export const SupplySiteRole: typeof $Enums.SupplySiteRole
 
 /**
  * ##  Prisma Client ʲˢ
@@ -184,6 +207,26 @@ export class PrismaClient<
     * ```
     */
   get vendor(): Prisma.VendorDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.companyMembership`: Exposes CRUD operations for the **CompanyMembership** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CompanyMemberships
+    * const companyMemberships = await prisma.companyMembership.findMany()
+    * ```
+    */
+  get companyMembership(): Prisma.CompanyMembershipDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.supplySiteAccessGrant`: Exposes CRUD operations for the **SupplySiteAccessGrant** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SupplySiteAccessGrants
+    * const supplySiteAccessGrants = await prisma.supplySiteAccessGrant.findMany()
+    * ```
+    */
+  get supplySiteAccessGrant(): Prisma.SupplySiteAccessGrantDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -619,7 +662,9 @@ export namespace Prisma {
 
   export const ModelName: {
     User: 'User',
-    Vendor: 'Vendor'
+    Vendor: 'Vendor',
+    CompanyMembership: 'CompanyMembership',
+    SupplySiteAccessGrant: 'SupplySiteAccessGrant'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -635,7 +680,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "user" | "vendor"
+      modelProps: "user" | "vendor" | "companyMembership" | "supplySiteAccessGrant"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -787,6 +832,154 @@ export namespace Prisma {
           }
         }
       }
+      CompanyMembership: {
+        payload: Prisma.$CompanyMembershipPayload<ExtArgs>
+        fields: Prisma.CompanyMembershipFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CompanyMembershipFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyMembershipPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CompanyMembershipFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyMembershipPayload>
+          }
+          findFirst: {
+            args: Prisma.CompanyMembershipFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyMembershipPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CompanyMembershipFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyMembershipPayload>
+          }
+          findMany: {
+            args: Prisma.CompanyMembershipFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyMembershipPayload>[]
+          }
+          create: {
+            args: Prisma.CompanyMembershipCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyMembershipPayload>
+          }
+          createMany: {
+            args: Prisma.CompanyMembershipCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CompanyMembershipCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyMembershipPayload>[]
+          }
+          delete: {
+            args: Prisma.CompanyMembershipDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyMembershipPayload>
+          }
+          update: {
+            args: Prisma.CompanyMembershipUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyMembershipPayload>
+          }
+          deleteMany: {
+            args: Prisma.CompanyMembershipDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CompanyMembershipUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.CompanyMembershipUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyMembershipPayload>[]
+          }
+          upsert: {
+            args: Prisma.CompanyMembershipUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CompanyMembershipPayload>
+          }
+          aggregate: {
+            args: Prisma.CompanyMembershipAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCompanyMembership>
+          }
+          groupBy: {
+            args: Prisma.CompanyMembershipGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CompanyMembershipGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CompanyMembershipCountArgs<ExtArgs>
+            result: $Utils.Optional<CompanyMembershipCountAggregateOutputType> | number
+          }
+        }
+      }
+      SupplySiteAccessGrant: {
+        payload: Prisma.$SupplySiteAccessGrantPayload<ExtArgs>
+        fields: Prisma.SupplySiteAccessGrantFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SupplySiteAccessGrantFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplySiteAccessGrantPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SupplySiteAccessGrantFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplySiteAccessGrantPayload>
+          }
+          findFirst: {
+            args: Prisma.SupplySiteAccessGrantFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplySiteAccessGrantPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SupplySiteAccessGrantFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplySiteAccessGrantPayload>
+          }
+          findMany: {
+            args: Prisma.SupplySiteAccessGrantFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplySiteAccessGrantPayload>[]
+          }
+          create: {
+            args: Prisma.SupplySiteAccessGrantCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplySiteAccessGrantPayload>
+          }
+          createMany: {
+            args: Prisma.SupplySiteAccessGrantCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SupplySiteAccessGrantCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplySiteAccessGrantPayload>[]
+          }
+          delete: {
+            args: Prisma.SupplySiteAccessGrantDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplySiteAccessGrantPayload>
+          }
+          update: {
+            args: Prisma.SupplySiteAccessGrantUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplySiteAccessGrantPayload>
+          }
+          deleteMany: {
+            args: Prisma.SupplySiteAccessGrantDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SupplySiteAccessGrantUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SupplySiteAccessGrantUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplySiteAccessGrantPayload>[]
+          }
+          upsert: {
+            args: Prisma.SupplySiteAccessGrantUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplySiteAccessGrantPayload>
+          }
+          aggregate: {
+            args: Prisma.SupplySiteAccessGrantAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSupplySiteAccessGrant>
+          }
+          groupBy: {
+            args: Prisma.SupplySiteAccessGrantGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SupplySiteAccessGrantGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SupplySiteAccessGrantCountArgs<ExtArgs>
+            result: $Utils.Optional<SupplySiteAccessGrantCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -897,6 +1090,8 @@ export namespace Prisma {
   export type GlobalOmitConfig = {
     user?: UserOmit
     vendor?: VendorOmit
+    companyMembership?: CompanyMembershipOmit
+    supplySiteAccessGrant?: SupplySiteAccessGrantOmit
   }
 
   /* Types for Logging */
@@ -971,6 +1166,67 @@ export namespace Prisma {
    * Count Types
    */
 
+
+  /**
+   * Count Type UserCountOutputType
+   */
+
+  export type UserCountOutputType = {
+    companyMemberships: number
+  }
+
+  export type UserCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    companyMemberships?: boolean | UserCountOutputTypeCountCompanyMembershipsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the UserCountOutputType
+     */
+    select?: UserCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * UserCountOutputType without action
+   */
+  export type UserCountOutputTypeCountCompanyMembershipsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CompanyMembershipWhereInput
+  }
+
+
+  /**
+   * Count Type CompanyMembershipCountOutputType
+   */
+
+  export type CompanyMembershipCountOutputType = {
+    siteGrants: number
+  }
+
+  export type CompanyMembershipCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    siteGrants?: boolean | CompanyMembershipCountOutputTypeCountSiteGrantsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * CompanyMembershipCountOutputType without action
+   */
+  export type CompanyMembershipCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CompanyMembershipCountOutputType
+     */
+    select?: CompanyMembershipCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * CompanyMembershipCountOutputType without action
+   */
+  export type CompanyMembershipCountOutputTypeCountSiteGrantsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SupplySiteAccessGrantWhereInput
+  }
 
 
   /**
@@ -1203,6 +1459,8 @@ export namespace Prisma {
     companyId?: boolean
     createdAt?: boolean
     updatedAt?: boolean
+    companyMemberships?: boolean | User$companyMembershipsArgs<ExtArgs>
+    _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["user"]>
 
   export type UserSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -1239,10 +1497,18 @@ export namespace Prisma {
   }
 
   export type UserOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "username" | "email" | "password" | "role" | "companyId" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+  export type UserInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    companyMemberships?: boolean | User$companyMembershipsArgs<ExtArgs>
+    _count?: boolean | UserCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type UserIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type UserIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
 
   export type $UserPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "User"
-    objects: {}
+    objects: {
+      companyMemberships: Prisma.$CompanyMembershipPayload<ExtArgs>[]
+    }
     scalars: $Extensions.GetPayloadResult<{
       id: number
       username: string
@@ -1646,6 +1912,7 @@ export namespace Prisma {
    */
   export interface Prisma__UserClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    companyMemberships<T extends User$companyMembershipsArgs<ExtArgs> = {}>(args?: Subset<T, User$companyMembershipsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CompanyMembershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1700,6 +1967,10 @@ export namespace Prisma {
      */
     omit?: UserOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    /**
      * Filter, which User to fetch.
      */
     where: UserWhereUniqueInput
@@ -1718,6 +1989,10 @@ export namespace Prisma {
      */
     omit?: UserOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    /**
      * Filter, which User to fetch.
      */
     where: UserWhereUniqueInput
@@ -1735,6 +2010,10 @@ export namespace Prisma {
      * Omit specific fields from the User
      */
     omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
     /**
      * Filter, which User to fetch.
      */
@@ -1784,6 +2063,10 @@ export namespace Prisma {
      */
     omit?: UserOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    /**
      * Filter, which User to fetch.
      */
     where?: UserWhereInput
@@ -1831,6 +2114,10 @@ export namespace Prisma {
      * Omit specific fields from the User
      */
     omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
     /**
      * Filter, which Users to fetch.
      */
@@ -1880,6 +2167,10 @@ export namespace Prisma {
      */
     omit?: UserOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    /**
      * The data needed to create a User.
      */
     data: XOR<UserCreateInput, UserUncheckedCreateInput>
@@ -1927,6 +2218,10 @@ export namespace Prisma {
      * Omit specific fields from the User
      */
     omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
     /**
      * The data needed to update a User.
      */
@@ -1994,6 +2289,10 @@ export namespace Prisma {
      */
     omit?: UserOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    /**
      * The filter to search for the User to update in case it exists.
      */
     where: UserWhereUniqueInput
@@ -2020,6 +2319,10 @@ export namespace Prisma {
      */
     omit?: UserOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
+    /**
      * Filter which User to delete.
      */
     where: UserWhereUniqueInput
@@ -2040,6 +2343,30 @@ export namespace Prisma {
   }
 
   /**
+   * User.companyMemberships
+   */
+  export type User$companyMembershipsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CompanyMembership
+     */
+    select?: CompanyMembershipSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CompanyMembership
+     */
+    omit?: CompanyMembershipOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanyMembershipInclude<ExtArgs> | null
+    where?: CompanyMembershipWhereInput
+    orderBy?: CompanyMembershipOrderByWithRelationInput | CompanyMembershipOrderByWithRelationInput[]
+    cursor?: CompanyMembershipWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CompanyMembershipScalarFieldEnum | CompanyMembershipScalarFieldEnum[]
+  }
+
+  /**
    * User without action
    */
   export type UserDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -2051,6 +2378,10 @@ export namespace Prisma {
      * Omit specific fields from the User
      */
     omit?: UserOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: UserInclude<ExtArgs> | null
   }
 
 
@@ -3119,6 +3450,2242 @@ export namespace Prisma {
 
 
   /**
+   * Model CompanyMembership
+   */
+
+  export type AggregateCompanyMembership = {
+    _count: CompanyMembershipCountAggregateOutputType | null
+    _avg: CompanyMembershipAvgAggregateOutputType | null
+    _sum: CompanyMembershipSumAggregateOutputType | null
+    _min: CompanyMembershipMinAggregateOutputType | null
+    _max: CompanyMembershipMaxAggregateOutputType | null
+  }
+
+  export type CompanyMembershipAvgAggregateOutputType = {
+    id: number | null
+    userId: number | null
+    companyId: number | null
+  }
+
+  export type CompanyMembershipSumAggregateOutputType = {
+    id: number | null
+    userId: number | null
+    companyId: number | null
+  }
+
+  export type CompanyMembershipMinAggregateOutputType = {
+    id: number | null
+    userId: number | null
+    companyId: number | null
+    revokedAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type CompanyMembershipMaxAggregateOutputType = {
+    id: number | null
+    userId: number | null
+    companyId: number | null
+    revokedAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type CompanyMembershipCountAggregateOutputType = {
+    id: number
+    userId: number
+    companyId: number
+    revokedAt: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type CompanyMembershipAvgAggregateInputType = {
+    id?: true
+    userId?: true
+    companyId?: true
+  }
+
+  export type CompanyMembershipSumAggregateInputType = {
+    id?: true
+    userId?: true
+    companyId?: true
+  }
+
+  export type CompanyMembershipMinAggregateInputType = {
+    id?: true
+    userId?: true
+    companyId?: true
+    revokedAt?: true
+    createdAt?: true
+  }
+
+  export type CompanyMembershipMaxAggregateInputType = {
+    id?: true
+    userId?: true
+    companyId?: true
+    revokedAt?: true
+    createdAt?: true
+  }
+
+  export type CompanyMembershipCountAggregateInputType = {
+    id?: true
+    userId?: true
+    companyId?: true
+    revokedAt?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type CompanyMembershipAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CompanyMembership to aggregate.
+     */
+    where?: CompanyMembershipWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CompanyMemberships to fetch.
+     */
+    orderBy?: CompanyMembershipOrderByWithRelationInput | CompanyMembershipOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CompanyMembershipWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CompanyMemberships from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CompanyMemberships.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CompanyMemberships
+    **/
+    _count?: true | CompanyMembershipCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: CompanyMembershipAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CompanyMembershipSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CompanyMembershipMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CompanyMembershipMaxAggregateInputType
+  }
+
+  export type GetCompanyMembershipAggregateType<T extends CompanyMembershipAggregateArgs> = {
+        [P in keyof T & keyof AggregateCompanyMembership]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCompanyMembership[P]>
+      : GetScalarType<T[P], AggregateCompanyMembership[P]>
+  }
+
+
+
+
+  export type CompanyMembershipGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CompanyMembershipWhereInput
+    orderBy?: CompanyMembershipOrderByWithAggregationInput | CompanyMembershipOrderByWithAggregationInput[]
+    by: CompanyMembershipScalarFieldEnum[] | CompanyMembershipScalarFieldEnum
+    having?: CompanyMembershipScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CompanyMembershipCountAggregateInputType | true
+    _avg?: CompanyMembershipAvgAggregateInputType
+    _sum?: CompanyMembershipSumAggregateInputType
+    _min?: CompanyMembershipMinAggregateInputType
+    _max?: CompanyMembershipMaxAggregateInputType
+  }
+
+  export type CompanyMembershipGroupByOutputType = {
+    id: number
+    userId: number
+    companyId: number
+    revokedAt: Date | null
+    createdAt: Date
+    _count: CompanyMembershipCountAggregateOutputType | null
+    _avg: CompanyMembershipAvgAggregateOutputType | null
+    _sum: CompanyMembershipSumAggregateOutputType | null
+    _min: CompanyMembershipMinAggregateOutputType | null
+    _max: CompanyMembershipMaxAggregateOutputType | null
+  }
+
+  type GetCompanyMembershipGroupByPayload<T extends CompanyMembershipGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CompanyMembershipGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CompanyMembershipGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CompanyMembershipGroupByOutputType[P]>
+            : GetScalarType<T[P], CompanyMembershipGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CompanyMembershipSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    companyId?: boolean
+    revokedAt?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    siteGrants?: boolean | CompanyMembership$siteGrantsArgs<ExtArgs>
+    _count?: boolean | CompanyMembershipCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["companyMembership"]>
+
+  export type CompanyMembershipSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    companyId?: boolean
+    revokedAt?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["companyMembership"]>
+
+  export type CompanyMembershipSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    userId?: boolean
+    companyId?: boolean
+    revokedAt?: boolean
+    createdAt?: boolean
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["companyMembership"]>
+
+  export type CompanyMembershipSelectScalar = {
+    id?: boolean
+    userId?: boolean
+    companyId?: boolean
+    revokedAt?: boolean
+    createdAt?: boolean
+  }
+
+  export type CompanyMembershipOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "userId" | "companyId" | "revokedAt" | "createdAt", ExtArgs["result"]["companyMembership"]>
+  export type CompanyMembershipInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+    siteGrants?: boolean | CompanyMembership$siteGrantsArgs<ExtArgs>
+    _count?: boolean | CompanyMembershipCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type CompanyMembershipIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+  export type CompanyMembershipIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    user?: boolean | UserDefaultArgs<ExtArgs>
+  }
+
+  export type $CompanyMembershipPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CompanyMembership"
+    objects: {
+      user: Prisma.$UserPayload<ExtArgs>
+      siteGrants: Prisma.$SupplySiteAccessGrantPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: number
+      userId: number
+      companyId: number
+      revokedAt: Date | null
+      createdAt: Date
+    }, ExtArgs["result"]["companyMembership"]>
+    composites: {}
+  }
+
+  type CompanyMembershipGetPayload<S extends boolean | null | undefined | CompanyMembershipDefaultArgs> = $Result.GetResult<Prisma.$CompanyMembershipPayload, S>
+
+  type CompanyMembershipCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CompanyMembershipFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CompanyMembershipCountAggregateInputType | true
+    }
+
+  export interface CompanyMembershipDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CompanyMembership'], meta: { name: 'CompanyMembership' } }
+    /**
+     * Find zero or one CompanyMembership that matches the filter.
+     * @param {CompanyMembershipFindUniqueArgs} args - Arguments to find a CompanyMembership
+     * @example
+     * // Get one CompanyMembership
+     * const companyMembership = await prisma.companyMembership.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CompanyMembershipFindUniqueArgs>(args: SelectSubset<T, CompanyMembershipFindUniqueArgs<ExtArgs>>): Prisma__CompanyMembershipClient<$Result.GetResult<Prisma.$CompanyMembershipPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one CompanyMembership that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CompanyMembershipFindUniqueOrThrowArgs} args - Arguments to find a CompanyMembership
+     * @example
+     * // Get one CompanyMembership
+     * const companyMembership = await prisma.companyMembership.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CompanyMembershipFindUniqueOrThrowArgs>(args: SelectSubset<T, CompanyMembershipFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CompanyMembershipClient<$Result.GetResult<Prisma.$CompanyMembershipPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CompanyMembership that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CompanyMembershipFindFirstArgs} args - Arguments to find a CompanyMembership
+     * @example
+     * // Get one CompanyMembership
+     * const companyMembership = await prisma.companyMembership.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CompanyMembershipFindFirstArgs>(args?: SelectSubset<T, CompanyMembershipFindFirstArgs<ExtArgs>>): Prisma__CompanyMembershipClient<$Result.GetResult<Prisma.$CompanyMembershipPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CompanyMembership that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CompanyMembershipFindFirstOrThrowArgs} args - Arguments to find a CompanyMembership
+     * @example
+     * // Get one CompanyMembership
+     * const companyMembership = await prisma.companyMembership.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CompanyMembershipFindFirstOrThrowArgs>(args?: SelectSubset<T, CompanyMembershipFindFirstOrThrowArgs<ExtArgs>>): Prisma__CompanyMembershipClient<$Result.GetResult<Prisma.$CompanyMembershipPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more CompanyMemberships that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CompanyMembershipFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CompanyMemberships
+     * const companyMemberships = await prisma.companyMembership.findMany()
+     * 
+     * // Get first 10 CompanyMemberships
+     * const companyMemberships = await prisma.companyMembership.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const companyMembershipWithIdOnly = await prisma.companyMembership.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CompanyMembershipFindManyArgs>(args?: SelectSubset<T, CompanyMembershipFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CompanyMembershipPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a CompanyMembership.
+     * @param {CompanyMembershipCreateArgs} args - Arguments to create a CompanyMembership.
+     * @example
+     * // Create one CompanyMembership
+     * const CompanyMembership = await prisma.companyMembership.create({
+     *   data: {
+     *     // ... data to create a CompanyMembership
+     *   }
+     * })
+     * 
+     */
+    create<T extends CompanyMembershipCreateArgs>(args: SelectSubset<T, CompanyMembershipCreateArgs<ExtArgs>>): Prisma__CompanyMembershipClient<$Result.GetResult<Prisma.$CompanyMembershipPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many CompanyMemberships.
+     * @param {CompanyMembershipCreateManyArgs} args - Arguments to create many CompanyMemberships.
+     * @example
+     * // Create many CompanyMemberships
+     * const companyMembership = await prisma.companyMembership.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CompanyMembershipCreateManyArgs>(args?: SelectSubset<T, CompanyMembershipCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CompanyMemberships and returns the data saved in the database.
+     * @param {CompanyMembershipCreateManyAndReturnArgs} args - Arguments to create many CompanyMemberships.
+     * @example
+     * // Create many CompanyMemberships
+     * const companyMembership = await prisma.companyMembership.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CompanyMemberships and only return the `id`
+     * const companyMembershipWithIdOnly = await prisma.companyMembership.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CompanyMembershipCreateManyAndReturnArgs>(args?: SelectSubset<T, CompanyMembershipCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CompanyMembershipPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a CompanyMembership.
+     * @param {CompanyMembershipDeleteArgs} args - Arguments to delete one CompanyMembership.
+     * @example
+     * // Delete one CompanyMembership
+     * const CompanyMembership = await prisma.companyMembership.delete({
+     *   where: {
+     *     // ... filter to delete one CompanyMembership
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CompanyMembershipDeleteArgs>(args: SelectSubset<T, CompanyMembershipDeleteArgs<ExtArgs>>): Prisma__CompanyMembershipClient<$Result.GetResult<Prisma.$CompanyMembershipPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one CompanyMembership.
+     * @param {CompanyMembershipUpdateArgs} args - Arguments to update one CompanyMembership.
+     * @example
+     * // Update one CompanyMembership
+     * const companyMembership = await prisma.companyMembership.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CompanyMembershipUpdateArgs>(args: SelectSubset<T, CompanyMembershipUpdateArgs<ExtArgs>>): Prisma__CompanyMembershipClient<$Result.GetResult<Prisma.$CompanyMembershipPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more CompanyMemberships.
+     * @param {CompanyMembershipDeleteManyArgs} args - Arguments to filter CompanyMemberships to delete.
+     * @example
+     * // Delete a few CompanyMemberships
+     * const { count } = await prisma.companyMembership.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CompanyMembershipDeleteManyArgs>(args?: SelectSubset<T, CompanyMembershipDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CompanyMemberships.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CompanyMembershipUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CompanyMemberships
+     * const companyMembership = await prisma.companyMembership.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CompanyMembershipUpdateManyArgs>(args: SelectSubset<T, CompanyMembershipUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CompanyMemberships and returns the data updated in the database.
+     * @param {CompanyMembershipUpdateManyAndReturnArgs} args - Arguments to update many CompanyMemberships.
+     * @example
+     * // Update many CompanyMemberships
+     * const companyMembership = await prisma.companyMembership.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more CompanyMemberships and only return the `id`
+     * const companyMembershipWithIdOnly = await prisma.companyMembership.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends CompanyMembershipUpdateManyAndReturnArgs>(args: SelectSubset<T, CompanyMembershipUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CompanyMembershipPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one CompanyMembership.
+     * @param {CompanyMembershipUpsertArgs} args - Arguments to update or create a CompanyMembership.
+     * @example
+     * // Update or create a CompanyMembership
+     * const companyMembership = await prisma.companyMembership.upsert({
+     *   create: {
+     *     // ... data to create a CompanyMembership
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CompanyMembership we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CompanyMembershipUpsertArgs>(args: SelectSubset<T, CompanyMembershipUpsertArgs<ExtArgs>>): Prisma__CompanyMembershipClient<$Result.GetResult<Prisma.$CompanyMembershipPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of CompanyMemberships.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CompanyMembershipCountArgs} args - Arguments to filter CompanyMemberships to count.
+     * @example
+     * // Count the number of CompanyMemberships
+     * const count = await prisma.companyMembership.count({
+     *   where: {
+     *     // ... the filter for the CompanyMemberships we want to count
+     *   }
+     * })
+    **/
+    count<T extends CompanyMembershipCountArgs>(
+      args?: Subset<T, CompanyMembershipCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CompanyMembershipCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CompanyMembership.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CompanyMembershipAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CompanyMembershipAggregateArgs>(args: Subset<T, CompanyMembershipAggregateArgs>): Prisma.PrismaPromise<GetCompanyMembershipAggregateType<T>>
+
+    /**
+     * Group by CompanyMembership.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CompanyMembershipGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CompanyMembershipGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CompanyMembershipGroupByArgs['orderBy'] }
+        : { orderBy?: CompanyMembershipGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CompanyMembershipGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCompanyMembershipGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CompanyMembership model
+   */
+  readonly fields: CompanyMembershipFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CompanyMembership.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CompanyMembershipClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    user<T extends UserDefaultArgs<ExtArgs> = {}>(args?: Subset<T, UserDefaultArgs<ExtArgs>>): Prisma__UserClient<$Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    siteGrants<T extends CompanyMembership$siteGrantsArgs<ExtArgs> = {}>(args?: Subset<T, CompanyMembership$siteGrantsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SupplySiteAccessGrantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CompanyMembership model
+   */
+  interface CompanyMembershipFieldRefs {
+    readonly id: FieldRef<"CompanyMembership", 'Int'>
+    readonly userId: FieldRef<"CompanyMembership", 'Int'>
+    readonly companyId: FieldRef<"CompanyMembership", 'Int'>
+    readonly revokedAt: FieldRef<"CompanyMembership", 'DateTime'>
+    readonly createdAt: FieldRef<"CompanyMembership", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CompanyMembership findUnique
+   */
+  export type CompanyMembershipFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CompanyMembership
+     */
+    select?: CompanyMembershipSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CompanyMembership
+     */
+    omit?: CompanyMembershipOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanyMembershipInclude<ExtArgs> | null
+    /**
+     * Filter, which CompanyMembership to fetch.
+     */
+    where: CompanyMembershipWhereUniqueInput
+  }
+
+  /**
+   * CompanyMembership findUniqueOrThrow
+   */
+  export type CompanyMembershipFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CompanyMembership
+     */
+    select?: CompanyMembershipSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CompanyMembership
+     */
+    omit?: CompanyMembershipOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanyMembershipInclude<ExtArgs> | null
+    /**
+     * Filter, which CompanyMembership to fetch.
+     */
+    where: CompanyMembershipWhereUniqueInput
+  }
+
+  /**
+   * CompanyMembership findFirst
+   */
+  export type CompanyMembershipFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CompanyMembership
+     */
+    select?: CompanyMembershipSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CompanyMembership
+     */
+    omit?: CompanyMembershipOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanyMembershipInclude<ExtArgs> | null
+    /**
+     * Filter, which CompanyMembership to fetch.
+     */
+    where?: CompanyMembershipWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CompanyMemberships to fetch.
+     */
+    orderBy?: CompanyMembershipOrderByWithRelationInput | CompanyMembershipOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CompanyMemberships.
+     */
+    cursor?: CompanyMembershipWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CompanyMemberships from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CompanyMemberships.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CompanyMemberships.
+     */
+    distinct?: CompanyMembershipScalarFieldEnum | CompanyMembershipScalarFieldEnum[]
+  }
+
+  /**
+   * CompanyMembership findFirstOrThrow
+   */
+  export type CompanyMembershipFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CompanyMembership
+     */
+    select?: CompanyMembershipSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CompanyMembership
+     */
+    omit?: CompanyMembershipOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanyMembershipInclude<ExtArgs> | null
+    /**
+     * Filter, which CompanyMembership to fetch.
+     */
+    where?: CompanyMembershipWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CompanyMemberships to fetch.
+     */
+    orderBy?: CompanyMembershipOrderByWithRelationInput | CompanyMembershipOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CompanyMemberships.
+     */
+    cursor?: CompanyMembershipWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CompanyMemberships from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CompanyMemberships.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CompanyMemberships.
+     */
+    distinct?: CompanyMembershipScalarFieldEnum | CompanyMembershipScalarFieldEnum[]
+  }
+
+  /**
+   * CompanyMembership findMany
+   */
+  export type CompanyMembershipFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CompanyMembership
+     */
+    select?: CompanyMembershipSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CompanyMembership
+     */
+    omit?: CompanyMembershipOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanyMembershipInclude<ExtArgs> | null
+    /**
+     * Filter, which CompanyMemberships to fetch.
+     */
+    where?: CompanyMembershipWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CompanyMemberships to fetch.
+     */
+    orderBy?: CompanyMembershipOrderByWithRelationInput | CompanyMembershipOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CompanyMemberships.
+     */
+    cursor?: CompanyMembershipWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CompanyMemberships from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CompanyMemberships.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CompanyMemberships.
+     */
+    distinct?: CompanyMembershipScalarFieldEnum | CompanyMembershipScalarFieldEnum[]
+  }
+
+  /**
+   * CompanyMembership create
+   */
+  export type CompanyMembershipCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CompanyMembership
+     */
+    select?: CompanyMembershipSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CompanyMembership
+     */
+    omit?: CompanyMembershipOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanyMembershipInclude<ExtArgs> | null
+    /**
+     * The data needed to create a CompanyMembership.
+     */
+    data: XOR<CompanyMembershipCreateInput, CompanyMembershipUncheckedCreateInput>
+  }
+
+  /**
+   * CompanyMembership createMany
+   */
+  export type CompanyMembershipCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CompanyMemberships.
+     */
+    data: CompanyMembershipCreateManyInput | CompanyMembershipCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CompanyMembership createManyAndReturn
+   */
+  export type CompanyMembershipCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CompanyMembership
+     */
+    select?: CompanyMembershipSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CompanyMembership
+     */
+    omit?: CompanyMembershipOmit<ExtArgs> | null
+    /**
+     * The data used to create many CompanyMemberships.
+     */
+    data: CompanyMembershipCreateManyInput | CompanyMembershipCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanyMembershipIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CompanyMembership update
+   */
+  export type CompanyMembershipUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CompanyMembership
+     */
+    select?: CompanyMembershipSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CompanyMembership
+     */
+    omit?: CompanyMembershipOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanyMembershipInclude<ExtArgs> | null
+    /**
+     * The data needed to update a CompanyMembership.
+     */
+    data: XOR<CompanyMembershipUpdateInput, CompanyMembershipUncheckedUpdateInput>
+    /**
+     * Choose, which CompanyMembership to update.
+     */
+    where: CompanyMembershipWhereUniqueInput
+  }
+
+  /**
+   * CompanyMembership updateMany
+   */
+  export type CompanyMembershipUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CompanyMemberships.
+     */
+    data: XOR<CompanyMembershipUpdateManyMutationInput, CompanyMembershipUncheckedUpdateManyInput>
+    /**
+     * Filter which CompanyMemberships to update
+     */
+    where?: CompanyMembershipWhereInput
+    /**
+     * Limit how many CompanyMemberships to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * CompanyMembership updateManyAndReturn
+   */
+  export type CompanyMembershipUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CompanyMembership
+     */
+    select?: CompanyMembershipSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CompanyMembership
+     */
+    omit?: CompanyMembershipOmit<ExtArgs> | null
+    /**
+     * The data used to update CompanyMemberships.
+     */
+    data: XOR<CompanyMembershipUpdateManyMutationInput, CompanyMembershipUncheckedUpdateManyInput>
+    /**
+     * Filter which CompanyMemberships to update
+     */
+    where?: CompanyMembershipWhereInput
+    /**
+     * Limit how many CompanyMemberships to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanyMembershipIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CompanyMembership upsert
+   */
+  export type CompanyMembershipUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CompanyMembership
+     */
+    select?: CompanyMembershipSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CompanyMembership
+     */
+    omit?: CompanyMembershipOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanyMembershipInclude<ExtArgs> | null
+    /**
+     * The filter to search for the CompanyMembership to update in case it exists.
+     */
+    where: CompanyMembershipWhereUniqueInput
+    /**
+     * In case the CompanyMembership found by the `where` argument doesn't exist, create a new CompanyMembership with this data.
+     */
+    create: XOR<CompanyMembershipCreateInput, CompanyMembershipUncheckedCreateInput>
+    /**
+     * In case the CompanyMembership was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CompanyMembershipUpdateInput, CompanyMembershipUncheckedUpdateInput>
+  }
+
+  /**
+   * CompanyMembership delete
+   */
+  export type CompanyMembershipDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CompanyMembership
+     */
+    select?: CompanyMembershipSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CompanyMembership
+     */
+    omit?: CompanyMembershipOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanyMembershipInclude<ExtArgs> | null
+    /**
+     * Filter which CompanyMembership to delete.
+     */
+    where: CompanyMembershipWhereUniqueInput
+  }
+
+  /**
+   * CompanyMembership deleteMany
+   */
+  export type CompanyMembershipDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CompanyMemberships to delete
+     */
+    where?: CompanyMembershipWhereInput
+    /**
+     * Limit how many CompanyMemberships to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * CompanyMembership.siteGrants
+   */
+  export type CompanyMembership$siteGrantsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplySiteAccessGrant
+     */
+    select?: SupplySiteAccessGrantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplySiteAccessGrant
+     */
+    omit?: SupplySiteAccessGrantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplySiteAccessGrantInclude<ExtArgs> | null
+    where?: SupplySiteAccessGrantWhereInput
+    orderBy?: SupplySiteAccessGrantOrderByWithRelationInput | SupplySiteAccessGrantOrderByWithRelationInput[]
+    cursor?: SupplySiteAccessGrantWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SupplySiteAccessGrantScalarFieldEnum | SupplySiteAccessGrantScalarFieldEnum[]
+  }
+
+  /**
+   * CompanyMembership without action
+   */
+  export type CompanyMembershipDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CompanyMembership
+     */
+    select?: CompanyMembershipSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CompanyMembership
+     */
+    omit?: CompanyMembershipOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CompanyMembershipInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SupplySiteAccessGrant
+   */
+
+  export type AggregateSupplySiteAccessGrant = {
+    _count: SupplySiteAccessGrantCountAggregateOutputType | null
+    _avg: SupplySiteAccessGrantAvgAggregateOutputType | null
+    _sum: SupplySiteAccessGrantSumAggregateOutputType | null
+    _min: SupplySiteAccessGrantMinAggregateOutputType | null
+    _max: SupplySiteAccessGrantMaxAggregateOutputType | null
+  }
+
+  export type SupplySiteAccessGrantAvgAggregateOutputType = {
+    membershipId: number | null
+    siteId: number | null
+  }
+
+  export type SupplySiteAccessGrantSumAggregateOutputType = {
+    membershipId: number | null
+    siteId: number | null
+  }
+
+  export type SupplySiteAccessGrantMinAggregateOutputType = {
+    membershipId: number | null
+    siteId: number | null
+    role: $Enums.SupplySiteRole | null
+    revokedAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type SupplySiteAccessGrantMaxAggregateOutputType = {
+    membershipId: number | null
+    siteId: number | null
+    role: $Enums.SupplySiteRole | null
+    revokedAt: Date | null
+    createdAt: Date | null
+  }
+
+  export type SupplySiteAccessGrantCountAggregateOutputType = {
+    membershipId: number
+    siteId: number
+    role: number
+    revokedAt: number
+    createdAt: number
+    _all: number
+  }
+
+
+  export type SupplySiteAccessGrantAvgAggregateInputType = {
+    membershipId?: true
+    siteId?: true
+  }
+
+  export type SupplySiteAccessGrantSumAggregateInputType = {
+    membershipId?: true
+    siteId?: true
+  }
+
+  export type SupplySiteAccessGrantMinAggregateInputType = {
+    membershipId?: true
+    siteId?: true
+    role?: true
+    revokedAt?: true
+    createdAt?: true
+  }
+
+  export type SupplySiteAccessGrantMaxAggregateInputType = {
+    membershipId?: true
+    siteId?: true
+    role?: true
+    revokedAt?: true
+    createdAt?: true
+  }
+
+  export type SupplySiteAccessGrantCountAggregateInputType = {
+    membershipId?: true
+    siteId?: true
+    role?: true
+    revokedAt?: true
+    createdAt?: true
+    _all?: true
+  }
+
+  export type SupplySiteAccessGrantAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SupplySiteAccessGrant to aggregate.
+     */
+    where?: SupplySiteAccessGrantWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SupplySiteAccessGrants to fetch.
+     */
+    orderBy?: SupplySiteAccessGrantOrderByWithRelationInput | SupplySiteAccessGrantOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SupplySiteAccessGrantWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SupplySiteAccessGrants from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SupplySiteAccessGrants.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SupplySiteAccessGrants
+    **/
+    _count?: true | SupplySiteAccessGrantCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: SupplySiteAccessGrantAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: SupplySiteAccessGrantSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SupplySiteAccessGrantMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SupplySiteAccessGrantMaxAggregateInputType
+  }
+
+  export type GetSupplySiteAccessGrantAggregateType<T extends SupplySiteAccessGrantAggregateArgs> = {
+        [P in keyof T & keyof AggregateSupplySiteAccessGrant]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSupplySiteAccessGrant[P]>
+      : GetScalarType<T[P], AggregateSupplySiteAccessGrant[P]>
+  }
+
+
+
+
+  export type SupplySiteAccessGrantGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SupplySiteAccessGrantWhereInput
+    orderBy?: SupplySiteAccessGrantOrderByWithAggregationInput | SupplySiteAccessGrantOrderByWithAggregationInput[]
+    by: SupplySiteAccessGrantScalarFieldEnum[] | SupplySiteAccessGrantScalarFieldEnum
+    having?: SupplySiteAccessGrantScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SupplySiteAccessGrantCountAggregateInputType | true
+    _avg?: SupplySiteAccessGrantAvgAggregateInputType
+    _sum?: SupplySiteAccessGrantSumAggregateInputType
+    _min?: SupplySiteAccessGrantMinAggregateInputType
+    _max?: SupplySiteAccessGrantMaxAggregateInputType
+  }
+
+  export type SupplySiteAccessGrantGroupByOutputType = {
+    membershipId: number
+    siteId: number
+    role: $Enums.SupplySiteRole
+    revokedAt: Date | null
+    createdAt: Date
+    _count: SupplySiteAccessGrantCountAggregateOutputType | null
+    _avg: SupplySiteAccessGrantAvgAggregateOutputType | null
+    _sum: SupplySiteAccessGrantSumAggregateOutputType | null
+    _min: SupplySiteAccessGrantMinAggregateOutputType | null
+    _max: SupplySiteAccessGrantMaxAggregateOutputType | null
+  }
+
+  type GetSupplySiteAccessGrantGroupByPayload<T extends SupplySiteAccessGrantGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SupplySiteAccessGrantGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SupplySiteAccessGrantGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SupplySiteAccessGrantGroupByOutputType[P]>
+            : GetScalarType<T[P], SupplySiteAccessGrantGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SupplySiteAccessGrantSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    membershipId?: boolean
+    siteId?: boolean
+    role?: boolean
+    revokedAt?: boolean
+    createdAt?: boolean
+    membership?: boolean | CompanyMembershipDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["supplySiteAccessGrant"]>
+
+  export type SupplySiteAccessGrantSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    membershipId?: boolean
+    siteId?: boolean
+    role?: boolean
+    revokedAt?: boolean
+    createdAt?: boolean
+    membership?: boolean | CompanyMembershipDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["supplySiteAccessGrant"]>
+
+  export type SupplySiteAccessGrantSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    membershipId?: boolean
+    siteId?: boolean
+    role?: boolean
+    revokedAt?: boolean
+    createdAt?: boolean
+    membership?: boolean | CompanyMembershipDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["supplySiteAccessGrant"]>
+
+  export type SupplySiteAccessGrantSelectScalar = {
+    membershipId?: boolean
+    siteId?: boolean
+    role?: boolean
+    revokedAt?: boolean
+    createdAt?: boolean
+  }
+
+  export type SupplySiteAccessGrantOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"membershipId" | "siteId" | "role" | "revokedAt" | "createdAt", ExtArgs["result"]["supplySiteAccessGrant"]>
+  export type SupplySiteAccessGrantInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    membership?: boolean | CompanyMembershipDefaultArgs<ExtArgs>
+  }
+  export type SupplySiteAccessGrantIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    membership?: boolean | CompanyMembershipDefaultArgs<ExtArgs>
+  }
+  export type SupplySiteAccessGrantIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    membership?: boolean | CompanyMembershipDefaultArgs<ExtArgs>
+  }
+
+  export type $SupplySiteAccessGrantPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SupplySiteAccessGrant"
+    objects: {
+      membership: Prisma.$CompanyMembershipPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      membershipId: number
+      siteId: number
+      role: $Enums.SupplySiteRole
+      revokedAt: Date | null
+      createdAt: Date
+    }, ExtArgs["result"]["supplySiteAccessGrant"]>
+    composites: {}
+  }
+
+  type SupplySiteAccessGrantGetPayload<S extends boolean | null | undefined | SupplySiteAccessGrantDefaultArgs> = $Result.GetResult<Prisma.$SupplySiteAccessGrantPayload, S>
+
+  type SupplySiteAccessGrantCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SupplySiteAccessGrantFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SupplySiteAccessGrantCountAggregateInputType | true
+    }
+
+  export interface SupplySiteAccessGrantDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SupplySiteAccessGrant'], meta: { name: 'SupplySiteAccessGrant' } }
+    /**
+     * Find zero or one SupplySiteAccessGrant that matches the filter.
+     * @param {SupplySiteAccessGrantFindUniqueArgs} args - Arguments to find a SupplySiteAccessGrant
+     * @example
+     * // Get one SupplySiteAccessGrant
+     * const supplySiteAccessGrant = await prisma.supplySiteAccessGrant.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SupplySiteAccessGrantFindUniqueArgs>(args: SelectSubset<T, SupplySiteAccessGrantFindUniqueArgs<ExtArgs>>): Prisma__SupplySiteAccessGrantClient<$Result.GetResult<Prisma.$SupplySiteAccessGrantPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one SupplySiteAccessGrant that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SupplySiteAccessGrantFindUniqueOrThrowArgs} args - Arguments to find a SupplySiteAccessGrant
+     * @example
+     * // Get one SupplySiteAccessGrant
+     * const supplySiteAccessGrant = await prisma.supplySiteAccessGrant.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SupplySiteAccessGrantFindUniqueOrThrowArgs>(args: SelectSubset<T, SupplySiteAccessGrantFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SupplySiteAccessGrantClient<$Result.GetResult<Prisma.$SupplySiteAccessGrantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SupplySiteAccessGrant that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupplySiteAccessGrantFindFirstArgs} args - Arguments to find a SupplySiteAccessGrant
+     * @example
+     * // Get one SupplySiteAccessGrant
+     * const supplySiteAccessGrant = await prisma.supplySiteAccessGrant.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SupplySiteAccessGrantFindFirstArgs>(args?: SelectSubset<T, SupplySiteAccessGrantFindFirstArgs<ExtArgs>>): Prisma__SupplySiteAccessGrantClient<$Result.GetResult<Prisma.$SupplySiteAccessGrantPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SupplySiteAccessGrant that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupplySiteAccessGrantFindFirstOrThrowArgs} args - Arguments to find a SupplySiteAccessGrant
+     * @example
+     * // Get one SupplySiteAccessGrant
+     * const supplySiteAccessGrant = await prisma.supplySiteAccessGrant.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SupplySiteAccessGrantFindFirstOrThrowArgs>(args?: SelectSubset<T, SupplySiteAccessGrantFindFirstOrThrowArgs<ExtArgs>>): Prisma__SupplySiteAccessGrantClient<$Result.GetResult<Prisma.$SupplySiteAccessGrantPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more SupplySiteAccessGrants that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupplySiteAccessGrantFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SupplySiteAccessGrants
+     * const supplySiteAccessGrants = await prisma.supplySiteAccessGrant.findMany()
+     * 
+     * // Get first 10 SupplySiteAccessGrants
+     * const supplySiteAccessGrants = await prisma.supplySiteAccessGrant.findMany({ take: 10 })
+     * 
+     * // Only select the `membershipId`
+     * const supplySiteAccessGrantWithMembershipIdOnly = await prisma.supplySiteAccessGrant.findMany({ select: { membershipId: true } })
+     * 
+     */
+    findMany<T extends SupplySiteAccessGrantFindManyArgs>(args?: SelectSubset<T, SupplySiteAccessGrantFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SupplySiteAccessGrantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a SupplySiteAccessGrant.
+     * @param {SupplySiteAccessGrantCreateArgs} args - Arguments to create a SupplySiteAccessGrant.
+     * @example
+     * // Create one SupplySiteAccessGrant
+     * const SupplySiteAccessGrant = await prisma.supplySiteAccessGrant.create({
+     *   data: {
+     *     // ... data to create a SupplySiteAccessGrant
+     *   }
+     * })
+     * 
+     */
+    create<T extends SupplySiteAccessGrantCreateArgs>(args: SelectSubset<T, SupplySiteAccessGrantCreateArgs<ExtArgs>>): Prisma__SupplySiteAccessGrantClient<$Result.GetResult<Prisma.$SupplySiteAccessGrantPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many SupplySiteAccessGrants.
+     * @param {SupplySiteAccessGrantCreateManyArgs} args - Arguments to create many SupplySiteAccessGrants.
+     * @example
+     * // Create many SupplySiteAccessGrants
+     * const supplySiteAccessGrant = await prisma.supplySiteAccessGrant.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SupplySiteAccessGrantCreateManyArgs>(args?: SelectSubset<T, SupplySiteAccessGrantCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SupplySiteAccessGrants and returns the data saved in the database.
+     * @param {SupplySiteAccessGrantCreateManyAndReturnArgs} args - Arguments to create many SupplySiteAccessGrants.
+     * @example
+     * // Create many SupplySiteAccessGrants
+     * const supplySiteAccessGrant = await prisma.supplySiteAccessGrant.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SupplySiteAccessGrants and only return the `membershipId`
+     * const supplySiteAccessGrantWithMembershipIdOnly = await prisma.supplySiteAccessGrant.createManyAndReturn({
+     *   select: { membershipId: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SupplySiteAccessGrantCreateManyAndReturnArgs>(args?: SelectSubset<T, SupplySiteAccessGrantCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SupplySiteAccessGrantPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a SupplySiteAccessGrant.
+     * @param {SupplySiteAccessGrantDeleteArgs} args - Arguments to delete one SupplySiteAccessGrant.
+     * @example
+     * // Delete one SupplySiteAccessGrant
+     * const SupplySiteAccessGrant = await prisma.supplySiteAccessGrant.delete({
+     *   where: {
+     *     // ... filter to delete one SupplySiteAccessGrant
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SupplySiteAccessGrantDeleteArgs>(args: SelectSubset<T, SupplySiteAccessGrantDeleteArgs<ExtArgs>>): Prisma__SupplySiteAccessGrantClient<$Result.GetResult<Prisma.$SupplySiteAccessGrantPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one SupplySiteAccessGrant.
+     * @param {SupplySiteAccessGrantUpdateArgs} args - Arguments to update one SupplySiteAccessGrant.
+     * @example
+     * // Update one SupplySiteAccessGrant
+     * const supplySiteAccessGrant = await prisma.supplySiteAccessGrant.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SupplySiteAccessGrantUpdateArgs>(args: SelectSubset<T, SupplySiteAccessGrantUpdateArgs<ExtArgs>>): Prisma__SupplySiteAccessGrantClient<$Result.GetResult<Prisma.$SupplySiteAccessGrantPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more SupplySiteAccessGrants.
+     * @param {SupplySiteAccessGrantDeleteManyArgs} args - Arguments to filter SupplySiteAccessGrants to delete.
+     * @example
+     * // Delete a few SupplySiteAccessGrants
+     * const { count } = await prisma.supplySiteAccessGrant.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SupplySiteAccessGrantDeleteManyArgs>(args?: SelectSubset<T, SupplySiteAccessGrantDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SupplySiteAccessGrants.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupplySiteAccessGrantUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SupplySiteAccessGrants
+     * const supplySiteAccessGrant = await prisma.supplySiteAccessGrant.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SupplySiteAccessGrantUpdateManyArgs>(args: SelectSubset<T, SupplySiteAccessGrantUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SupplySiteAccessGrants and returns the data updated in the database.
+     * @param {SupplySiteAccessGrantUpdateManyAndReturnArgs} args - Arguments to update many SupplySiteAccessGrants.
+     * @example
+     * // Update many SupplySiteAccessGrants
+     * const supplySiteAccessGrant = await prisma.supplySiteAccessGrant.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more SupplySiteAccessGrants and only return the `membershipId`
+     * const supplySiteAccessGrantWithMembershipIdOnly = await prisma.supplySiteAccessGrant.updateManyAndReturn({
+     *   select: { membershipId: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SupplySiteAccessGrantUpdateManyAndReturnArgs>(args: SelectSubset<T, SupplySiteAccessGrantUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SupplySiteAccessGrantPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one SupplySiteAccessGrant.
+     * @param {SupplySiteAccessGrantUpsertArgs} args - Arguments to update or create a SupplySiteAccessGrant.
+     * @example
+     * // Update or create a SupplySiteAccessGrant
+     * const supplySiteAccessGrant = await prisma.supplySiteAccessGrant.upsert({
+     *   create: {
+     *     // ... data to create a SupplySiteAccessGrant
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SupplySiteAccessGrant we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SupplySiteAccessGrantUpsertArgs>(args: SelectSubset<T, SupplySiteAccessGrantUpsertArgs<ExtArgs>>): Prisma__SupplySiteAccessGrantClient<$Result.GetResult<Prisma.$SupplySiteAccessGrantPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of SupplySiteAccessGrants.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupplySiteAccessGrantCountArgs} args - Arguments to filter SupplySiteAccessGrants to count.
+     * @example
+     * // Count the number of SupplySiteAccessGrants
+     * const count = await prisma.supplySiteAccessGrant.count({
+     *   where: {
+     *     // ... the filter for the SupplySiteAccessGrants we want to count
+     *   }
+     * })
+    **/
+    count<T extends SupplySiteAccessGrantCountArgs>(
+      args?: Subset<T, SupplySiteAccessGrantCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SupplySiteAccessGrantCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SupplySiteAccessGrant.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupplySiteAccessGrantAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SupplySiteAccessGrantAggregateArgs>(args: Subset<T, SupplySiteAccessGrantAggregateArgs>): Prisma.PrismaPromise<GetSupplySiteAccessGrantAggregateType<T>>
+
+    /**
+     * Group by SupplySiteAccessGrant.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupplySiteAccessGrantGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SupplySiteAccessGrantGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SupplySiteAccessGrantGroupByArgs['orderBy'] }
+        : { orderBy?: SupplySiteAccessGrantGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SupplySiteAccessGrantGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSupplySiteAccessGrantGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SupplySiteAccessGrant model
+   */
+  readonly fields: SupplySiteAccessGrantFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SupplySiteAccessGrant.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SupplySiteAccessGrantClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    membership<T extends CompanyMembershipDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CompanyMembershipDefaultArgs<ExtArgs>>): Prisma__CompanyMembershipClient<$Result.GetResult<Prisma.$CompanyMembershipPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SupplySiteAccessGrant model
+   */
+  interface SupplySiteAccessGrantFieldRefs {
+    readonly membershipId: FieldRef<"SupplySiteAccessGrant", 'Int'>
+    readonly siteId: FieldRef<"SupplySiteAccessGrant", 'Int'>
+    readonly role: FieldRef<"SupplySiteAccessGrant", 'SupplySiteRole'>
+    readonly revokedAt: FieldRef<"SupplySiteAccessGrant", 'DateTime'>
+    readonly createdAt: FieldRef<"SupplySiteAccessGrant", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SupplySiteAccessGrant findUnique
+   */
+  export type SupplySiteAccessGrantFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplySiteAccessGrant
+     */
+    select?: SupplySiteAccessGrantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplySiteAccessGrant
+     */
+    omit?: SupplySiteAccessGrantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplySiteAccessGrantInclude<ExtArgs> | null
+    /**
+     * Filter, which SupplySiteAccessGrant to fetch.
+     */
+    where: SupplySiteAccessGrantWhereUniqueInput
+  }
+
+  /**
+   * SupplySiteAccessGrant findUniqueOrThrow
+   */
+  export type SupplySiteAccessGrantFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplySiteAccessGrant
+     */
+    select?: SupplySiteAccessGrantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplySiteAccessGrant
+     */
+    omit?: SupplySiteAccessGrantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplySiteAccessGrantInclude<ExtArgs> | null
+    /**
+     * Filter, which SupplySiteAccessGrant to fetch.
+     */
+    where: SupplySiteAccessGrantWhereUniqueInput
+  }
+
+  /**
+   * SupplySiteAccessGrant findFirst
+   */
+  export type SupplySiteAccessGrantFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplySiteAccessGrant
+     */
+    select?: SupplySiteAccessGrantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplySiteAccessGrant
+     */
+    omit?: SupplySiteAccessGrantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplySiteAccessGrantInclude<ExtArgs> | null
+    /**
+     * Filter, which SupplySiteAccessGrant to fetch.
+     */
+    where?: SupplySiteAccessGrantWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SupplySiteAccessGrants to fetch.
+     */
+    orderBy?: SupplySiteAccessGrantOrderByWithRelationInput | SupplySiteAccessGrantOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SupplySiteAccessGrants.
+     */
+    cursor?: SupplySiteAccessGrantWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SupplySiteAccessGrants from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SupplySiteAccessGrants.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SupplySiteAccessGrants.
+     */
+    distinct?: SupplySiteAccessGrantScalarFieldEnum | SupplySiteAccessGrantScalarFieldEnum[]
+  }
+
+  /**
+   * SupplySiteAccessGrant findFirstOrThrow
+   */
+  export type SupplySiteAccessGrantFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplySiteAccessGrant
+     */
+    select?: SupplySiteAccessGrantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplySiteAccessGrant
+     */
+    omit?: SupplySiteAccessGrantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplySiteAccessGrantInclude<ExtArgs> | null
+    /**
+     * Filter, which SupplySiteAccessGrant to fetch.
+     */
+    where?: SupplySiteAccessGrantWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SupplySiteAccessGrants to fetch.
+     */
+    orderBy?: SupplySiteAccessGrantOrderByWithRelationInput | SupplySiteAccessGrantOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SupplySiteAccessGrants.
+     */
+    cursor?: SupplySiteAccessGrantWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SupplySiteAccessGrants from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SupplySiteAccessGrants.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SupplySiteAccessGrants.
+     */
+    distinct?: SupplySiteAccessGrantScalarFieldEnum | SupplySiteAccessGrantScalarFieldEnum[]
+  }
+
+  /**
+   * SupplySiteAccessGrant findMany
+   */
+  export type SupplySiteAccessGrantFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplySiteAccessGrant
+     */
+    select?: SupplySiteAccessGrantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplySiteAccessGrant
+     */
+    omit?: SupplySiteAccessGrantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplySiteAccessGrantInclude<ExtArgs> | null
+    /**
+     * Filter, which SupplySiteAccessGrants to fetch.
+     */
+    where?: SupplySiteAccessGrantWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SupplySiteAccessGrants to fetch.
+     */
+    orderBy?: SupplySiteAccessGrantOrderByWithRelationInput | SupplySiteAccessGrantOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SupplySiteAccessGrants.
+     */
+    cursor?: SupplySiteAccessGrantWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SupplySiteAccessGrants from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SupplySiteAccessGrants.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SupplySiteAccessGrants.
+     */
+    distinct?: SupplySiteAccessGrantScalarFieldEnum | SupplySiteAccessGrantScalarFieldEnum[]
+  }
+
+  /**
+   * SupplySiteAccessGrant create
+   */
+  export type SupplySiteAccessGrantCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplySiteAccessGrant
+     */
+    select?: SupplySiteAccessGrantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplySiteAccessGrant
+     */
+    omit?: SupplySiteAccessGrantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplySiteAccessGrantInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SupplySiteAccessGrant.
+     */
+    data: XOR<SupplySiteAccessGrantCreateInput, SupplySiteAccessGrantUncheckedCreateInput>
+  }
+
+  /**
+   * SupplySiteAccessGrant createMany
+   */
+  export type SupplySiteAccessGrantCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SupplySiteAccessGrants.
+     */
+    data: SupplySiteAccessGrantCreateManyInput | SupplySiteAccessGrantCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SupplySiteAccessGrant createManyAndReturn
+   */
+  export type SupplySiteAccessGrantCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplySiteAccessGrant
+     */
+    select?: SupplySiteAccessGrantSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplySiteAccessGrant
+     */
+    omit?: SupplySiteAccessGrantOmit<ExtArgs> | null
+    /**
+     * The data used to create many SupplySiteAccessGrants.
+     */
+    data: SupplySiteAccessGrantCreateManyInput | SupplySiteAccessGrantCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplySiteAccessGrantIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SupplySiteAccessGrant update
+   */
+  export type SupplySiteAccessGrantUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplySiteAccessGrant
+     */
+    select?: SupplySiteAccessGrantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplySiteAccessGrant
+     */
+    omit?: SupplySiteAccessGrantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplySiteAccessGrantInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SupplySiteAccessGrant.
+     */
+    data: XOR<SupplySiteAccessGrantUpdateInput, SupplySiteAccessGrantUncheckedUpdateInput>
+    /**
+     * Choose, which SupplySiteAccessGrant to update.
+     */
+    where: SupplySiteAccessGrantWhereUniqueInput
+  }
+
+  /**
+   * SupplySiteAccessGrant updateMany
+   */
+  export type SupplySiteAccessGrantUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SupplySiteAccessGrants.
+     */
+    data: XOR<SupplySiteAccessGrantUpdateManyMutationInput, SupplySiteAccessGrantUncheckedUpdateManyInput>
+    /**
+     * Filter which SupplySiteAccessGrants to update
+     */
+    where?: SupplySiteAccessGrantWhereInput
+    /**
+     * Limit how many SupplySiteAccessGrants to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SupplySiteAccessGrant updateManyAndReturn
+   */
+  export type SupplySiteAccessGrantUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplySiteAccessGrant
+     */
+    select?: SupplySiteAccessGrantSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplySiteAccessGrant
+     */
+    omit?: SupplySiteAccessGrantOmit<ExtArgs> | null
+    /**
+     * The data used to update SupplySiteAccessGrants.
+     */
+    data: XOR<SupplySiteAccessGrantUpdateManyMutationInput, SupplySiteAccessGrantUncheckedUpdateManyInput>
+    /**
+     * Filter which SupplySiteAccessGrants to update
+     */
+    where?: SupplySiteAccessGrantWhereInput
+    /**
+     * Limit how many SupplySiteAccessGrants to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplySiteAccessGrantIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SupplySiteAccessGrant upsert
+   */
+  export type SupplySiteAccessGrantUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplySiteAccessGrant
+     */
+    select?: SupplySiteAccessGrantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplySiteAccessGrant
+     */
+    omit?: SupplySiteAccessGrantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplySiteAccessGrantInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SupplySiteAccessGrant to update in case it exists.
+     */
+    where: SupplySiteAccessGrantWhereUniqueInput
+    /**
+     * In case the SupplySiteAccessGrant found by the `where` argument doesn't exist, create a new SupplySiteAccessGrant with this data.
+     */
+    create: XOR<SupplySiteAccessGrantCreateInput, SupplySiteAccessGrantUncheckedCreateInput>
+    /**
+     * In case the SupplySiteAccessGrant was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SupplySiteAccessGrantUpdateInput, SupplySiteAccessGrantUncheckedUpdateInput>
+  }
+
+  /**
+   * SupplySiteAccessGrant delete
+   */
+  export type SupplySiteAccessGrantDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplySiteAccessGrant
+     */
+    select?: SupplySiteAccessGrantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplySiteAccessGrant
+     */
+    omit?: SupplySiteAccessGrantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplySiteAccessGrantInclude<ExtArgs> | null
+    /**
+     * Filter which SupplySiteAccessGrant to delete.
+     */
+    where: SupplySiteAccessGrantWhereUniqueInput
+  }
+
+  /**
+   * SupplySiteAccessGrant deleteMany
+   */
+  export type SupplySiteAccessGrantDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SupplySiteAccessGrants to delete
+     */
+    where?: SupplySiteAccessGrantWhereInput
+    /**
+     * Limit how many SupplySiteAccessGrants to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * SupplySiteAccessGrant without action
+   */
+  export type SupplySiteAccessGrantDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SupplySiteAccessGrant
+     */
+    select?: SupplySiteAccessGrantSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SupplySiteAccessGrant
+     */
+    omit?: SupplySiteAccessGrantOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplySiteAccessGrantInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -3157,6 +5724,28 @@ export namespace Prisma {
   };
 
   export type VendorScalarFieldEnum = (typeof VendorScalarFieldEnum)[keyof typeof VendorScalarFieldEnum]
+
+
+  export const CompanyMembershipScalarFieldEnum: {
+    id: 'id',
+    userId: 'userId',
+    companyId: 'companyId',
+    revokedAt: 'revokedAt',
+    createdAt: 'createdAt'
+  };
+
+  export type CompanyMembershipScalarFieldEnum = (typeof CompanyMembershipScalarFieldEnum)[keyof typeof CompanyMembershipScalarFieldEnum]
+
+
+  export const SupplySiteAccessGrantScalarFieldEnum: {
+    membershipId: 'membershipId',
+    siteId: 'siteId',
+    role: 'role',
+    revokedAt: 'revokedAt',
+    createdAt: 'createdAt'
+  };
+
+  export type SupplySiteAccessGrantScalarFieldEnum = (typeof SupplySiteAccessGrantScalarFieldEnum)[keyof typeof SupplySiteAccessGrantScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -3245,6 +5834,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'SupplySiteRole'
+   */
+  export type EnumSupplySiteRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SupplySiteRole'>
+    
+
+
+  /**
+   * Reference to a field of type 'SupplySiteRole[]'
+   */
+  export type ListEnumSupplySiteRoleFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SupplySiteRole[]'>
+    
+
+
+  /**
    * Reference to a field of type 'Float'
    */
   export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -3273,6 +5876,7 @@ export namespace Prisma {
     companyId?: IntNullableFilter<"User"> | number | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
+    companyMemberships?: CompanyMembershipListRelationFilter
   }
 
   export type UserOrderByWithRelationInput = {
@@ -3284,6 +5888,7 @@ export namespace Prisma {
     companyId?: SortOrderInput | SortOrder
     createdAt?: SortOrder
     updatedAt?: SortOrder
+    companyMemberships?: CompanyMembershipOrderByRelationAggregateInput
   }
 
   export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -3298,6 +5903,7 @@ export namespace Prisma {
     companyId?: IntNullableFilter<"User"> | number | null
     createdAt?: DateTimeFilter<"User"> | Date | string
     updatedAt?: DateTimeFilter<"User"> | Date | string
+    companyMemberships?: CompanyMembershipListRelationFilter
   }, "id" | "username" | "email">
 
   export type UserOrderByWithAggregationInput = {
@@ -3394,6 +6000,125 @@ export namespace Prisma {
     updatedAt?: DateTimeWithAggregatesFilter<"Vendor"> | Date | string
   }
 
+  export type CompanyMembershipWhereInput = {
+    AND?: CompanyMembershipWhereInput | CompanyMembershipWhereInput[]
+    OR?: CompanyMembershipWhereInput[]
+    NOT?: CompanyMembershipWhereInput | CompanyMembershipWhereInput[]
+    id?: IntFilter<"CompanyMembership"> | number
+    userId?: IntFilter<"CompanyMembership"> | number
+    companyId?: IntFilter<"CompanyMembership"> | number
+    revokedAt?: DateTimeNullableFilter<"CompanyMembership"> | Date | string | null
+    createdAt?: DateTimeFilter<"CompanyMembership"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    siteGrants?: SupplySiteAccessGrantListRelationFilter
+  }
+
+  export type CompanyMembershipOrderByWithRelationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    companyId?: SortOrder
+    revokedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    user?: UserOrderByWithRelationInput
+    siteGrants?: SupplySiteAccessGrantOrderByRelationAggregateInput
+  }
+
+  export type CompanyMembershipWhereUniqueInput = Prisma.AtLeast<{
+    id?: number
+    companyId_userId?: CompanyMembershipCompanyIdUserIdCompoundUniqueInput
+    AND?: CompanyMembershipWhereInput | CompanyMembershipWhereInput[]
+    OR?: CompanyMembershipWhereInput[]
+    NOT?: CompanyMembershipWhereInput | CompanyMembershipWhereInput[]
+    userId?: IntFilter<"CompanyMembership"> | number
+    companyId?: IntFilter<"CompanyMembership"> | number
+    revokedAt?: DateTimeNullableFilter<"CompanyMembership"> | Date | string | null
+    createdAt?: DateTimeFilter<"CompanyMembership"> | Date | string
+    user?: XOR<UserScalarRelationFilter, UserWhereInput>
+    siteGrants?: SupplySiteAccessGrantListRelationFilter
+  }, "id" | "companyId_userId">
+
+  export type CompanyMembershipOrderByWithAggregationInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    companyId?: SortOrder
+    revokedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: CompanyMembershipCountOrderByAggregateInput
+    _avg?: CompanyMembershipAvgOrderByAggregateInput
+    _max?: CompanyMembershipMaxOrderByAggregateInput
+    _min?: CompanyMembershipMinOrderByAggregateInput
+    _sum?: CompanyMembershipSumOrderByAggregateInput
+  }
+
+  export type CompanyMembershipScalarWhereWithAggregatesInput = {
+    AND?: CompanyMembershipScalarWhereWithAggregatesInput | CompanyMembershipScalarWhereWithAggregatesInput[]
+    OR?: CompanyMembershipScalarWhereWithAggregatesInput[]
+    NOT?: CompanyMembershipScalarWhereWithAggregatesInput | CompanyMembershipScalarWhereWithAggregatesInput[]
+    id?: IntWithAggregatesFilter<"CompanyMembership"> | number
+    userId?: IntWithAggregatesFilter<"CompanyMembership"> | number
+    companyId?: IntWithAggregatesFilter<"CompanyMembership"> | number
+    revokedAt?: DateTimeNullableWithAggregatesFilter<"CompanyMembership"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"CompanyMembership"> | Date | string
+  }
+
+  export type SupplySiteAccessGrantWhereInput = {
+    AND?: SupplySiteAccessGrantWhereInput | SupplySiteAccessGrantWhereInput[]
+    OR?: SupplySiteAccessGrantWhereInput[]
+    NOT?: SupplySiteAccessGrantWhereInput | SupplySiteAccessGrantWhereInput[]
+    membershipId?: IntFilter<"SupplySiteAccessGrant"> | number
+    siteId?: IntFilter<"SupplySiteAccessGrant"> | number
+    role?: EnumSupplySiteRoleFilter<"SupplySiteAccessGrant"> | $Enums.SupplySiteRole
+    revokedAt?: DateTimeNullableFilter<"SupplySiteAccessGrant"> | Date | string | null
+    createdAt?: DateTimeFilter<"SupplySiteAccessGrant"> | Date | string
+    membership?: XOR<CompanyMembershipScalarRelationFilter, CompanyMembershipWhereInput>
+  }
+
+  export type SupplySiteAccessGrantOrderByWithRelationInput = {
+    membershipId?: SortOrder
+    siteId?: SortOrder
+    role?: SortOrder
+    revokedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    membership?: CompanyMembershipOrderByWithRelationInput
+  }
+
+  export type SupplySiteAccessGrantWhereUniqueInput = Prisma.AtLeast<{
+    membershipId_siteId_role?: SupplySiteAccessGrantMembershipIdSiteIdRoleCompoundUniqueInput
+    AND?: SupplySiteAccessGrantWhereInput | SupplySiteAccessGrantWhereInput[]
+    OR?: SupplySiteAccessGrantWhereInput[]
+    NOT?: SupplySiteAccessGrantWhereInput | SupplySiteAccessGrantWhereInput[]
+    membershipId?: IntFilter<"SupplySiteAccessGrant"> | number
+    siteId?: IntFilter<"SupplySiteAccessGrant"> | number
+    role?: EnumSupplySiteRoleFilter<"SupplySiteAccessGrant"> | $Enums.SupplySiteRole
+    revokedAt?: DateTimeNullableFilter<"SupplySiteAccessGrant"> | Date | string | null
+    createdAt?: DateTimeFilter<"SupplySiteAccessGrant"> | Date | string
+    membership?: XOR<CompanyMembershipScalarRelationFilter, CompanyMembershipWhereInput>
+  }, "membershipId_siteId_role">
+
+  export type SupplySiteAccessGrantOrderByWithAggregationInput = {
+    membershipId?: SortOrder
+    siteId?: SortOrder
+    role?: SortOrder
+    revokedAt?: SortOrderInput | SortOrder
+    createdAt?: SortOrder
+    _count?: SupplySiteAccessGrantCountOrderByAggregateInput
+    _avg?: SupplySiteAccessGrantAvgOrderByAggregateInput
+    _max?: SupplySiteAccessGrantMaxOrderByAggregateInput
+    _min?: SupplySiteAccessGrantMinOrderByAggregateInput
+    _sum?: SupplySiteAccessGrantSumOrderByAggregateInput
+  }
+
+  export type SupplySiteAccessGrantScalarWhereWithAggregatesInput = {
+    AND?: SupplySiteAccessGrantScalarWhereWithAggregatesInput | SupplySiteAccessGrantScalarWhereWithAggregatesInput[]
+    OR?: SupplySiteAccessGrantScalarWhereWithAggregatesInput[]
+    NOT?: SupplySiteAccessGrantScalarWhereWithAggregatesInput | SupplySiteAccessGrantScalarWhereWithAggregatesInput[]
+    membershipId?: IntWithAggregatesFilter<"SupplySiteAccessGrant"> | number
+    siteId?: IntWithAggregatesFilter<"SupplySiteAccessGrant"> | number
+    role?: EnumSupplySiteRoleWithAggregatesFilter<"SupplySiteAccessGrant"> | $Enums.SupplySiteRole
+    revokedAt?: DateTimeNullableWithAggregatesFilter<"SupplySiteAccessGrant"> | Date | string | null
+    createdAt?: DateTimeWithAggregatesFilter<"SupplySiteAccessGrant"> | Date | string
+  }
+
   export type UserCreateInput = {
     username: string
     email: string
@@ -3402,6 +6127,7 @@ export namespace Prisma {
     companyId?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    companyMemberships?: CompanyMembershipCreateNestedManyWithoutUserInput
   }
 
   export type UserUncheckedCreateInput = {
@@ -3413,6 +6139,7 @@ export namespace Prisma {
     companyId?: number | null
     createdAt?: Date | string
     updatedAt?: Date | string
+    companyMemberships?: CompanyMembershipUncheckedCreateNestedManyWithoutUserInput
   }
 
   export type UserUpdateInput = {
@@ -3423,6 +6150,7 @@ export namespace Prisma {
     companyId?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    companyMemberships?: CompanyMembershipUpdateManyWithoutUserNestedInput
   }
 
   export type UserUncheckedUpdateInput = {
@@ -3434,6 +6162,7 @@ export namespace Prisma {
     companyId?: NullableIntFieldUpdateOperationsInput | number | null
     createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    companyMemberships?: CompanyMembershipUncheckedUpdateManyWithoutUserNestedInput
   }
 
   export type UserCreateManyInput = {
@@ -3535,6 +6264,117 @@ export namespace Prisma {
     updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
+  export type CompanyMembershipCreateInput = {
+    companyId: number
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+    user: UserCreateNestedOneWithoutCompanyMembershipsInput
+    siteGrants?: SupplySiteAccessGrantCreateNestedManyWithoutMembershipInput
+  }
+
+  export type CompanyMembershipUncheckedCreateInput = {
+    id?: number
+    userId: number
+    companyId: number
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+    siteGrants?: SupplySiteAccessGrantUncheckedCreateNestedManyWithoutMembershipInput
+  }
+
+  export type CompanyMembershipUpdateInput = {
+    companyId?: IntFieldUpdateOperationsInput | number
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutCompanyMembershipsNestedInput
+    siteGrants?: SupplySiteAccessGrantUpdateManyWithoutMembershipNestedInput
+  }
+
+  export type CompanyMembershipUncheckedUpdateInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    userId?: IntFieldUpdateOperationsInput | number
+    companyId?: IntFieldUpdateOperationsInput | number
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    siteGrants?: SupplySiteAccessGrantUncheckedUpdateManyWithoutMembershipNestedInput
+  }
+
+  export type CompanyMembershipCreateManyInput = {
+    id?: number
+    userId: number
+    companyId: number
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type CompanyMembershipUpdateManyMutationInput = {
+    companyId?: IntFieldUpdateOperationsInput | number
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CompanyMembershipUncheckedUpdateManyInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    userId?: IntFieldUpdateOperationsInput | number
+    companyId?: IntFieldUpdateOperationsInput | number
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SupplySiteAccessGrantCreateInput = {
+    siteId: number
+    role: $Enums.SupplySiteRole
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+    membership: CompanyMembershipCreateNestedOneWithoutSiteGrantsInput
+  }
+
+  export type SupplySiteAccessGrantUncheckedCreateInput = {
+    membershipId: number
+    siteId: number
+    role: $Enums.SupplySiteRole
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type SupplySiteAccessGrantUpdateInput = {
+    siteId?: IntFieldUpdateOperationsInput | number
+    role?: EnumSupplySiteRoleFieldUpdateOperationsInput | $Enums.SupplySiteRole
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    membership?: CompanyMembershipUpdateOneRequiredWithoutSiteGrantsNestedInput
+  }
+
+  export type SupplySiteAccessGrantUncheckedUpdateInput = {
+    membershipId?: IntFieldUpdateOperationsInput | number
+    siteId?: IntFieldUpdateOperationsInput | number
+    role?: EnumSupplySiteRoleFieldUpdateOperationsInput | $Enums.SupplySiteRole
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SupplySiteAccessGrantCreateManyInput = {
+    membershipId: number
+    siteId: number
+    role: $Enums.SupplySiteRole
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type SupplySiteAccessGrantUpdateManyMutationInput = {
+    siteId?: IntFieldUpdateOperationsInput | number
+    role?: EnumSupplySiteRoleFieldUpdateOperationsInput | $Enums.SupplySiteRole
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SupplySiteAccessGrantUncheckedUpdateManyInput = {
+    membershipId?: IntFieldUpdateOperationsInput | number
+    siteId?: IntFieldUpdateOperationsInput | number
+    role?: EnumSupplySiteRoleFieldUpdateOperationsInput | $Enums.SupplySiteRole
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
   export type IntFilter<$PrismaModel = never> = {
     equals?: number | IntFieldRefInput<$PrismaModel>
     in?: number[] | ListIntFieldRefInput<$PrismaModel>
@@ -3590,9 +6430,19 @@ export namespace Prisma {
     not?: NestedDateTimeFilter<$PrismaModel> | Date | string
   }
 
+  export type CompanyMembershipListRelationFilter = {
+    every?: CompanyMembershipWhereInput
+    some?: CompanyMembershipWhereInput
+    none?: CompanyMembershipWhereInput
+  }
+
   export type SortOrderInput = {
     sort: SortOrder
     nulls?: NullsOrder
+  }
+
+  export type CompanyMembershipOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type UserCountOrderByAggregateInput = {
@@ -3785,6 +6635,163 @@ export namespace Prisma {
     _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
+  export type DateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
+  export type UserScalarRelationFilter = {
+    is?: UserWhereInput
+    isNot?: UserWhereInput
+  }
+
+  export type SupplySiteAccessGrantListRelationFilter = {
+    every?: SupplySiteAccessGrantWhereInput
+    some?: SupplySiteAccessGrantWhereInput
+    none?: SupplySiteAccessGrantWhereInput
+  }
+
+  export type SupplySiteAccessGrantOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type CompanyMembershipCompanyIdUserIdCompoundUniqueInput = {
+    companyId: number
+    userId: number
+  }
+
+  export type CompanyMembershipCountOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    companyId?: SortOrder
+    revokedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type CompanyMembershipAvgOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    companyId?: SortOrder
+  }
+
+  export type CompanyMembershipMaxOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    companyId?: SortOrder
+    revokedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type CompanyMembershipMinOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    companyId?: SortOrder
+    revokedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type CompanyMembershipSumOrderByAggregateInput = {
+    id?: SortOrder
+    userId?: SortOrder
+    companyId?: SortOrder
+  }
+
+  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type EnumSupplySiteRoleFilter<$PrismaModel = never> = {
+    equals?: $Enums.SupplySiteRole | EnumSupplySiteRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.SupplySiteRole[] | ListEnumSupplySiteRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SupplySiteRole[] | ListEnumSupplySiteRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumSupplySiteRoleFilter<$PrismaModel> | $Enums.SupplySiteRole
+  }
+
+  export type CompanyMembershipScalarRelationFilter = {
+    is?: CompanyMembershipWhereInput
+    isNot?: CompanyMembershipWhereInput
+  }
+
+  export type SupplySiteAccessGrantMembershipIdSiteIdRoleCompoundUniqueInput = {
+    membershipId: number
+    siteId: number
+    role: $Enums.SupplySiteRole
+  }
+
+  export type SupplySiteAccessGrantCountOrderByAggregateInput = {
+    membershipId?: SortOrder
+    siteId?: SortOrder
+    role?: SortOrder
+    revokedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type SupplySiteAccessGrantAvgOrderByAggregateInput = {
+    membershipId?: SortOrder
+    siteId?: SortOrder
+  }
+
+  export type SupplySiteAccessGrantMaxOrderByAggregateInput = {
+    membershipId?: SortOrder
+    siteId?: SortOrder
+    role?: SortOrder
+    revokedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type SupplySiteAccessGrantMinOrderByAggregateInput = {
+    membershipId?: SortOrder
+    siteId?: SortOrder
+    role?: SortOrder
+    revokedAt?: SortOrder
+    createdAt?: SortOrder
+  }
+
+  export type SupplySiteAccessGrantSumOrderByAggregateInput = {
+    membershipId?: SortOrder
+    siteId?: SortOrder
+  }
+
+  export type EnumSupplySiteRoleWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SupplySiteRole | EnumSupplySiteRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.SupplySiteRole[] | ListEnumSupplySiteRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SupplySiteRole[] | ListEnumSupplySiteRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumSupplySiteRoleWithAggregatesFilter<$PrismaModel> | $Enums.SupplySiteRole
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSupplySiteRoleFilter<$PrismaModel>
+    _max?: NestedEnumSupplySiteRoleFilter<$PrismaModel>
+  }
+
+  export type CompanyMembershipCreateNestedManyWithoutUserInput = {
+    create?: XOR<CompanyMembershipCreateWithoutUserInput, CompanyMembershipUncheckedCreateWithoutUserInput> | CompanyMembershipCreateWithoutUserInput[] | CompanyMembershipUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CompanyMembershipCreateOrConnectWithoutUserInput | CompanyMembershipCreateOrConnectWithoutUserInput[]
+    createMany?: CompanyMembershipCreateManyUserInputEnvelope
+    connect?: CompanyMembershipWhereUniqueInput | CompanyMembershipWhereUniqueInput[]
+  }
+
+  export type CompanyMembershipUncheckedCreateNestedManyWithoutUserInput = {
+    create?: XOR<CompanyMembershipCreateWithoutUserInput, CompanyMembershipUncheckedCreateWithoutUserInput> | CompanyMembershipCreateWithoutUserInput[] | CompanyMembershipUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CompanyMembershipCreateOrConnectWithoutUserInput | CompanyMembershipCreateOrConnectWithoutUserInput[]
+    createMany?: CompanyMembershipCreateManyUserInputEnvelope
+    connect?: CompanyMembershipWhereUniqueInput | CompanyMembershipWhereUniqueInput[]
+  }
+
   export type StringFieldUpdateOperationsInput = {
     set?: string
   }
@@ -3805,6 +6812,20 @@ export namespace Prisma {
     set?: Date | string
   }
 
+  export type CompanyMembershipUpdateManyWithoutUserNestedInput = {
+    create?: XOR<CompanyMembershipCreateWithoutUserInput, CompanyMembershipUncheckedCreateWithoutUserInput> | CompanyMembershipCreateWithoutUserInput[] | CompanyMembershipUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CompanyMembershipCreateOrConnectWithoutUserInput | CompanyMembershipCreateOrConnectWithoutUserInput[]
+    upsert?: CompanyMembershipUpsertWithWhereUniqueWithoutUserInput | CompanyMembershipUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: CompanyMembershipCreateManyUserInputEnvelope
+    set?: CompanyMembershipWhereUniqueInput | CompanyMembershipWhereUniqueInput[]
+    disconnect?: CompanyMembershipWhereUniqueInput | CompanyMembershipWhereUniqueInput[]
+    delete?: CompanyMembershipWhereUniqueInput | CompanyMembershipWhereUniqueInput[]
+    connect?: CompanyMembershipWhereUniqueInput | CompanyMembershipWhereUniqueInput[]
+    update?: CompanyMembershipUpdateWithWhereUniqueWithoutUserInput | CompanyMembershipUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: CompanyMembershipUpdateManyWithWhereWithoutUserInput | CompanyMembershipUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: CompanyMembershipScalarWhereInput | CompanyMembershipScalarWhereInput[]
+  }
+
   export type IntFieldUpdateOperationsInput = {
     set?: number
     increment?: number
@@ -3813,8 +6834,100 @@ export namespace Prisma {
     divide?: number
   }
 
+  export type CompanyMembershipUncheckedUpdateManyWithoutUserNestedInput = {
+    create?: XOR<CompanyMembershipCreateWithoutUserInput, CompanyMembershipUncheckedCreateWithoutUserInput> | CompanyMembershipCreateWithoutUserInput[] | CompanyMembershipUncheckedCreateWithoutUserInput[]
+    connectOrCreate?: CompanyMembershipCreateOrConnectWithoutUserInput | CompanyMembershipCreateOrConnectWithoutUserInput[]
+    upsert?: CompanyMembershipUpsertWithWhereUniqueWithoutUserInput | CompanyMembershipUpsertWithWhereUniqueWithoutUserInput[]
+    createMany?: CompanyMembershipCreateManyUserInputEnvelope
+    set?: CompanyMembershipWhereUniqueInput | CompanyMembershipWhereUniqueInput[]
+    disconnect?: CompanyMembershipWhereUniqueInput | CompanyMembershipWhereUniqueInput[]
+    delete?: CompanyMembershipWhereUniqueInput | CompanyMembershipWhereUniqueInput[]
+    connect?: CompanyMembershipWhereUniqueInput | CompanyMembershipWhereUniqueInput[]
+    update?: CompanyMembershipUpdateWithWhereUniqueWithoutUserInput | CompanyMembershipUpdateWithWhereUniqueWithoutUserInput[]
+    updateMany?: CompanyMembershipUpdateManyWithWhereWithoutUserInput | CompanyMembershipUpdateManyWithWhereWithoutUserInput[]
+    deleteMany?: CompanyMembershipScalarWhereInput | CompanyMembershipScalarWhereInput[]
+  }
+
   export type NullableStringFieldUpdateOperationsInput = {
     set?: string | null
+  }
+
+  export type UserCreateNestedOneWithoutCompanyMembershipsInput = {
+    create?: XOR<UserCreateWithoutCompanyMembershipsInput, UserUncheckedCreateWithoutCompanyMembershipsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCompanyMembershipsInput
+    connect?: UserWhereUniqueInput
+  }
+
+  export type SupplySiteAccessGrantCreateNestedManyWithoutMembershipInput = {
+    create?: XOR<SupplySiteAccessGrantCreateWithoutMembershipInput, SupplySiteAccessGrantUncheckedCreateWithoutMembershipInput> | SupplySiteAccessGrantCreateWithoutMembershipInput[] | SupplySiteAccessGrantUncheckedCreateWithoutMembershipInput[]
+    connectOrCreate?: SupplySiteAccessGrantCreateOrConnectWithoutMembershipInput | SupplySiteAccessGrantCreateOrConnectWithoutMembershipInput[]
+    createMany?: SupplySiteAccessGrantCreateManyMembershipInputEnvelope
+    connect?: SupplySiteAccessGrantWhereUniqueInput | SupplySiteAccessGrantWhereUniqueInput[]
+  }
+
+  export type SupplySiteAccessGrantUncheckedCreateNestedManyWithoutMembershipInput = {
+    create?: XOR<SupplySiteAccessGrantCreateWithoutMembershipInput, SupplySiteAccessGrantUncheckedCreateWithoutMembershipInput> | SupplySiteAccessGrantCreateWithoutMembershipInput[] | SupplySiteAccessGrantUncheckedCreateWithoutMembershipInput[]
+    connectOrCreate?: SupplySiteAccessGrantCreateOrConnectWithoutMembershipInput | SupplySiteAccessGrantCreateOrConnectWithoutMembershipInput[]
+    createMany?: SupplySiteAccessGrantCreateManyMembershipInputEnvelope
+    connect?: SupplySiteAccessGrantWhereUniqueInput | SupplySiteAccessGrantWhereUniqueInput[]
+  }
+
+  export type NullableDateTimeFieldUpdateOperationsInput = {
+    set?: Date | string | null
+  }
+
+  export type UserUpdateOneRequiredWithoutCompanyMembershipsNestedInput = {
+    create?: XOR<UserCreateWithoutCompanyMembershipsInput, UserUncheckedCreateWithoutCompanyMembershipsInput>
+    connectOrCreate?: UserCreateOrConnectWithoutCompanyMembershipsInput
+    upsert?: UserUpsertWithoutCompanyMembershipsInput
+    connect?: UserWhereUniqueInput
+    update?: XOR<XOR<UserUpdateToOneWithWhereWithoutCompanyMembershipsInput, UserUpdateWithoutCompanyMembershipsInput>, UserUncheckedUpdateWithoutCompanyMembershipsInput>
+  }
+
+  export type SupplySiteAccessGrantUpdateManyWithoutMembershipNestedInput = {
+    create?: XOR<SupplySiteAccessGrantCreateWithoutMembershipInput, SupplySiteAccessGrantUncheckedCreateWithoutMembershipInput> | SupplySiteAccessGrantCreateWithoutMembershipInput[] | SupplySiteAccessGrantUncheckedCreateWithoutMembershipInput[]
+    connectOrCreate?: SupplySiteAccessGrantCreateOrConnectWithoutMembershipInput | SupplySiteAccessGrantCreateOrConnectWithoutMembershipInput[]
+    upsert?: SupplySiteAccessGrantUpsertWithWhereUniqueWithoutMembershipInput | SupplySiteAccessGrantUpsertWithWhereUniqueWithoutMembershipInput[]
+    createMany?: SupplySiteAccessGrantCreateManyMembershipInputEnvelope
+    set?: SupplySiteAccessGrantWhereUniqueInput | SupplySiteAccessGrantWhereUniqueInput[]
+    disconnect?: SupplySiteAccessGrantWhereUniqueInput | SupplySiteAccessGrantWhereUniqueInput[]
+    delete?: SupplySiteAccessGrantWhereUniqueInput | SupplySiteAccessGrantWhereUniqueInput[]
+    connect?: SupplySiteAccessGrantWhereUniqueInput | SupplySiteAccessGrantWhereUniqueInput[]
+    update?: SupplySiteAccessGrantUpdateWithWhereUniqueWithoutMembershipInput | SupplySiteAccessGrantUpdateWithWhereUniqueWithoutMembershipInput[]
+    updateMany?: SupplySiteAccessGrantUpdateManyWithWhereWithoutMembershipInput | SupplySiteAccessGrantUpdateManyWithWhereWithoutMembershipInput[]
+    deleteMany?: SupplySiteAccessGrantScalarWhereInput | SupplySiteAccessGrantScalarWhereInput[]
+  }
+
+  export type SupplySiteAccessGrantUncheckedUpdateManyWithoutMembershipNestedInput = {
+    create?: XOR<SupplySiteAccessGrantCreateWithoutMembershipInput, SupplySiteAccessGrantUncheckedCreateWithoutMembershipInput> | SupplySiteAccessGrantCreateWithoutMembershipInput[] | SupplySiteAccessGrantUncheckedCreateWithoutMembershipInput[]
+    connectOrCreate?: SupplySiteAccessGrantCreateOrConnectWithoutMembershipInput | SupplySiteAccessGrantCreateOrConnectWithoutMembershipInput[]
+    upsert?: SupplySiteAccessGrantUpsertWithWhereUniqueWithoutMembershipInput | SupplySiteAccessGrantUpsertWithWhereUniqueWithoutMembershipInput[]
+    createMany?: SupplySiteAccessGrantCreateManyMembershipInputEnvelope
+    set?: SupplySiteAccessGrantWhereUniqueInput | SupplySiteAccessGrantWhereUniqueInput[]
+    disconnect?: SupplySiteAccessGrantWhereUniqueInput | SupplySiteAccessGrantWhereUniqueInput[]
+    delete?: SupplySiteAccessGrantWhereUniqueInput | SupplySiteAccessGrantWhereUniqueInput[]
+    connect?: SupplySiteAccessGrantWhereUniqueInput | SupplySiteAccessGrantWhereUniqueInput[]
+    update?: SupplySiteAccessGrantUpdateWithWhereUniqueWithoutMembershipInput | SupplySiteAccessGrantUpdateWithWhereUniqueWithoutMembershipInput[]
+    updateMany?: SupplySiteAccessGrantUpdateManyWithWhereWithoutMembershipInput | SupplySiteAccessGrantUpdateManyWithWhereWithoutMembershipInput[]
+    deleteMany?: SupplySiteAccessGrantScalarWhereInput | SupplySiteAccessGrantScalarWhereInput[]
+  }
+
+  export type CompanyMembershipCreateNestedOneWithoutSiteGrantsInput = {
+    create?: XOR<CompanyMembershipCreateWithoutSiteGrantsInput, CompanyMembershipUncheckedCreateWithoutSiteGrantsInput>
+    connectOrCreate?: CompanyMembershipCreateOrConnectWithoutSiteGrantsInput
+    connect?: CompanyMembershipWhereUniqueInput
+  }
+
+  export type EnumSupplySiteRoleFieldUpdateOperationsInput = {
+    set?: $Enums.SupplySiteRole
+  }
+
+  export type CompanyMembershipUpdateOneRequiredWithoutSiteGrantsNestedInput = {
+    create?: XOR<CompanyMembershipCreateWithoutSiteGrantsInput, CompanyMembershipUncheckedCreateWithoutSiteGrantsInput>
+    connectOrCreate?: CompanyMembershipCreateOrConnectWithoutSiteGrantsInput
+    upsert?: CompanyMembershipUpsertWithoutSiteGrantsInput
+    connect?: CompanyMembershipWhereUniqueInput
+    update?: XOR<XOR<CompanyMembershipUpdateToOneWithWhereWithoutSiteGrantsInput, CompanyMembershipUpdateWithoutSiteGrantsInput>, CompanyMembershipUncheckedUpdateWithoutSiteGrantsInput>
   }
 
   export type NestedIntFilter<$PrismaModel = never> = {
@@ -3995,6 +7108,312 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedStringNullableFilter<$PrismaModel>
     _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+
+  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
+  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type NestedEnumSupplySiteRoleFilter<$PrismaModel = never> = {
+    equals?: $Enums.SupplySiteRole | EnumSupplySiteRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.SupplySiteRole[] | ListEnumSupplySiteRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SupplySiteRole[] | ListEnumSupplySiteRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumSupplySiteRoleFilter<$PrismaModel> | $Enums.SupplySiteRole
+  }
+
+  export type NestedEnumSupplySiteRoleWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SupplySiteRole | EnumSupplySiteRoleFieldRefInput<$PrismaModel>
+    in?: $Enums.SupplySiteRole[] | ListEnumSupplySiteRoleFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SupplySiteRole[] | ListEnumSupplySiteRoleFieldRefInput<$PrismaModel>
+    not?: NestedEnumSupplySiteRoleWithAggregatesFilter<$PrismaModel> | $Enums.SupplySiteRole
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSupplySiteRoleFilter<$PrismaModel>
+    _max?: NestedEnumSupplySiteRoleFilter<$PrismaModel>
+  }
+
+  export type CompanyMembershipCreateWithoutUserInput = {
+    companyId: number
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+    siteGrants?: SupplySiteAccessGrantCreateNestedManyWithoutMembershipInput
+  }
+
+  export type CompanyMembershipUncheckedCreateWithoutUserInput = {
+    id?: number
+    companyId: number
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+    siteGrants?: SupplySiteAccessGrantUncheckedCreateNestedManyWithoutMembershipInput
+  }
+
+  export type CompanyMembershipCreateOrConnectWithoutUserInput = {
+    where: CompanyMembershipWhereUniqueInput
+    create: XOR<CompanyMembershipCreateWithoutUserInput, CompanyMembershipUncheckedCreateWithoutUserInput>
+  }
+
+  export type CompanyMembershipCreateManyUserInputEnvelope = {
+    data: CompanyMembershipCreateManyUserInput | CompanyMembershipCreateManyUserInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CompanyMembershipUpsertWithWhereUniqueWithoutUserInput = {
+    where: CompanyMembershipWhereUniqueInput
+    update: XOR<CompanyMembershipUpdateWithoutUserInput, CompanyMembershipUncheckedUpdateWithoutUserInput>
+    create: XOR<CompanyMembershipCreateWithoutUserInput, CompanyMembershipUncheckedCreateWithoutUserInput>
+  }
+
+  export type CompanyMembershipUpdateWithWhereUniqueWithoutUserInput = {
+    where: CompanyMembershipWhereUniqueInput
+    data: XOR<CompanyMembershipUpdateWithoutUserInput, CompanyMembershipUncheckedUpdateWithoutUserInput>
+  }
+
+  export type CompanyMembershipUpdateManyWithWhereWithoutUserInput = {
+    where: CompanyMembershipScalarWhereInput
+    data: XOR<CompanyMembershipUpdateManyMutationInput, CompanyMembershipUncheckedUpdateManyWithoutUserInput>
+  }
+
+  export type CompanyMembershipScalarWhereInput = {
+    AND?: CompanyMembershipScalarWhereInput | CompanyMembershipScalarWhereInput[]
+    OR?: CompanyMembershipScalarWhereInput[]
+    NOT?: CompanyMembershipScalarWhereInput | CompanyMembershipScalarWhereInput[]
+    id?: IntFilter<"CompanyMembership"> | number
+    userId?: IntFilter<"CompanyMembership"> | number
+    companyId?: IntFilter<"CompanyMembership"> | number
+    revokedAt?: DateTimeNullableFilter<"CompanyMembership"> | Date | string | null
+    createdAt?: DateTimeFilter<"CompanyMembership"> | Date | string
+  }
+
+  export type UserCreateWithoutCompanyMembershipsInput = {
+    username: string
+    email: string
+    password: string
+    role?: $Enums.UserRole
+    companyId?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type UserUncheckedCreateWithoutCompanyMembershipsInput = {
+    id?: number
+    username: string
+    email: string
+    password: string
+    role?: $Enums.UserRole
+    companyId?: number | null
+    createdAt?: Date | string
+    updatedAt?: Date | string
+  }
+
+  export type UserCreateOrConnectWithoutCompanyMembershipsInput = {
+    where: UserWhereUniqueInput
+    create: XOR<UserCreateWithoutCompanyMembershipsInput, UserUncheckedCreateWithoutCompanyMembershipsInput>
+  }
+
+  export type SupplySiteAccessGrantCreateWithoutMembershipInput = {
+    siteId: number
+    role: $Enums.SupplySiteRole
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type SupplySiteAccessGrantUncheckedCreateWithoutMembershipInput = {
+    siteId: number
+    role: $Enums.SupplySiteRole
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type SupplySiteAccessGrantCreateOrConnectWithoutMembershipInput = {
+    where: SupplySiteAccessGrantWhereUniqueInput
+    create: XOR<SupplySiteAccessGrantCreateWithoutMembershipInput, SupplySiteAccessGrantUncheckedCreateWithoutMembershipInput>
+  }
+
+  export type SupplySiteAccessGrantCreateManyMembershipInputEnvelope = {
+    data: SupplySiteAccessGrantCreateManyMembershipInput | SupplySiteAccessGrantCreateManyMembershipInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type UserUpsertWithoutCompanyMembershipsInput = {
+    update: XOR<UserUpdateWithoutCompanyMembershipsInput, UserUncheckedUpdateWithoutCompanyMembershipsInput>
+    create: XOR<UserCreateWithoutCompanyMembershipsInput, UserUncheckedCreateWithoutCompanyMembershipsInput>
+    where?: UserWhereInput
+  }
+
+  export type UserUpdateToOneWithWhereWithoutCompanyMembershipsInput = {
+    where?: UserWhereInput
+    data: XOR<UserUpdateWithoutCompanyMembershipsInput, UserUncheckedUpdateWithoutCompanyMembershipsInput>
+  }
+
+  export type UserUpdateWithoutCompanyMembershipsInput = {
+    username?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    companyId?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type UserUncheckedUpdateWithoutCompanyMembershipsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    username?: StringFieldUpdateOperationsInput | string
+    email?: StringFieldUpdateOperationsInput | string
+    password?: StringFieldUpdateOperationsInput | string
+    role?: EnumUserRoleFieldUpdateOperationsInput | $Enums.UserRole
+    companyId?: NullableIntFieldUpdateOperationsInput | number | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    updatedAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SupplySiteAccessGrantUpsertWithWhereUniqueWithoutMembershipInput = {
+    where: SupplySiteAccessGrantWhereUniqueInput
+    update: XOR<SupplySiteAccessGrantUpdateWithoutMembershipInput, SupplySiteAccessGrantUncheckedUpdateWithoutMembershipInput>
+    create: XOR<SupplySiteAccessGrantCreateWithoutMembershipInput, SupplySiteAccessGrantUncheckedCreateWithoutMembershipInput>
+  }
+
+  export type SupplySiteAccessGrantUpdateWithWhereUniqueWithoutMembershipInput = {
+    where: SupplySiteAccessGrantWhereUniqueInput
+    data: XOR<SupplySiteAccessGrantUpdateWithoutMembershipInput, SupplySiteAccessGrantUncheckedUpdateWithoutMembershipInput>
+  }
+
+  export type SupplySiteAccessGrantUpdateManyWithWhereWithoutMembershipInput = {
+    where: SupplySiteAccessGrantScalarWhereInput
+    data: XOR<SupplySiteAccessGrantUpdateManyMutationInput, SupplySiteAccessGrantUncheckedUpdateManyWithoutMembershipInput>
+  }
+
+  export type SupplySiteAccessGrantScalarWhereInput = {
+    AND?: SupplySiteAccessGrantScalarWhereInput | SupplySiteAccessGrantScalarWhereInput[]
+    OR?: SupplySiteAccessGrantScalarWhereInput[]
+    NOT?: SupplySiteAccessGrantScalarWhereInput | SupplySiteAccessGrantScalarWhereInput[]
+    membershipId?: IntFilter<"SupplySiteAccessGrant"> | number
+    siteId?: IntFilter<"SupplySiteAccessGrant"> | number
+    role?: EnumSupplySiteRoleFilter<"SupplySiteAccessGrant"> | $Enums.SupplySiteRole
+    revokedAt?: DateTimeNullableFilter<"SupplySiteAccessGrant"> | Date | string | null
+    createdAt?: DateTimeFilter<"SupplySiteAccessGrant"> | Date | string
+  }
+
+  export type CompanyMembershipCreateWithoutSiteGrantsInput = {
+    companyId: number
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+    user: UserCreateNestedOneWithoutCompanyMembershipsInput
+  }
+
+  export type CompanyMembershipUncheckedCreateWithoutSiteGrantsInput = {
+    id?: number
+    userId: number
+    companyId: number
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type CompanyMembershipCreateOrConnectWithoutSiteGrantsInput = {
+    where: CompanyMembershipWhereUniqueInput
+    create: XOR<CompanyMembershipCreateWithoutSiteGrantsInput, CompanyMembershipUncheckedCreateWithoutSiteGrantsInput>
+  }
+
+  export type CompanyMembershipUpsertWithoutSiteGrantsInput = {
+    update: XOR<CompanyMembershipUpdateWithoutSiteGrantsInput, CompanyMembershipUncheckedUpdateWithoutSiteGrantsInput>
+    create: XOR<CompanyMembershipCreateWithoutSiteGrantsInput, CompanyMembershipUncheckedCreateWithoutSiteGrantsInput>
+    where?: CompanyMembershipWhereInput
+  }
+
+  export type CompanyMembershipUpdateToOneWithWhereWithoutSiteGrantsInput = {
+    where?: CompanyMembershipWhereInput
+    data: XOR<CompanyMembershipUpdateWithoutSiteGrantsInput, CompanyMembershipUncheckedUpdateWithoutSiteGrantsInput>
+  }
+
+  export type CompanyMembershipUpdateWithoutSiteGrantsInput = {
+    companyId?: IntFieldUpdateOperationsInput | number
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    user?: UserUpdateOneRequiredWithoutCompanyMembershipsNestedInput
+  }
+
+  export type CompanyMembershipUncheckedUpdateWithoutSiteGrantsInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    userId?: IntFieldUpdateOperationsInput | number
+    companyId?: IntFieldUpdateOperationsInput | number
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type CompanyMembershipCreateManyUserInput = {
+    id?: number
+    companyId: number
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type CompanyMembershipUpdateWithoutUserInput = {
+    companyId?: IntFieldUpdateOperationsInput | number
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    siteGrants?: SupplySiteAccessGrantUpdateManyWithoutMembershipNestedInput
+  }
+
+  export type CompanyMembershipUncheckedUpdateWithoutUserInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    companyId?: IntFieldUpdateOperationsInput | number
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+    siteGrants?: SupplySiteAccessGrantUncheckedUpdateManyWithoutMembershipNestedInput
+  }
+
+  export type CompanyMembershipUncheckedUpdateManyWithoutUserInput = {
+    id?: IntFieldUpdateOperationsInput | number
+    companyId?: IntFieldUpdateOperationsInput | number
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SupplySiteAccessGrantCreateManyMembershipInput = {
+    siteId: number
+    role: $Enums.SupplySiteRole
+    revokedAt?: Date | string | null
+    createdAt?: Date | string
+  }
+
+  export type SupplySiteAccessGrantUpdateWithoutMembershipInput = {
+    siteId?: IntFieldUpdateOperationsInput | number
+    role?: EnumSupplySiteRoleFieldUpdateOperationsInput | $Enums.SupplySiteRole
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SupplySiteAccessGrantUncheckedUpdateWithoutMembershipInput = {
+    siteId?: IntFieldUpdateOperationsInput | number
+    role?: EnumSupplySiteRoleFieldUpdateOperationsInput | $Enums.SupplySiteRole
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type SupplySiteAccessGrantUncheckedUpdateManyWithoutMembershipInput = {
+    siteId?: IntFieldUpdateOperationsInput | number
+    role?: EnumSupplySiteRoleFieldUpdateOperationsInput | $Enums.SupplySiteRole
+    revokedAt?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    createdAt?: DateTimeFieldUpdateOperationsInput | Date | string
   }
 
 
