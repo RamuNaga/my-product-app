@@ -16,7 +16,11 @@ import {
   FindAllUsersResponse,
 } from '@my-product-app/backend-proto/generated';
 
-import { UserPrismaService, User } from '@my-product-app/user-prisma';
+import {
+  UserPrismaService,
+  User,
+  SupplySiteRole,
+} from '@my-product-app/user-prisma';
 
 import {
   mapProtoUserRoleToPrisma,
@@ -29,6 +33,26 @@ export class UserGrpcService {
     private readonly prisma: UserPrismaService,
     private readonly jwtService: JwtService,
   ) {}
+
+  // The caller resolves userId from the authenticated identity.
+  async hasSupplySiteAccess(
+    userId: number,
+    companyId: number,
+    siteId: number,
+    requiredRole: SupplySiteRole,
+  ): Promise<boolean> {
+    const grant = await this.prisma.client.supplySiteAccessGrant.findFirst({
+      where: {
+        siteId,
+        role: requiredRole,
+        revokedAt: null,
+        membership: { userId, companyId, revokedAt: null },
+      },
+      select: { membershipId: true },
+    });
+
+    return grant !== null;
+  }
 
   async createUser(dto: CreateUserRequest): Promise<CreateUserResponse> {
     const { email, password, username, role, companyId } = dto;
