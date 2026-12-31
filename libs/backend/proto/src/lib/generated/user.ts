@@ -21,6 +21,14 @@ export enum UserRole {
   UNRECOGNIZED = -1,
 }
 
+export enum SupplySiteAccessRole {
+  SUPPLY_SITE_ACCESS_ROLE_UNSPECIFIED = 0,
+  PROCUREMENT = 1,
+  TECHNICAL_APPROVER = 2,
+  SUPPLY_SITE_VIEWER = 3,
+  UNRECOGNIZED = -1,
+}
+
 /** Create User */
 export interface CreateUserRequest {
   username: string;
@@ -78,6 +86,16 @@ export interface FindAllUsersRequest {
 
 export interface FindAllUsersResponse {
   users: CreateUserResponse[];
+}
+
+export interface CheckSupplySiteAccessRequest {
+  companyId: number;
+  siteId: number;
+  requiredRole: SupplySiteAccessRole;
+}
+
+export interface CheckSupplySiteAccessResponse {
+  allowed: boolean;
 }
 
 export const USER_PACKAGE_NAME = "user";
@@ -703,7 +721,126 @@ export const FindAllUsersResponse: MessageFns<FindAllUsersResponse> = {
   },
 };
 
+function createBaseCheckSupplySiteAccessRequest(): CheckSupplySiteAccessRequest {
+  return { companyId: 0, siteId: 0, requiredRole: 0 };
+}
+
+export const CheckSupplySiteAccessRequest: MessageFns<CheckSupplySiteAccessRequest> = {
+  encode(message: CheckSupplySiteAccessRequest, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.companyId !== 0) {
+      writer.uint32(8).int32(message.companyId);
+    }
+    if (message.siteId !== 0) {
+      writer.uint32(16).int32(message.siteId);
+    }
+    if (message.requiredRole !== 0) {
+      writer.uint32(24).int32(message.requiredRole);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): CheckSupplySiteAccessRequest {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseCheckSupplySiteAccessRequest();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 8) {
+              break;
+            }
+
+            message.companyId = reader.int32();
+            continue;
+          }
+          case 2: {
+            if (tag !== 16) {
+              break;
+            }
+
+            message.siteId = reader.int32();
+            continue;
+          }
+          case 3: {
+            if (tag !== 24) {
+              break;
+            }
+
+            message.requiredRole = reader.int32() as any;
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+};
+
+function createBaseCheckSupplySiteAccessResponse(): CheckSupplySiteAccessResponse {
+  return { allowed: false };
+}
+
+export const CheckSupplySiteAccessResponse: MessageFns<CheckSupplySiteAccessResponse> = {
+  encode(message: CheckSupplySiteAccessResponse, writer: BinaryWriter = new BinaryWriter()): BinaryWriter {
+    if (message.allowed !== false) {
+      writer.uint32(8).bool(message.allowed);
+    }
+    return writer;
+  },
+
+  decode(input: BinaryReader | Uint8Array, length?: number): CheckSupplySiteAccessResponse {
+    const reader = input instanceof BinaryReader ? input : new BinaryReader(input);
+    const previousRecursionDepth = (reader as any).__tsProtoDecodeDepth ?? 0;
+    if (previousRecursionDepth >= 100) {
+      throw new globalThis.Error("protobuf decode recursion limit exceeded");
+    }
+    (reader as any).__tsProtoDecodeDepth = previousRecursionDepth + 1;
+    try {
+      const end = length === undefined ? reader.len : reader.pos + length;
+      const message = createBaseCheckSupplySiteAccessResponse();
+      while (reader.pos < end) {
+        const tag = reader.uint32();
+        switch (tag >>> 3) {
+          case 1: {
+            if (tag !== 8) {
+              break;
+            }
+
+            message.allowed = reader.bool();
+            continue;
+          }
+        }
+        if ((tag & 7) === 4 || tag === 0) {
+          break;
+        }
+        reader.skip(tag & 7);
+      }
+      return message;
+    } finally {
+      (reader as any).__tsProtoDecodeDepth = previousRecursionDepth;
+    }
+  },
+};
+
 export interface UserServiceClient {
+  checkSupplySiteAccess(
+    request: CheckSupplySiteAccessRequest,
+    metadata?: Metadata,
+  ): Observable<CheckSupplySiteAccessResponse>;
+
   createUser(request: CreateUserRequest, metadata?: Metadata): Observable<CreateUserResponse>;
 
   getUserById(request: GetUserByIdRequest, metadata?: Metadata): Observable<GetUserByIdResponse>;
@@ -714,6 +851,11 @@ export interface UserServiceClient {
 }
 
 export interface UserServiceController {
+  checkSupplySiteAccess(
+    request: CheckSupplySiteAccessRequest,
+    metadata?: Metadata,
+  ): Promise<CheckSupplySiteAccessResponse> | Observable<CheckSupplySiteAccessResponse> | CheckSupplySiteAccessResponse;
+
   createUser(
     request: CreateUserRequest,
     metadata?: Metadata,
@@ -734,7 +876,7 @@ export interface UserServiceController {
 
 export function UserServiceControllerMethods() {
   return function (constructor: Function) {
-    const grpcMethods: string[] = ["createUser", "getUserById", "login", "findAllUsers"];
+    const grpcMethods: string[] = ["checkSupplySiteAccess", "createUser", "getUserById", "login", "findAllUsers"];
     for (const method of grpcMethods) {
       const descriptor: any = Reflect.getOwnPropertyDescriptor(constructor.prototype, method);
       GrpcMethod("UserService", method)(constructor.prototype[method], method, descriptor);
@@ -751,6 +893,17 @@ export const USER_SERVICE_NAME = "UserService";
 
 export type UserServiceService = typeof UserServiceService;
 export const UserServiceService = {
+  checkSupplySiteAccess: {
+    path: "/user.UserService/CheckSupplySiteAccess" as const,
+    requestStream: false as const,
+    responseStream: false as const,
+    requestSerialize: (value: CheckSupplySiteAccessRequest): Buffer =>
+      Buffer.from(CheckSupplySiteAccessRequest.encode(value).finish()),
+    requestDeserialize: (value: Buffer): CheckSupplySiteAccessRequest => CheckSupplySiteAccessRequest.decode(value),
+    responseSerialize: (value: CheckSupplySiteAccessResponse): Buffer =>
+      Buffer.from(CheckSupplySiteAccessResponse.encode(value).finish()),
+    responseDeserialize: (value: Buffer): CheckSupplySiteAccessResponse => CheckSupplySiteAccessResponse.decode(value),
+  },
   createUser: {
     path: "/user.UserService/CreateUser" as const,
     requestStream: false as const,
@@ -791,6 +944,7 @@ export const UserServiceService = {
 } as const;
 
 export interface UserServiceServer extends UntypedServiceImplementation {
+  checkSupplySiteAccess: handleUnaryCall<CheckSupplySiteAccessRequest, CheckSupplySiteAccessResponse>;
   createUser: handleUnaryCall<CreateUserRequest, CreateUserResponse>;
   getUserById: handleUnaryCall<GetUserByIdRequest, GetUserByIdResponse>;
   login: handleUnaryCall<LoginRequest, LoginResponse>;

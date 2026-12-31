@@ -3,6 +3,9 @@
 // User service
 export {
   UserServiceClient,
+  CheckSupplySiteAccessRequest,
+  CheckSupplySiteAccessResponse,
+  SupplySiteAccessRole,
   CreateUserRequest,
   CreateUserResponse,
   GetUserByIdResponse,

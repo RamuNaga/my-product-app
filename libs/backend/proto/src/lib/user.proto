@@ -71,7 +71,25 @@ message FindAllUsersResponse {
   repeated CreateUserResponse users = 1;
 }
 
+enum SupplySiteAccessRole {
+  SUPPLY_SITE_ACCESS_ROLE_UNSPECIFIED = 0;
+  PROCUREMENT = 1;
+  TECHNICAL_APPROVER = 2;
+  SUPPLY_SITE_VIEWER = 3;
+}
+
+message CheckSupplySiteAccessRequest {
+  int32 companyId = 1;
+  int32 siteId = 2;
+  SupplySiteAccessRole requiredRole = 3;
+}
+
+message CheckSupplySiteAccessResponse {
+  bool allowed = 1;
+}
+
 service UserService {
+  rpc CheckSupplySiteAccess(CheckSupplySiteAccessRequest) returns (CheckSupplySiteAccessResponse);
   rpc CreateUser(CreateUserRequest) returns (CreateUserResponse);
   rpc GetUserById(GetUserByIdRequest) returns (GetUserByIdResponse);
   rpc Login(LoginRequest) returns (LoginResponse);

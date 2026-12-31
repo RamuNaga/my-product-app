@@ -14,6 +14,9 @@ import {
   LoginResponse,
   FindAllUsersRequest,
   FindAllUsersResponse,
+  SupplySiteAccessRole,
+  CheckSupplySiteAccessRequest,
+  CheckSupplySiteAccessResponse,
 } from '@my-product-app/backend-proto/generated';
 
 import {
@@ -27,6 +30,11 @@ import {
   mapPrismaUserRoleToProto,
 } from './prisma-proto/user-role.mapper';
 
+const supplySiteRoles: Partial<Record<SupplySiteAccessRole, SupplySiteRole>> = {
+  [SupplySiteAccessRole.PROCUREMENT]: 'PROCUREMENT',
+  [SupplySiteAccessRole.TECHNICAL_APPROVER]: 'TECHNICAL_APPROVER',
+  [SupplySiteAccessRole.SUPPLY_SITE_VIEWER]: 'VIEWER',
+};
 @Injectable()
 export class UserGrpcService {
   constructor(
@@ -52,6 +60,53 @@ export class UserGrpcService {
     });
 
     return grant !== null;
+  }
+
+  async checkSupplySiteAccess(
+    request: CheckSupplySiteAccessRequest,
+    authorization: unknown,
+  ): Promise<CheckSupplySiteAccessResponse> {
+    const token =
+      typeof authorization === 'string'
+        ? /^Bearer ([^\s]+)$/i.exec(authorization)?.[1]
+        : undefined;
+    if (!token) {
+      throw new RpcException({
+        code: status.UNAUTHENTICATED,
+        message: 'Bearer token required',
+      });
+    }
+
+    let userId: number;
+    try {
+      const payload = await this.jwtService.verifyAsync<{ sub: number }>(token);
+      userId = payload.sub;
+      if (!Number.isSafeInteger(userId) || userId <= 0) {
+        throw new Error('Invalid user identity');
+      }
+    } catch {
+      throw new RpcException({
+        code: status.UNAUTHENTICATED,
+        message: 'Invalid access token',
+      });
+    }
+
+    const role = supplySiteRoles[request.requiredRole];
+    if (!role || request.companyId <= 0 || request.siteId <= 0) {
+      throw new RpcException({
+        code: status.INVALID_ARGUMENT,
+        message: 'Company, site and Supply Management role are required',
+      });
+    }
+
+    return {
+      allowed: await this.hasSupplySiteAccess(
+        userId,
+        request.companyId,
+        request.siteId,
+        role,
+      ),
+    };
   }
 
   async createUser(dto: CreateUserRequest): Promise<CreateUserResponse> {

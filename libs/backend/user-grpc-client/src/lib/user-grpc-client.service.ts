@@ -13,6 +13,8 @@ import {
   FindAllUsersRequest,
   FindAllUsersResponse,
   USER_SERVICE_NAME,
+  CheckSupplySiteAccessRequest,
+  CheckSupplySiteAccessResponse,
 } from '@my-product-app/backend-proto/generated';
 import { GrpcCorrelationMetadataService } from '@my-product-app/backend-shared';
 
@@ -30,7 +32,14 @@ export class UserGrpcClientService implements OnModuleInit {
     this.userService =
       this.client.getService<UserServiceClient>(USER_SERVICE_NAME);
   }
-
+  checkSupplySiteAccess(
+    request: CheckSupplySiteAccessRequest,
+    authorization: string,
+  ): Observable<CheckSupplySiteAccessResponse> {
+    const metadata = this.grpcMetadata.create();
+    metadata.set('authorization', authorization);
+    return this.userService.checkSupplySiteAccess(request, metadata);
+  }
   createUser(request: CreateUserRequest): Observable<CreateUserResponse> {
     return this.userService.createUser(request, this.grpcMetadata.create());
   }
